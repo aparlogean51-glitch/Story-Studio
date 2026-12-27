@@ -1,6 +1,6 @@
 // Keeper's Codex: keeps the timeline on the device so it opens without a connection.
-const SHELL = 'codex-shell-c9a', ART = 'annals-scenes';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './data/register.json?v=c9a', './data/atlas.json?v=c9a', './assets/map-painted-sm.webp', './assets/map-painted.webp', './assets/sea-painted.webp'];
+const SHELL = 'codex-shell-c10a', ART = 'annals-scenes';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './data/register.json?v=c9a', './data/relief.json?v=p2', './assets/relief/sea.webp?v=2', './assets/relief/main-sm.webp?v=2', './assets/relief/main.webp?v=2', './assets/relief/western-front.webp?v=2', './assets/relief/eastern-front.webp?v=2', './assets/relief/land-of-zarahemla.webp?v=2', './assets/relief/land-of-nephi.webp?v=2', './assets/relief/land-of-desolation.webp?v=2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   // older copies of the app itself are cleared; illustrations already seen are kept
