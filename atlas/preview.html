@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- the map ---------- */
 #map { position: fixed; inset: 0; overflow: hidden; touch-action: none; background: var(--sea); }
-#sea { position: absolute; inset: 0; background: url(assets/relief/sea.webp) 0 0 / 420px; }
+#sea { position: absolute; inset: 0; background: url(assets/relief/sea.webp?v=2) 0 0 / 420px; }
 /* the main map, with the detailed map of one part laid exactly over its own ground */
 #land { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 #land img { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: opacity; }
@@ -429,7 +429,7 @@ async function drafts() {
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/relief.json?v=p1')]); if (!r.ok || !a.ok) throw new Error('data');
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/relief.json?v=p2')]); if (!r.ok || !a.ok) throw new Error('data');
     let all = await r.json(); MAP = await a.json();
     try { all = (await drafts()) || all; } catch (e) {}
     EVENTS = all.filter((e) => !e.hidden && !e.removed && !e.draft); if (!EVENTS.length) throw new Error('empty');

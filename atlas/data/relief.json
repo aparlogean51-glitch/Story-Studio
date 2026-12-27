@@ -1,7 +1,7 @@
 {
  "name": "War for the Word",
- "src": "assets/relief/main.webp",
- "sm": "assets/relief/main-sm.webp",
+ "src": "assets/relief/main.webp?v=2",
+ "sm": "assets/relief/main-sm.webp?v=2",
  "w": 1735,
  "h": 1805,
  "cities": {
@@ -18,8 +18,8 @@
    652
   ],
   "Gid": [
-   962,
-   742
+   947,
+   738
   ],
   "Zarahemla": [
    796,
@@ -74,8 +74,8 @@
    1420
   ],
   "Ishmael": [
-   735,
-   1440
+   724,
+   1466
   ],
   "Shilom": [
    1019,
@@ -94,7 +94,7 @@
  "areas": {
   "west": {
    "name": "Western Front",
-   "src": "assets/relief/western-front.webp",
+   "src": "assets/relief/western-front.webp?v=2",
    "box": [
     300,
     740,
@@ -104,7 +104,7 @@
   },
   "east": {
    "name": "Eastern Front",
-   "src": "assets/relief/eastern-front.webp",
+   "src": "assets/relief/eastern-front.webp?v=2",
    "box": [
     680,
     430,
@@ -114,7 +114,7 @@
   },
   "zarahemla": {
    "name": "Land of Zarahemla",
-   "src": "assets/relief/land-of-zarahemla.webp",
+   "src": "assets/relief/land-of-zarahemla.webp?v=2",
    "box": [
     300,
     446,
@@ -124,7 +124,7 @@
   },
   "nephi": {
    "name": "Land of Nephi",
-   "src": "assets/relief/land-of-nephi.webp",
+   "src": "assets/relief/land-of-nephi.webp?v=2",
    "box": [
     350,
     1073,
@@ -134,7 +134,7 @@
   },
   "desolation": {
    "name": "Land of Desolation",
-   "src": "assets/relief/land-of-desolation.webp",
+   "src": "assets/relief/land-of-desolation.webp?v=2",
    "box": [
     0,
     0,
