@@ -1,0 +1,254 @@
+{
+ "name": "War for the Word",
+ "src": "assets/relief/main.webp",
+ "sm": "assets/relief/main-sm.webp",
+ "w": 1735,
+ "h": 1805,
+ "cities": {
+  "Bountiful": [
+   742,
+   512
+  ],
+  "Mulek": [
+   985,
+   632
+  ],
+  "Noah": [
+   738,
+   652
+  ],
+  "Gid": [
+   962,
+   742
+  ],
+  "Zarahemla": [
+   796,
+   884
+  ],
+  "Omner": [
+   1012,
+   846
+  ],
+  "Melek": [
+   593,
+   798
+  ],
+  "Gideon": [
+   888,
+   912
+  ],
+  "Lehi": [
+   1128,
+   890
+  ],
+  "Judea": [
+   643,
+   969
+  ],
+  "Antiparah": [
+   554,
+   1007
+  ],
+  "Manti": [
+   897,
+   1062
+  ],
+  "Nephihah": [
+   1066,
+   1012
+  ],
+  "Cumeni": [
+   716,
+   1079
+  ],
+  "Moroni": [
+   1204,
+   1022
+  ],
+  "Helam": [
+   889,
+   1282
+  ],
+  "Lemuel": [
+   1030,
+   1420
+  ],
+  "Ishmael": [
+   735,
+   1440
+  ],
+  "Shilom": [
+   1019,
+   1492
+  ],
+  "Nephi": [
+   1067,
+   1573
+  ]
+ },
+ "left": [
+  "Zarahemla",
+  "Antiparah",
+  "Gid"
+ ],
+ "areas": {
+  "west": {
+   "name": "Western Front",
+   "src": "assets/relief/western-front.webp",
+   "box": [
+    300,
+    740,
+    1027,
+    1285
+   ]
+  },
+  "east": {
+   "name": "Eastern Front",
+   "src": "assets/relief/eastern-front.webp",
+   "box": [
+    680,
+    430,
+    1298,
+    1197
+   ]
+  },
+  "zarahemla": {
+   "name": "Land of Zarahemla",
+   "src": "assets/relief/land-of-zarahemla.webp",
+   "box": [
+    300,
+    446,
+    1351,
+    1187
+   ]
+  },
+  "nephi": {
+   "name": "Land of Nephi",
+   "src": "assets/relief/land-of-nephi.webp",
+   "box": [
+    350,
+    1073,
+    1519,
+    1805
+   ]
+  },
+  "desolation": {
+   "name": "Land of Desolation",
+   "src": "assets/relief/land-of-desolation.webp",
+   "box": [
+    0,
+    0,
+    1072,
+    712
+   ]
+  }
+ },
+ "forEvent": {
+  "E16": {
+   "area": "zarahemla",
+   "show": [
+    440,
+    600,
+    880,
+    1010
+   ]
+  },
+  "M15": {
+   "area": "east",
+   "show": [
+    850,
+    790,
+    1270,
+    1150
+   ]
+  },
+  "W00": {
+   "area": "zarahemla",
+   "show": [
+    540,
+    640,
+    1290,
+    1110
+   ]
+  },
+  "W06": {
+   "area": "zarahemla",
+   "show": [
+    450,
+    560,
+    920,
+    1000
+   ]
+  }
+ },
+ "lands": [
+  {
+   "name": "Land of Zarahemla",
+   "at": [
+    672,
+    850
+   ],
+   "from": 0.8
+  },
+  {
+   "name": "Land of Nephi",
+   "at": [
+    790,
+    1370
+   ],
+   "from": 0.8
+  },
+  {
+   "name": "Land Bountiful",
+   "at": [
+    640,
+    420
+   ],
+   "from": 0.8
+  },
+  {
+   "name": "Desolation",
+   "at": [
+    330,
+    180
+   ],
+   "from": 0.8
+  },
+  {
+   "name": "Narrow strip of wilderness",
+   "at": [
+    720,
+    1190
+   ],
+   "from": 0.9
+  },
+  {
+   "name": "River Sidon",
+   "at": [
+    842,
+    770
+   ],
+   "water": true,
+   "turn": -78,
+   "from": 0.95
+  },
+  {
+   "name": "East Sea",
+   "at": [
+    1140,
+    740
+   ],
+   "water": true,
+   "from": 0.6
+  },
+  {
+   "name": "West Sea",
+   "at": [
+    250,
+    1130
+   ],
+   "water": true,
+   "from": 0.6
+  }
+ ]
+}
