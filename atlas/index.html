@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Keeper’s Codex</title>
-<meta name="description" content="An illustrated timeline of the Book of Mormon, from the reign of Mosiah to the war of the judges.">
+<meta name="description" content="The story of the Nephites on a map, from Lehi’s flight from Jerusalem to the war of the judges.">
 <meta name="theme-color" content="#0b2c44">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Keeper’s Codex">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="data/register.json?v=c7a" as="fetch" crossorigin>
+<link rel="preload" href="data/register.json?v=c9a" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap">
@@ -95,7 +95,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .meta .cat { color: var(--c); }
 h1 { font: 500 clamp(26px, 2.9vw, 38px)/1.16 var(--serif); margin: 10px 0 14px; text-wrap: balance; }
 .sum { font: 400 clamp(17px, 1.5vw, 19px)/1.62 var(--serif); text-wrap: pretty; }
-.note { margin-top: 18px; padding-left: 14px; border-left: 2px solid var(--line-hi); font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.led { margin-top: 24px; font: 600 11px var(--ui); letter-spacing: .13em; text-transform: uppercase; color: var(--c); }
+.imp { margin-top: 7px; font: 400 clamp(16px, 1.4vw, 18px)/1.6 var(--serif); text-wrap: pretty; }
+.note { margin-top: 22px; padding-left: 14px; border-left: 2px solid var(--line-hi); font-size: 13.5px; line-height: 1.55; color: var(--muted); }
 dl { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; align-items: baseline; font: 16px/1.5 var(--serif); }
 dt { font: 600 11px var(--ui); letter-spacing: .13em; text-transform: uppercase; color: var(--faint); }
 dd a { display: inline-block; color: var(--accent); text-decoration: none; padding: 6px 0; margin: -6px 16px -6px 0; }
@@ -155,7 +157,7 @@ const PH = '<div class="ph"><svg viewBox="0 0 32 32" aria-hidden="true"><path d=
 const keep = { get(k, d) { try { const v = localStorage.getItem('codex_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('codex_' + k, JSON.stringify(v)); } catch (e) {} } };
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const beside = () => matchMedia('(orientation: landscape) and (min-width: 640px)').matches;   // the picture and the map side by side
-const era = (e) => (e.year != null || e.sortYear >= 0 ? 'Reign of the Judges' : 'Reign of Mosiah');
+const era = (e) => e.era || (e.year != null || e.sortYear >= 0 ? 'Reign of the Judges' : 'Reign of Mosiah');
 const bc = (e) => { const m = /(\d+(?:–\d+)?) BC/.exec(e.dateLabel || ''); return m ? `c. ${m[1]} BC` : e.dateLabel || ''; };
 
 let EVENTS = [], MAP = null, view = 'home', at = 0;   // at: the event in the centre
@@ -286,6 +288,7 @@ function renderEvent(turn) {
       <div class="meta"><span class="cat">${esc(label)}</span><span>${esc(e.dateLabel)}</span>${e.source === 'story' ? '<span>The Book of Coriantumr · not scripture</span>' : ''}</div>
       <h1>${esc(e.title)}</h1>
       <p class="sum">${esc(e.summary)}</p>
+      ${e.impact ? `<h2 class="led">What it led to</h2><p class="imp">${esc(e.impact)}</p>` : ''}
       ${e.chronologyNote ? `<p class="note">${esc(e.chronologyNote)}</p>` : ''}
       <dl>${row('Scripture', e.refs.map((r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>` : esc(r.label))).join(''))}
         ${row('People', esc(e.people.join(', ')))}${row('Places', esc(e.places.join(', ')) + (onMap(e).length ? '' : `${e.places.length ? ' · ' : ''}<span style="color:var(--faint)">not on the map</span>`))}</dl>
@@ -355,7 +358,7 @@ async function drafts() {
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c7a'), fetch('data/atlas.json?v=c7a')]); if (!r.ok || !a.ok) throw new Error('data');
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/atlas.json?v=c9a')]); if (!r.ok || !a.ok) throw new Error('data');
     let all = await r.json(); MAP = (await a.json()).maps.painted;
     try { all = (await drafts()) || all; } catch (e) {}
     EVENTS = all.filter((e) => !e.hidden && !e.removed && !e.draft); if (!EVENTS.length) throw new Error('empty');

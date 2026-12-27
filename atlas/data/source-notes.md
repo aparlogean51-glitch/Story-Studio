@@ -97,3 +97,16 @@ Generated scenes reviewed as contact sheets and selected full images. Moroni’s
 # Added scenes (October 2026)
 
 Six records were added with the rebuilt illustration set, IDs N01–N06: Amulek taken into Alma's home (Alma 15:16–18), Zerahemnah's scalp (Alma 44:1–15), Amalickiah's oath (Alma 49:25–30), the mothers' teaching (Alma 53:16–21; 56:45–48), none of the 2,060 slain (Alma 57:25–27) and the mourning for Teancum (Alma 62:36–38). E18's summary no longer includes Amulek's homecoming, which is now N01. N04's year-26 placement and its setting in Melek are illustration choices; see its chronology note.
+
+
+# The story edit (27 December 2026)
+
+The timeline was recut as the story of the Nephites seen from a distance: who led, what happened, where, and what it led to. 38 events are shown, down from 74. Nothing was deleted: every earlier event is still in `register.json`, marked `removed`, with `mergedInto` naming the event that now carries it. The full earlier file is `backup/register-c7a.json`.
+
+- **Added (A01–A06):** Lehi leaving Jerusalem, the sea crossing, the split between Nephi and Laman, Mosiah the first at Zarahemla, Abinadi, and King Benjamin's covenant. They give the reason for the war that Ammoron names in Alma 54:17, 23–24.
+- **New field, `impact`:** shown as "What it led to". Each statement rests on the event's own passage or on the verse cited in it.
+- **New field, `era`:** names the period on the tile for events before the reign of Mosiah.
+- **Order changed:** the burial of the weapons (M08) and the killing of the converts (M09) now sit just before the destruction of Ammonihah, because Alma 25:1–2 says the same army went from one to the other. Alma 16:1 dates Ammonihah to year 11. The record gives M08 and M09 no year of their own.
+- **Order changed:** the sons of Mosiah now choose their mission (M01) before the judges begin, following Mosiah 28:1–10 and 29:3. Alma 17:6 gives the first year of the judges.
+- **Dates for A01–A06** are those of the chapter headings. Omni gives only a range, about 323–130 BC.
+- **Left out rather than merged:** the Jaredite record (B08), the persecution of the Amulonites' converts (M10), the Church's growth in years 12–14 (E21), Korihor (M14), Corianton (M21) and Morianton (W08).
