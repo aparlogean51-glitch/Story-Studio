@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Keeper’s Codex</title>
-<meta name="description" content="The story of the Nephites on a map, from Lehi’s flight from Jerusalem to the war of the judges.">
+<meta name="description" content="The story of the Nephites on a map, from Nephi’s landing in the promised land to the last battle at the hill Cumorah.">
 <meta name="theme-color" content="#1c384e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Keeper’s Codex">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="data/register.json?v=c9a" as="fetch" crossorigin>
+<link rel="preload" href="data/register.json?v=c10a" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap">
@@ -50,6 +50,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #land { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 #land img { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: opacity; }
 #land img.in { opacity: 1; }
+#land img.river { z-index: 1; transition: opacity .7s; }   /* the river, lit along its own course */
+#land img.river.on { opacity: 1; }
 #map.glide #land { transition: transform var(--slow) var(--ease); }
 #map.glide #sea { transition: background-position var(--slow) var(--ease), background-size var(--slow) var(--ease); }
 /* a place lights up when the event in the centre happens there. Lights, rings and names lie over the map and keep one size
@@ -59,7 +61,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #lights b { width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; opacity: 0; scale: var(--glow, 1); transition: opacity .45s; background: radial-gradient(closest-side, rgb(168,120,48), rgb(120,80,26) 30%, rgb(56,34,8) 64%, #000); mix-blend-mode: color-dodge; }
 #rings i { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; opacity: 0; transition: opacity .45s; border: 2px solid #fff0bd; box-shadow: 0 0 0 1.5px rgba(40,20,0,.55), 0 0 16px 4px rgba(255,190,60,.75), inset 0 0 8px rgba(255,200,80,.5); }
 #rings i::before { content: ""; position: absolute; inset: -52px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,196,84,.34), rgba(255,180,60,.12) 55%, transparent); z-index: -1; }
-#lights b.on, #rings i.on { opacity: 1; animation: breathe 2.8s ease-in-out infinite; }
+#lights b.on, #rings i.on { opacity: var(--dim, 1); animation: breathe 2.8s ease-in-out infinite; }   /* --dim: places close together share their light */
+#lights.all b.far:not(.on) { opacity: .62; scale: calc(var(--glow, 1) * .36); }   /* something that happens everywhere: a small light on every city that still stands */
+#lights.all.after b.gone:not(.on) { opacity: 0; }
 @keyframes breathe { 50% { scale: calc(var(--glow, 1) * 1.09); } }
 /* names: every city has its dot; a name gives way when there is no room for it */
 #names span::before { content: ""; position: absolute; left: calc(var(--fs) * -.27); top: calc(var(--fs) * -.27); width: calc(var(--fs) * .54); height: calc(var(--fs) * .54); border-radius: 50%; background: #f0c45c; box-shadow: 0 0 3px 1px rgba(4,12,22,.7), 0 1px 3px rgba(4,12,22,.8); }
@@ -71,12 +75,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   #names span.under:not(.on) em { transform: translate(-50%, 8px); }
   #names span.above em { left: 0; right: auto; transform: translate(-50%, calc(-100% - 8px)); } #names span.on.above em { left: 0; right: auto; transform: translate(-50%, calc(-100% - 15px)); }
 #names span.shy em { opacity: 0; }
+/* lands, hills, valleys and waters: quieter than the cities until their event lights them */
+#names span.x:not(.on) em { font: italic 500 calc(var(--fs) * 1.02)/1.2 Alegreya, var(--serif); color: rgba(249,240,219,.9); }
+#names span.x:not(.on)::before { width: calc(var(--fs) * .44); height: calc(var(--fs) * .44); left: calc(var(--fs) * -.22); top: calc(var(--fs) * -.22); background: #efe3c4; transition: opacity .3s; }
+#names span.hill::before { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; } #names span.hill:not(.on)::before { width: calc(var(--fs) * .66); height: calc(var(--fs) * .6); left: calc(var(--fs) * -.33); top: calc(var(--fs) * -.34); }
+#names span.vale::before, #names span.pass::before, #names span.camp::before { border-radius: 0; rotate: 45deg; }
+#names span.water:not(.wide):not(.on)::before { background: #a9d6ea; } #names span.water:not(.wide):not(.on) em, #names span.river:not(.on) em { color: #c3e2ef; }
+#names span.land:not(.on)::before, #names span.river::before { content: none; }
+#names span.land:not(.on) em { left: 0; right: auto; transform: translate(-50%, -50%); font: 700 calc(var(--fs) * .8)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: uppercase; color: rgba(250,240,216,.82); margin-right: -.2em; }
+#names span.river em, #names span.river.on em { left: 0; transform: translateY(-52%); } #names span.river:not(.on) em { letter-spacing: .08em; }
+#names span.x.shy::before { opacity: 0; }
 #names span.wide::before { content: none; } #names span.wide em { left: 0; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); font: 600 12px/1.4 var(--ui); letter-spacing: .3em; text-transform: uppercase; text-align: center; white-space: pre; color: rgba(246,236,214,.8); }
-#names span.water em { font: italic 500 var(--ws, 26px)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: none; color: #e9e6da; opacity: .88; text-shadow: 0 0 4px #04101c, 0 0 9px #04101c, 0 1px 2px #04101c; }
-#names span.water.shy em { opacity: 0; }
+#names span.wide.water em { font: italic 500 var(--ws, 26px)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: none; color: #e9e6da; opacity: .88; text-shadow: 0 0 4px #04101c, 0 0 9px #04101c, 0 1px 2px #04101c; }
+#names span.wide.water.shy em { opacity: 0; }
 #routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } #routes.in { opacity: 1; transition: opacity .4s; }
 #routes polyline { fill: none; stroke: #ffd869; stroke-width: 4; stroke-dasharray: .1 11; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000); }
-@media (max-width: 639px) { #lights b { width: 170px; height: 170px; margin: -85px 0 0 -85px; } body[data-view="home"] #names span:not(.on) em { opacity: 0; } body[data-view="home"] #names span:not(.on)::before { scale: .7; opacity: .6; } }
+@media (max-width: 639px) { #lights b { width: 170px; height: 170px; margin: -85px 0 0 -85px; } body[data-view="home"] #names span:not(.on) em { opacity: 0; } body[data-view="home"] #names span:not(.on)::before { scale: .7; opacity: .6; } body[data-view="home"] #names span.x:not(.on)::before { opacity: 0; } }
 
 /* ---------- the timeline: tiles floating down the left side, over open water ---------- */
 #strip { position: fixed; left: 0; top: 0; bottom: 0; width: calc(var(--lead) + var(--col)); padding: calc((100vh - var(--pitch)) / 2) 0 calc((100vh - var(--pitch)) / 2) var(--lead); padding-block: calc((100dvh - var(--pitch)) / 2);
@@ -165,13 +179,13 @@ body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[da
    Keeper's Codex: a map, a timeline to swipe, and one event at a time.
    The timeline runs down the left side, over open water. Scrolling brings an event to the centre, where its tile grows and its places light up on the map beside it.
    Double-tapping the centre tile opens the event, and the map zooms in with that event's city in the middle.
-   Everything shown comes from data/register.json (the events) and data/satellite.json (the maps, and where each city sits).
+   Everything shown comes from data/register.json (the events) and data/satellite.json (the maps, and where every city, land, hill and river sits).
    Search, the views, the map styles and editing are in codex-v2.html, the version before this one.
    The address after the # says what is open: #W03 is that event; #map/W03 is the timeline resting on it.
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const CAT = { 'War of the Judges': ['War of the Judges', 'var(--judges)'], 'Earlier wars': ['Earlier wars', 'var(--wars)'], Church: ['Church', 'var(--church)'], Mission: ['Sons of Mosiah', 'var(--mission)'], Political: ['Political', 'var(--political)'], Migration: ['Migration', 'var(--migration)'] };
+const CAT = { 'War of the Judges': ['War of the Judges', 'var(--judges)'], 'Earlier wars': ['Earlier wars', 'var(--wars)'], Church: ['Church', 'var(--church)'], Mission: ['Sons of Mosiah', 'var(--mission)'], 'Later wars': ['Later wars', 'var(--wars)'], Political: ['Political', 'var(--political)'], Migration: ['Migration', 'var(--migration)'] };
 const cat = (e) => CAT[e.category] || [e.category, 'var(--muted)'];
 const imgs = new Map();   // pictures added on this device in codex-v2.html, by event
 const hasArt = (e) => imgs.has(e.id) || e.art !== false;
@@ -181,9 +195,10 @@ const keep = { get(k, d) { try { const v = localStorage.getItem('codex_' + k); r
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const beside = () => matchMedia('(orientation: landscape) and (min-width: 640px)').matches;   // the picture and the map side by side
 const era = (e) => e.era || (e.year != null || e.sortYear >= 0 ? 'Reign of the Judges' : 'Reign of Mosiah');
-const bc = (e) => { const m = /(\d+(?:–\d+)?) BC/.exec(e.dateLabel || ''); return m ? `c. ${m[1]} BC` : e.dateLabel || ''; };
+const bc = (e) => { const t = e.dateLabel || '', m = /(\d+(?:–\d+)?) BC/.exec(t), n = /AD (\d+(?:–\d+)?)/.exec(t); return m ? `c. ${m[1]} BC` : n ? `c. AD ${n[1]}` : t; };
 
-let EVENTS = [], MAP = null, view = 'home', at = 0;   // at: the event in the centre
+let EVENTS = [], MAP = null, AT = {}, view = 'home', at = 0;   // at: the event in the centre; AT: where each city, land, hill and water lights up
+const WHOLE = 'The whole land';   // among an event's places: it happened everywhere
 
 /* ---------- the map: where it rests, where it zooms to, and the places that are lit ---------- */
 const mv = { s: 1, x: 0, y: 0 }; let base = { s: 1, x: 0, y: 0 }, held = false;   // held: moved by hand
@@ -196,12 +211,16 @@ function clear(v = view) {
 }
 const span = (pts, l, t, r, b) => [Math.min(...pts.map((p) => p[0])) - l, Math.min(...pts.map((p) => p[1])) - t, Math.max(...pts.map((p) => p[0])) + r, Math.max(...pts.map((p) => p[1])) + b];
 // the timeline: one resting place for every event. It is the map as it was drawn, top to bottom, held to the right edge, with the tiles over
-// the water at the left; a wider screen shows more open water. An upright screen, or a very short one, comes in on the main land instead
+// the water at the left; a wider screen shows more open water. An upright screen, or a very short one, comes in on the main land instead,
+// and moves up or down to the places of the event in the centre when they lie outside it, as Cumorah does
 function rest() {
-  const f = clear(), W = innerWidth, H = innerHeight, F = MAP.home.frame, [a, , c, d] = MAP.home.fit, upright = W < H * 1.1;
-  if (upright) { const s = Math.min(f.w / (c + 12 - a), H / (d + 15 - 130)), right = Math.min(F[2], Math.max(c + 12, 950 + f.w / s)); return { s, x: W - right * s, y: -130 * s }; }
-  const { s, top, right } = resting(); return { s, x: W - right * s, y: -top * s };
+  const f = clear(), W = innerWidth, H = innerHeight, F = MAP.home.frame, [a, , c, d] = MAP.home.fit, upright = W < H * 1.1; let s, top, right;
+  if (upright) { top = MAP.home.north; s = Math.min(f.w / (c + 12 - a), H / (d + 15 - top)); right = Math.min(F[2], Math.max(c + 12, 950 + f.w / s)); } else ({ s, top, right } = resting());
+  if (moves()) { const Y = onMap(EVENTS[at]).map((p) => AT[p][1]), h = f.h / s, m = 30 / s; if (Y.length) { const lo = Math.min(...Y) - m, hi = Math.max(...Y) + m; if (hi > top + h) top = hi - h; if (lo < top) top = Math.max(0, lo); } }
+  return { s, x: W - right * s, y: -top * s };
 }
+const moves = () => innerHeight < 520 || innerWidth < innerHeight * 1.1;
+function follow() { if (!held && moves() && Math.abs(rest().y - mv.y) > .5) settleMap(true); }
 // on its side, or on a computer: the whole map, or its cities when the screen is very short. The land moves right only if the smallest tiles would not fit beside it
 function resting() {
   const W = innerWidth, H = innerHeight, F = MAP.home.frame, [, y1, , y2] = span(Object.values(MAP.cities), 0, 28, 0, 28), short = H < 520, s = H / (short ? y2 - y1 : F[3] - F[1]);
@@ -216,19 +235,24 @@ const SIDE = .5;   // a tile at rest, against the one in the centre
 // how close an open event comes depends on the part of the land its places are in
 function areaOf(e) {
   if (MAP.forEvent[e.id]) return MAP.forEvent[e.id].area;
-  const pts = onMap(e).map((p) => MAP.cities[p]); if (!pts.length) return '';
+  const pts = onMap(e).map((p) => AT[p]); if (!pts.length) return '';
   const [x1, y1, x2, y2] = span(pts, 12, 12, 12, 12), war = e.category === 'War of the Judges';
-  return (war ? ['west', 'east', 'zarahemla', 'nephi', 'both'] : ['zarahemla', 'nephi', 'both']).find((k) => { const b = MAP.areas[k].box; return x1 >= b[0] && y1 >= b[1] && x2 <= b[2] && y2 <= b[3]; }) || '';
+  return (war ? ['west', 'east', 'zarahemla', 'nephi', 'both', 'desolation'] : ['zarahemla', 'nephi', 'both', 'desolation']).find((k) => { const b = MAP.areas[k].box; return x1 >= b[0] && y1 >= b[1] && x2 <= b[2] && y2 <= b[3]; }) || '';
 }
-// an open event: its city stands in the very middle of the map's part of the screen; several cities are centred together
+// an open event: its place stands in the very middle of the map's part of the screen; several places are centred together
 function frame(e, f = clear()) {
-  const a = MAP.areas[areaOf(e)], pts = onMap(e).map((p) => MAP.cities[p]), show = MAP.forEvent[e.id] && MAP.forEvent[e.id].show, box = a ? a.box : [0, 0, MAP.w, MAP.h];
+  const a = MAP.areas[areaOf(e)], pts = onMap(e).map((p) => AT[p]), show = MAP.forEvent[e.id] && MAP.forEvent[e.id].show, box = a ? a.box : [0, 0, MAP.w, MAP.h];
   const q = pts.length ? span(pts, 0, 0, 0, 0) : show || MAP.home.fit, m = !pts.length ? [0, 0] : f.w < 640 ? [84, 34] : [112, 80];   // m: room for the names
   const fill = (k) => Math.max(f.w / (k[2] - k[0]), f.h / (k[3] - k[1])), fit = ([x1, y1, x2, y2], [x, y]) => Math.min((f.w - x * 2) / Math.max(1, x2 - x1), (f.h - y * 2) / Math.max(1, y2 - y1));
-  const s = pts.length ? Math.min(fit(q, m), show ? fit(show, [0, 0]) : Infinity, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400) * 1.75)) : fit(q, m);
-  return { s, x: f.x + f.w / 2 - (q[0] + q[2]) / 2 * s, y: f.y + f.h / 2 - (q[1] + q[3]) / 2 * s };
+  let s = pts.length ? Math.min(fit(q, m), show ? fit(show, [0, 0]) : Infinity, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400) * 1.75)) : fit(q, m);
+  // the land northward runs off the top of the map: come in just close enough that its edge stays out of sight. Above Cumorah there is open sea to show
+  const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, B = MAP.north.box, near = f.h / 2 / cy, over = cy - f.h / 2 / s, sea = over > B[1] + 70 && cx - f.w / 2 / s > B[0] + 12 && cx + f.w / 2 / s < B[2] - 12;
+  if (over < 0 && !sea && near < 6.2) s = near; s = Math.max(s, f.w / 2 / (MAP.w - cx));
+  return { s, x: f.x + f.w / 2 - cx * s, y: f.y + f.h / 2 - cy * s };
 }
 let routeT = 0;
+const put = (x, y) => `${(mv.x + x * mv.s).toFixed(2)}px ${(mv.y + y * mv.s).toFixed(2)}px`;
+function pins() { for (const p of spots) if (!p.wide) { const [x, y] = p.name.classList.contains('on') ? [p.x, p.y] : p.quiet || [p.x, p.y]; p.name.style.translate = put(x, y); } }   // a land's name moves beside its light
 function place(glide) {
   glide = !!glide && !still(); $('map').classList.toggle('glide', glide);
   $('land').style.transform = `translate(${mv.x}px, ${mv.y}px) scale(${mv.s})`;
@@ -236,7 +260,7 @@ function place(glide) {
   const f = clear(), up = innerWidth < 640; $('names').style.setProperty('--fs', Math.max(up ? 13 : 12, Math.min(16, 13 * mv.s)).toFixed(2) + 'px'); $('names').style.setProperty('--ws', Math.max(15, Math.min(28, 30.4 * mv.s)).toFixed(2) + 'px');
   // the name of a sea has a second place, for when its own is out of sight
   for (const p of spots) if (p.alt) { const seen = ([x, y]) => { const X = mv.x + x * mv.s, Y = mv.y + y * mv.s, w = Math.max(60, 80 * mv.s); return X > f.x + w && X < f.x + f.w - w && Y > f.y + 16 && Y < f.y + f.h - 16; }; [p.x, p.y] = !seen(p.home) && seen(p.alt) ? p.alt : p.home; }
-  for (const p of spots) { const v = `${(mv.x + p.x * mv.s).toFixed(2)}px ${(mv.y + p.y * mv.s).toFixed(2)}px`; for (const el of p.els) el.style.translate = v; }
+  for (const p of spots) { const v = put(p.x, p.y); for (const el of p.els) el.style.translate = v; } pins();
   $('lights').style.setProperty('--glow', Math.min(1, Math.max(.5, mv.s / (innerWidth < 640 ? .62 : 1.15))).toFixed(3));   // a small map takes a smaller light
   clearTimeout(lookT); if (held && !glide) lookT = setTimeout(detail, 140); else detail();   // while a finger moves the map, it waits
   tidy(); drawRoute(glide);
@@ -246,10 +270,10 @@ function settleMap(glide) { base = view === 'event' ? frame(EVENTS[at]) : rest()
 /* ---------- sharper pictures of the part of the map in view: squares cut from the full-size map, fetched as it closes in and let go after ---------- */
 const sheets = new Map(); let dropT = 0, lookT = 0;
 function want(m, f) {
-  const need = m.s * devicePixelRatio, T = MAP.tiles; if (need <= 2.1) return []; if (need <= 3.5) return [['home', MAP.home.src, MAP.home.box]];
+  const need = m.s * devicePixelRatio, T = MAP.tiles, top = (f.y - m.y) / m.s; if (need <= 2.1) return []; if (need <= 3.5 && (need < 2.8 || top > MAP.home.box[1])) return [['home', MAP.home.src, MAP.home.box]];
   const L = T.set[need > 5.6 ? 1 : 0], c = L.cell, at = (v, o) => Math.floor((v - o) / c), out = [], cx = (f.x + f.w / 2 - m.x) / m.s, cy = (f.y + f.h / 2 - m.y) / m.s, hw = f.w / 2 / m.s, hh = f.h / 2 / m.s;
-  for (let i = Math.max(0, at(cx - hw, L.x)); i <= Math.min(L.nx - 1, at(cx + hw, L.x)); i++) for (let j = Math.max(0, at(cy - hh, L.y)); j <= Math.min(L.ny - 1, at(cy + hh, L.y)); j++) {
-    const x = L.x + i * c, y = L.y + j * c; out.push([`${L.z}/${i}-${j}`, `${T.src}${L.z}/${i}-${j}.webp?v=${T.v}`, [x - 1, y - 1, x + c + 1, y + c + 1], Math.hypot(x + c / 2 - cx, y + c / 2 - cy)]);
+  for (let i = Math.max(0, at(cx - hw, L.x)); i <= Math.min(L.nx - 1, at(cx + hw, L.x)); i++) for (let j = Math.max(i > L.upto ? 0 : -L.up, at(cy - hh, L.y)); j <= Math.min(L.ny - 1, at(cy + hh, L.y)); j++) {
+    const x = L.x + i * c, y = L.y + j * c; if (j < -1 && (x + c <= MAP.north.box[0] || x >= MAP.north.box[2])) continue; out.push([`${L.z}/${i}-${j}`, `${T.src}${L.z}/${i}-${j}.webp?v=${T.v}`, [x - 1, y - 1, x + c + 1, y + c + 1], Math.hypot(x + c / 2 - cx, y + c / 2 - cy)]);
   }
   return out.sort((a, b) => a[3] - b[3]);   // the middle first
 }
@@ -266,36 +290,59 @@ function detail() {
 let spots = [];
 function loadMap() {
   const land = $('land'), img = $('mapimg'); land.style.width = img.style.width = MAP.w + 'px'; land.style.height = img.style.height = MAP.h + 'px';
-  const C = Object.entries(MAP.cities), tag = (t) => C.map(([n]) => `<${t} data-city="${esc(n)}"></${t}>`).join('');
+  // every place that can light: the cities, then the lands, hills, valleys and waters. Rivers have no single spot: they light along their course
+  const P = [...Object.entries(MAP.cities).map(([name, at]) => ({ name, at, kind: 'city', left: MAP.left.includes(name) })), ...Object.entries(MAP.places).map(([name, p]) => ({ ...p, name, quiet: p.name }))], R = Object.entries(MAP.rivers);
+  const tag = (t) => P.map((p) => `<${t} data-place="${esc(p.name)}"${p.kind === 'city' ? ` class="far${MAP.gone.cities.includes(p.name) ? ' gone' : ''}"` : ''}></${t}>`).join('');
   $('lights').innerHTML = tag('b'); $('rings').innerHTML = tag('i');
-  $('names').innerHTML = C.map(([n]) => `<span data-city="${esc(n)}"${MAP.left.includes(n) ? ' class="left"' : ''}><em>${esc(n)}</em></span>`).join('') + MAP.lands.map((l) => `<span class="wide${l.water ? ' water' : ''}" style="--turn:${l.turn || 0}deg"><em>${esc(l.name)}</em></span>`).join('');
-  const N = [...$('names').children], B = [...$('lights').children], I = [...$('rings').children];
-  spots = C.map(([, [x, y]], i) => ({ x, y, els: [B[i], I[i], N[i]], name: N[i], left: MAP.left.includes(C[i][0]) })).concat(MAP.lands.map((l, i) => ({ x: l.at[0], y: l.at[1], home: l.at, alt: l.else, from: l.from || 0, to: l.to || 99, wide: true, els: [N[C.length + i]], name: N[C.length + i] })));
+  $('names').innerHTML = P.map((p) => `<span data-place="${esc(p.name)}" class="${p.kind === 'city' ? '' : 'x ' + p.kind}${p.left ? ' left' : ''}"><em>${esc(p.name)}</em></span>`).join('') + R.map(([n]) => `<span data-place="${esc(n)}" class="x river"><em>${esc(n)}</em></span>`).join('') + MAP.lands.map((l) => `<span class="wide${l.water ? ' water' : ''}" style="--turn:${l.turn || 0}deg"><em>${esc(l.name)}</em></span>`).join('');
+  const N = [...$('names').children], B = [...$('lights').children], I = [...$('rings').children], k = P.length;
+  spots = P.map((p, i) => ({ x: p.at[0], y: p.at[1], els: [B[i], I[i]], name: N[i], left: !!p.left, city: p.kind === 'city', land: p.kind === 'land', only: !!p.only, quiet: p.quiet }))
+    .concat(R.map(([, v], i) => ({ x: v.at[0][0], y: v.at[0][1], ways: v.at, river: true, els: [], name: N[k + i] })))
+    .concat(MAP.lands.map((l, i) => ({ x: l.at[0], y: l.at[1], home: l.at, alt: l.else, from: l.from || 0, to: l.to || 99, wide: true, els: [N[k + R.length + i]], name: N[k + R.length + i] })));
+  const lay = (src, b, cls, id) => { const im = new Image(); im.alt = ''; im.draggable = false; im.className = cls; if (id) im.dataset.place = id; im.style.cssText = `left:${b[0]}px;top:${b[1]}px;width:${b[2] - b[0]}px;height:${b[3] - b[1]}px`; im.src = src; land.append(im); return im; };
+  for (const [n, v] of R) lay(v.src, v.box, 'river', n); lay(MAP.north.src, MAP.north.box, 'in');   // the lit river, and the open sea above the top of the map
   // a small copy shows first, and the full one takes its place once it has arrived
   img.onload = () => img.classList.add('in'); img.src = MAP.sm; const full = new Image(); full.src = MAP.src; full.decode().then(() => { img.src = full.src; }).catch(() => {});
 }
-// names are given room in turn: lit places, then cities, then the names of the seas
+// names are given room in turn: lit places, then cities, then the seas, then the lands, hills and waters that are not lit
 function tidy() {
-  const kept = [], f = clear(), order = (p) => (p.name.classList.contains('on') ? 0 : p.wide ? 2 : 1);
-  for (const p of [...spots].sort((a, b) => order(a) - order(b))) {
-    const em = p.name.firstElementChild, X = mv.x + p.x * mv.s, Y = mv.y + p.y * mv.s; let w = em.offsetWidth, h = em.offsetHeight, x, y;
-    if (p.wide) { const t = Math.abs(parseFloat(p.name.style.getPropertyValue('--turn')) || 0) > 45; if (t) [w, h] = [h, w]; x = X - w / 2; y = Y - h / 2; }
-    const g = order(p) ? em.offsetHeight / 1.2 * .4 : 19, side = (k) => { const mid = k === 'under' || k === 'above', off = order(p) ? 8 : 15; x = k === 'left' ? X - g - w : mid ? X - w / 2 : X + g; y = k === 'under' ? Y + off : k === 'above' ? Y - off - h : Y - h / 2; };
-    const box = () => [x - 3, y + 1, x + w + 3, y + h - 1], over = (q) => kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || q[0] < f.x || q[2] > f.x + f.w || (order(p) && spots.some((o) => !o.wide && o !== p && ((a, b) => a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2)(mv.x + o.x * mv.s, mv.y + o.y * mv.s)));
-    // a name that has no room on its own side of the dot is tried on the other, then under and over it
-    if (!p.wide) { const home = p.left ? 'left' : 'right', ways = [home, p.left ? 'right' : 'left'].concat(['under', 'above']); let k = ways.find((v) => { side(v); return !over(box()); }); if (!k) side(k = home); p.name.classList.toggle('left', k === 'left'); p.name.classList.toggle('under', k === 'under'); p.name.classList.toggle('above', k === 'above'); }
-    const q = box(), out = p.wide ? (mv.s < p.from || mv.s > p.to || q[0] < f.x + 6 || q[2] > f.x + f.w - 6 || q[1] < f.y + 6 || q[3] > f.y + f.h - 6) : order(p) && (X < f.x || q[0] < f.x || q[2] > f.x + f.w || q[3] > f.y + f.h);
-    const hit = out || kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || (order(p) && spots.some((o) => !o.wide && o !== p && ((a, b) => a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2)(mv.x + o.x * mv.s, mv.y + o.y * mv.s)));
-    p.name.classList.toggle('shy', !!hit); if (!hit) kept.push(q);
-    if (!p.wide && !order(p)) kept.push([X - 15, Y - 15, X + 15, Y + 15]);
+  const f = clear(), on = (p) => p.name.classList.contains('on'), rank = (p) => (on(p) ? (p.river ? .5 : 0) : p.city ? 1 : p.wide ? 2 : p.land ? 3 : 4), px = (x, y) => [mv.x + x * mv.s, mv.y + y * mv.s];
+  const lit = spots.filter((p) => on(p) && !p.river).map((p) => [p, ...px(p.x, p.y)]), kept = lit.map(([, X, Y]) => [X - 15, Y - 15, X + 15, Y + 15]);   // no name is written over a light
+  for (const [p, X, Y] of lit) p.els[0].style.setProperty('--dim', ((1 + lit.reduce((n, [o, a, b]) => n + (o === p ? 0 : Math.max(0, 1 - Math.hypot(a - X, b - Y) / 150)), 0)) ** -1.1).toFixed(2));
+  const dots = spots.filter((p) => p.city || (on(p) && !p.river)).map((p) => [p, ...px(p.x, p.y)]), hits = (q) => kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]), covers = (q, p) => dots.some(([o, a, b]) => o !== p && a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2);
+  const outside = (q, m) => q[0] < f.x + m || q[2] > f.x + f.w - m || q[1] < f.y + m || q[3] > f.y + f.h - m;
+  let named = false;
+  for (const p of [...spots].sort((a, b) => rank(a) - rank(b))) {
+    const c = p.name.classList, g0 = rank(p), em = p.name.firstElementChild; let w = em.offsetWidth, h = em.offsetHeight, x, y, [X, Y] = px(p.x, p.y), hide;
+    const box = () => [x - 3, y + 1, x + w + 3, y + h - 1];
+    if (p.only && g0) { c.add('shy'); continue; }
+    if (p.wide) {   // the name of a sea
+      if (Math.abs(parseFloat(p.name.style.getPropertyValue('--turn')) || 0) > 45) [w, h] = [h, w]; x = X - w / 2; y = Y - h / 2; hide = mv.s < p.from || mv.s > p.to || outside(box(), 6) || hits(box()) || covers(box(), p);
+    } else if (p.river) {   // it stands beside the river, at the first spot with room
+      hide = true; for (const [a, b] of p.ways) { [X, Y] = px(a, b); x = X; y = Y - h / 2; if (!outside(box(), 4) && !hits(box()) && !covers(box(), p)) { hide = false; p.x = a; p.y = b; p.name.style.translate = put(a, b); break; } }
+    } else if (p.land && g0) {   // the name of a land lies across it
+      c.remove('left', 'under', 'above'); [X, Y] = px(...(p.quiet || [p.x, p.y])); x = X - w / 2; y = Y - h / 2; hide = outside(box(), 4) || hits(box()) || covers(box(), p);
+    } else {   // everything with a mark: a name that has no room on its own side of it is tried on the other, then under and over it
+      const g = g0 ? h / 1.2 * .4 : 19, side = (k) => { const mid = k === 'under' || k === 'above', off = g0 ? 8 : 15; x = k === 'left' ? X - g - w : mid ? X - w / 2 : X + g; y = k === 'under' ? Y + off : k === 'above' ? Y - off - h : Y - h / 2; };
+      const bad = (over) => { const q = box(); return hits(q) || q[0] < f.x || q[2] > f.x + f.w || (!over && covers(q, p)); }, home = p.left ? 'left' : 'right', sides = [home, p.left ? 'right' : 'left', 'under', 'above'];
+      const k = sides.find((v) => { side(v); return !bad(); }) || (!g0 && sides.find((v) => { side(v); return !bad(true); }));   // a lit name may cover a dot when it has no other room
+      if (!k) side(home); for (const v of ['left', 'under', 'above']) c.toggle(v, (k || home) === v);
+      const q = box(); hide = g0 ? !k || X < f.x || q[3] > f.y + f.h || (!p.city && (hits([X - 5, Y - 5, X + 5, Y + 5]) || q[1] < f.y)) : !k && named;   // in a tight knot of lights, a name with no room at all is left to the open event
+      if (!hide && !g0) named = true;
+      if (!hide && g0 === 4) kept.push([X - 6, Y - 6, X + 6, Y + 6]);
+    }
+    c.toggle('shy', !!hide); if (!hide) kept.push(box());
   }
 }
-const onMap = (e) => e.places.filter((p) => MAP.cities[p]);
-function light() { const on = onMap(EVENTS[at]); for (const el of $('map').querySelectorAll('[data-city]')) el.classList.toggle('on', on.includes(el.dataset.city)); tidy(); drawRoute(false); }
+const onMap = (e) => e.places.filter((p) => AT[p]);
+function light() {
+  const e = EVENTS[at]; for (const el of $('map').querySelectorAll('[data-place]')) el.classList.toggle('on', e.places.includes(el.dataset.place));
+  const sank = EVENTS.findIndex((v) => v.id === MAP.gone.after); $('lights').classList.toggle('all', e.places.includes(WHOLE)); $('lights').classList.toggle('after', sank >= 0 && at > sank); pins(); tidy(); drawRoute(false);
+}
 // the open event also shows its route, where the text gives one; it joins named places and is not a road
 function drawRoute(glide) {
-  const e = EVENTS[at], way = MAP.routes[e.id] || e.route, r = view === 'event' && way && way.every((p) => MAP.cities[p]) && way.map((p) => MAP.cities[p]), svg = $('routes'); clearTimeout(routeT);
-  svg.innerHTML = r && r.length > 1 ? `<polyline points="${r.map((p) => `${(mv.x + p[0] * mv.s).toFixed(1)},${(mv.y + p[1] * mv.s).toFixed(1)}`).join(' ')}"/>` : '';
+  const e = EVENTS[at], ways = view !== 'event' ? [] : MAP.routes[e.id] || (e.route ? [e.route] : []), svg = $('routes'); clearTimeout(routeT);   // each way is a line of names, or of points on the map
+  svg.innerHTML = ways.map((w) => w.map((p) => (typeof p === 'string' ? AT[p] : p))).filter((w) => w.length > 1 && w.every(Boolean)).map((w) => `<polyline points="${w.map((p) => `${(mv.x + p[0] * mv.s).toFixed(1)},${(mv.y + p[1] * mv.s).toFixed(1)}`).join(' ')}"/>`).join('');
   if (glide) { svg.classList.remove('in'); routeT = setTimeout(() => svg.classList.add('in'), 560); } else if (!$('map').classList.contains('glide')) svg.classList.add('in'); else routeT = setTimeout(() => svg.classList.add('in'), 560);
 }
 // pinch, or double-tap, for a closer look; pinch out, or double-tap again, and the map goes back to rest
@@ -353,7 +400,7 @@ function paint() {
   }
   seen = [a, b];
   for (let i = Math.max(0, a - 5); i <= Math.min(tiles.length - 1, b + 5); i++) { const im = tiles[i].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }   // fetched a little ahead of the swipe
-  const n = Math.max(0, Math.min(EVENTS.length - 1, Math.round(pos))); if (n !== at && view === 'home') { at = n; light(); mark(); }
+  const n = Math.max(0, Math.min(EVENTS.length - 1, Math.round(pos))); if (n !== at && view === 'home') { at = n; follow(); light(); mark(); }
 }
 function mark() { strip.setAttribute('aria-activedescendant', 's' + at); for (const s of strip.querySelectorAll('[aria-selected]')) s.removeAttribute('aria-selected'); $('s' + at).setAttribute('aria-selected', 'true'); const e = EVENTS[at]; $('now').innerHTML = `<b>${esc(e.title)}</b><span>${era(e)}<br>${esc(bc(e))}</span>`; }
 // once a tile has come to rest in the centre, the sharper picture takes the place of the small one
@@ -391,7 +438,7 @@ function renderEvent(turn) {
       ${e.impact ? `<h2 class="led">What it led to</h2><p class="imp">${esc(e.impact)}</p>` : ''}
       ${e.chronologyNote ? `<p class="note">${esc(e.chronologyNote)}</p>` : ''}
       <dl>${row('Scripture', e.refs.map((r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>` : esc(r.label))).join(''))}
-        ${row('People', esc(e.people.join(', ')))}${row('Places', esc(e.places.join(', ')) + (onMap(e).length ? '' : `${e.places.length ? ' · ' : ''}<span style="color:var(--faint)">not on the map</span>`))}</dl>
+        ${row('People', esc(e.people.join(', ')))}${row('Places', esc(e.places.map((p, i) => (i ? p.replace(/^The /, 'the ') : p)).join(', ')) + (onMap(e).length ? '' : `${e.places.length ? ' · ' : ''}<span style="color:var(--faint)">not on the map</span>`))}</dl>
     </div>`;
   const hi = el.querySelector('.hi'); if (hi) { const done = () => hi.classList.add('in'); if (hi.complete && hi.naturalWidth) done(); else hi.addEventListener('load', done, { once: true }); }
   el.scrollTop = 0; slideMap(); document.title = e.title + ' · Keeper’s Codex';
@@ -425,6 +472,7 @@ addEventListener('keydown', (e) => {
 function nav(v) { history.pushState({ inApp: true }, '', '#' + EVENTS[at].id); show(v, true); }
 function shut() { if (history.state && history.state.inApp) history.back(); else { history.replaceState(null, '', location.pathname + location.search); show('home', true); } }
 let flight = null;
+const MOVED = {};   // events folded into another one: where their links lead now
 function show(v, glide) {
   if (flight) flight(); const was = view, tile = tiles[at].querySelector('.pic'), hero = () => $('event').querySelector('.hero');
   glide = glide && was !== v && !still(); const from = glide && (v === 'event' ? tile : hero()).getBoundingClientRect();
@@ -439,7 +487,7 @@ function show(v, glide) {
   flight = () => { flight = null; a.cancel(); g.remove(); end.classList.remove('away'); }; a.onfinish = () => flight && flight();
 }
 function route(glide) {
-  const m = /^(map\/?)?(.*)$/.exec(decodeURIComponent(location.hash.slice(1))), i = m[2] ? EVENTS.findIndex((e) => e.id === m[2]) : -1;
+  const m = /^(map\/?)?(.*)$/.exec(decodeURIComponent(location.hash.slice(1))), i = m[2] ? EVENTS.findIndex((e) => e.id === (MOVED[m[2]] || m[2])) : -1;
   if (i >= 0) at = i; const v = i >= 0 && !m[1] ? 'event' : 'home';
   if (v === 'home' && location.hash) history.replaceState(null, '', location.pathname + location.search);
   if (v === view && glide) { if (v === 'event') { renderEvent(true); settleMap(true); light(); } toTile(at); return; }
@@ -449,23 +497,26 @@ addEventListener('popstate', () => { if (EVENTS.length) route(true); });
 addEventListener('resize', () => { if (!EVENTS.length) return; if (flight) flight(); measure(); toTile(at); slideMap(); settleMap(false); });
 
 /* ---------- start ---------- */
+const STORY = 'c10';   // the story from Nephi's landing to Cumorah
 // on a device where codex-v2.html is set to editing, the timeline shows the work kept there; this page never changes it
 async function drafts() {
   if (!keep.get('edit', false)) return null;
   const db = await new Promise((res, rej) => { const r = indexedDB.open('codex', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const ask = (fn) => new Promise((res, rej) => { const q = fn(db.transaction('kv').objectStore('kv')); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   for (const k of await ask((o) => o.getAllKeys())) if (String(k).startsWith('img:')) imgs.set(k.slice(4), URL.createObjectURL(await ask((o) => o.get(k))));
-  const d = await ask((o) => o.get('draft')); return d && d.data;
+  const d = await ask((o) => o.get('draft')); return d && d.data && d.data.some((e) => e.id === 'L14') ? d.data : null;   // a copy from before the story reached Cumorah stays in codex-v2.html
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/satellite.json?v=5')]); if (!r.ok || !a.ok) throw new Error('data');
-    let all = await r.json(); MAP = await a.json();
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c10a'), fetch('data/satellite.json?v=6')]); if (!r.ok || !a.ok) throw new Error('data');
+    let all = await r.json(); MAP = await a.json(); AT = { ...MAP.cities, ...Object.fromEntries(Object.entries(MAP.places).map(([n, p]) => [n, p.at])) };
     try { all = (await drafts()) || all; } catch (e) {}
+    for (const e of all) if (e.removed && e.mergedInto) MOVED[e.id] = e.mergedInto;
     EVENTS = all.filter((e) => !e.hidden && !e.removed && !e.draft); if (!EVENTS.length) throw new Error('empty');
   } catch (e) { $('load').textContent = 'The codex couldn’t load. Check the connection and open it again.'; return; }
-  // it opens where it was left; the first time, on the first event that has a picture
-  const last = EVENTS.findIndex((e) => e.id === keep.get('at', '')); at = last >= 0 ? last : Math.max(0, EVENTS.findIndex(hasArt));
+  // it opens where it was left; the first time, and once after the story is recut, at the beginning
+  if (keep.get('story', '') !== STORY) { keep.set('story', STORY); keep.set('at', ''); }
+  at = Math.max(0, EVENTS.findIndex((e) => e.id === keep.get('at', '')));
   measure(); renderStrip(); loadMap(); route(false); document.fonts && document.fonts.ready.then(tidy);
   $('load').classList.add('out'); setTimeout(() => $('load').remove(), 600);
 })();

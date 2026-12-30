@@ -1,7 +1,7 @@
 {
  "name": "Keeper's Codex",
  "short_name": "Codex",
- "description": "An illustrated timeline of the Book of Mormon, from the first year of the judges to Coriantumr's attack on Zarahemla.",
+ "description": "The story of the Nephites on a map, from Nephi's landing in the promised land to the last battle at the hill Cumorah.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

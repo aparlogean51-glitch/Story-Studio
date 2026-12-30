@@ -110,3 +110,26 @@ The timeline was recut as the story of the Nephites seen from a distance: who le
 - **Order changed:** the sons of Mosiah now choose their mission (M01) before the judges begin, following Mosiah 28:1–10 and 29:3. Alma 17:6 gives the first year of the judges.
 - **Dates for A01–A06** are those of the chapter headings. Omni gives only a range, about 323–130 BC.
 - **Left out rather than merged:** the Jaredite record (B08), the persecution of the Amulonites' converts (M10), the Church's growth in years 12–14 (E21), Korihor (M14), Corianton (M21) and Morianton (W08).
+
+
+# From the first inheritance to Cumorah (30 December 2026)
+
+Alex asked for the timeline to run from Nephi landing at the land of first inheritance to the destruction of the Nephites at the hill Cumorah, and for every event to have its place marked on the map. 47 events are shown, up from 38. Nothing was deleted: the events that came off are marked `removed`, with `mergedInto` naming the event that now carries each one. The full earlier file is `backup/register-c9a.json`.
+
+- **The test for keeping an event:** does the story still make sense without it?
+- **New (L01–L14):** Nephi and Lehi in prison, the chief judge's killer named, Samuel on the wall, the night without darkness, the gathering against the robbers, the fall of the judges, the three days of darkness, Christ at Bountiful, the two hundred years of peace, the return of the old names, Mormon's first command, the treaty at the narrow passage, Mormon's refusal, and Cumorah.
+- **Brought back:** W21, W25, W27, W30, W32 and W33, rewritten.
+- **Folded into others:** A01 into A02, E02 into E06, E09 into E16, M09 and E19 into M08, W00 into W01, W06 into W07, W10 into W11, W13 into W14, W16 into W19, C05 into W21.
+- **Years AD** are the record's own count from the sign of Christ's birth (3 Nephi 2:8). Years of the judges are turned into BC as before, with year 1 as 91 BC, so the sign in year 92 falls in AD 1.
+- **L10 is dated to 231**, when the whole people divides (4 Nephi 1:35). Its account runs from 201 to about 320.
+- **Two claims to be careful with.** Amalickiah's second army was smaller than his first (Alma 51:11). Coriantumr reached Zarahemla because the strongest armies were on the borders (Helaman 1:26).
+
+## Places added to the map
+
+Every place an event names is now marked in `satellite.json`, under `places` and `rivers`, with the verse that says where it was. The positions are Alex's or a reading of the verse on his terrain. They are not claims about real geography.
+
+- **From Alex's own maps:** First Inheritance and Desolation (his marked map of 21 December 2026), Hill Cumorah (his Land of Promise map).
+- **From the layout of his labelled map of June 2026, fitted to the final terrain:** Antionum, Hill Onidah, Minon, David, Joshua, Shemlon, Jershon and the valley of Gideon.
+- **Placed from the text:** the waters of Mormon (in the borders of the land, near Jerusalem: Mosiah 18:4, Alma 21:1), the waters of Sebus (Alma 17:26), Middoni ("down" from Ishmael: Alma 20:7), Hill Amnihu (east of the Sidon by Zarahemla: Alma 2:15), Hill Riplah (east of the Sidon above Manti: Alma 43:31–35), Mount Antipas (Alma 47:7), Hill Shim (on the way to Cumorah: Ether 9:3), the narrow neck and narrow passage (the narrowest crossing on the map, between Bountiful and Desolation: Alma 22:32), Amalickiah's camp (on the beach by Bountiful: Alma 51:32) and the wilderness north of Antiparah (Alma 56:36–42).
+- **"The whole land"** lights every city, for things that happened everywhere. After the destruction in AD 34 it leaves out Moroni and Jerusalem, which had sunk (3 Nephi 9:4, 7).
+- **Dotted lines** join named places or show a voyage. They are not roads. The record does not say which way Lehi's ship came in, or where Hagoth's ships went.
