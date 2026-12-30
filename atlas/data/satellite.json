@@ -1,0 +1,241 @@
+{
+ "name": "War for the Word",
+ "src": "assets/satellite/main.webp?v=1",
+ "sm": "assets/satellite/main-sm.webp?v=1",
+ "w": 2031.0,
+ "h": 1741.5,
+ "cities": {
+  "Zarahemla": [
+   1204.7,
+   569.2
+  ],
+  "Gideon": [
+   1253.4,
+   599.5
+  ],
+  "Manti": [
+   1259.9,
+   721.5
+  ],
+  "Melek": [
+   1115.7,
+   611.1
+  ],
+  "Ammonihah": [
+   1176.8,
+   485.8
+  ],
+  "Noah": [
+   1193.2,
+   396.5
+  ],
+  "Zeezrom": [
+   1196.2,
+   694.9
+  ],
+  "Cumeni": [
+   1105.4,
+   723.2
+  ],
+  "Antiparah": [
+   1027.9,
+   773.4
+  ],
+  "Judea": [
+   1101.3,
+   662.0
+  ],
+  "Moroni": [
+   1426.6,
+   710.2
+  ],
+  "Nephihah": [
+   1368.3,
+   715.8
+  ],
+  "Lehi": [
+   1494.9,
+   652.9
+  ],
+  "Morianton": [
+   1433.6,
+   545.7
+  ],
+  "Omner": [
+   1338.3,
+   484.7
+  ],
+  "Gid": [
+   1371.2,
+   398.1
+  ],
+  "Mulek": [
+   1252.1,
+   365.0
+  ],
+  "Bountiful": [
+   1193.3,
+   309.1
+  ],
+  "Nephi": [
+   1289.9,
+   906.4
+  ],
+  "Aaron": [
+   1412.3,
+   615.2
+  ],
+  "Amulon": [
+   1087.5,
+   812.2
+  ],
+  "Helam": [
+   1188.0,
+   842.5
+  ],
+  "Shimnilom": [
+   1304.6,
+   823.2
+  ],
+  "Ishmael": [
+   1124.7,
+   894.1
+  ],
+  "Ani-Anti": [
+   1245.9,
+   862.3
+  ],
+  "Lemuel": [
+   1328.7,
+   856.9
+  ],
+  "Shilom": [
+   1287.1,
+   881.3
+  ],
+  "Jerusalem": [
+   1214.3,
+   905.3
+  ]
+ },
+ "left": [
+  "Bountiful",
+  "Mulek",
+  "Ammonihah",
+  "Nephihah"
+ ],
+ "areas": {
+  "west": {
+   "name": "",
+   "src": "assets/satellite/western-front.webp?v=1",
+   "box": [
+    950,
+    540,
+    1330,
+    840
+   ]
+  },
+  "east": {
+   "name": "",
+   "src": "assets/satellite/eastern-front.webp?v=1",
+   "box": [
+    1125,
+    250,
+    1560,
+    785
+   ]
+  },
+  "zarahemla": {
+   "name": "",
+   "src": "assets/satellite/land-of-zarahemla.webp?v=1",
+   "box": [
+    945,
+    250,
+    1560,
+    800
+   ]
+  },
+  "nephi": {
+   "name": "",
+   "src": "assets/satellite/land-of-nephi.webp?v=1",
+   "box": [
+    975,
+    690,
+    1485,
+    1110
+   ]
+  },
+  "both": {
+   "name": "",
+   "src": "assets/satellite/nephi-to-zarahemla.webp?v=1",
+   "box": [
+    955,
+    480,
+    1485,
+    985
+   ]
+  },
+  "desolation": {
+   "name": "",
+   "src": "assets/satellite/land-of-desolation.webp?v=1",
+   "box": [
+    720,
+    0,
+    1330,
+    400
+   ]
+  }
+ },
+ "forEvent": {
+  "M15": {
+   "area": "east",
+   "show": [
+    1240,
+    330,
+    1530,
+    770
+   ]
+  },
+  "W00": {
+   "area": "zarahemla",
+   "show": [
+    1060,
+    400,
+    1520,
+    770
+   ]
+  },
+  "W06": {
+   "area": "zarahemla"
+  }
+ },
+ "routes": {
+  "W11": [
+   "Moroni",
+   "Lehi",
+   "Morianton",
+   "Omner",
+   "Gid",
+   "Mulek",
+   "Bountiful"
+  ]
+ },
+ "lands": [
+  {
+   "name": "West Sea",
+   "at": [
+    826,
+    561
+   ],
+   "water": true
+  },
+  {
+   "name": "East Sea",
+   "at": [
+    1479,
+    251
+   ],
+   "water": true
+  }
+ ]
+}

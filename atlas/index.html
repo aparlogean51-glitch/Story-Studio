@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- the map ---------- */
 #map { position: fixed; inset: 0; overflow: hidden; touch-action: none; background: var(--sea); }
-#sea { position: absolute; inset: 0; background: url(assets/relief/sea.webp?v=2) 0 0 / 420px; }
+#sea { position: absolute; inset: 0; background: url(assets/satellite/sea.webp?v=1) 0 0 / 420px; }
 /* the main map, with the detailed map of one part laid exactly over its own ground */
 #land { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 #land img { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: opacity; }
@@ -53,17 +53,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    while it zooms. The light is blended with the map under it, so nothing between the two may form a layer of its own. */
 #lights b, #rings i, #names span { position: absolute; left: 0; top: 0; pointer-events: none; }
 #map.glide #lights b, #map.glide #rings i { transition: translate var(--slow) var(--ease), opacity .45s; } #map.glide #names span { transition: translate var(--slow) var(--ease), opacity .35s; }
-#lights b { width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; opacity: 0; transition: opacity .45s; background: radial-gradient(closest-side, rgb(168,120,48), rgb(120,80,26) 30%, rgb(56,34,8) 64%, #000); mix-blend-mode: color-dodge; }
+#lights b { width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; opacity: 0; scale: var(--glow, 1); transition: opacity .45s; background: radial-gradient(closest-side, rgb(168,120,48), rgb(120,80,26) 30%, rgb(56,34,8) 64%, #000); mix-blend-mode: color-dodge; }
 #rings i { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; opacity: 0; transition: opacity .45s; border: 2px solid #fff0bd; box-shadow: 0 0 0 1.5px rgba(40,20,0,.55), 0 0 16px 4px rgba(255,190,60,.75), inset 0 0 8px rgba(255,200,80,.5); }
 #rings i::before { content: ""; position: absolute; inset: -52px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,196,84,.34), rgba(255,180,60,.12) 55%, transparent); z-index: -1; }
 #lights b.on, #rings i.on { opacity: 1; animation: breathe 2.8s ease-in-out infinite; }
-@keyframes breathe { 50% { scale: 1.09; } }
+@keyframes breathe { 50% { scale: calc(var(--glow, 1) * 1.09); } }
 /* names: every city has its dot; a name gives way when there is no room for it */
-#names span::before { content: ""; position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: #f6ecd6; box-shadow: 0 0 0 1.5px rgba(6,16,26,.75), 0 1px 4px #000; }
+#names span::before { content: ""; position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: #efc35d; box-shadow: 0 0 0 1.5px rgba(6,16,26,.75), 0 1px 4px #000; }
 #names em { position: absolute; left: 11px; top: 0; transform: translateY(-52%); white-space: nowrap; font: 500 15px/1.2 var(--serif); color: #f3e9d4; text-shadow: 0 0 3px #06121c, 0 0 6px #06121c, 0 1px 2px #06121c; transition: opacity .3s, color .3s; }
 #names span.left em { left: auto; right: 11px; }
 #names span.on { z-index: 1; } #names span.on::before { background: #fff6d8; } #names span.on em { left: 19px; font-size: 18px; font-weight: 600; color: #ffe3a0; } #names span.on.left em { left: auto; right: 19px; }
 #names span.under em, #names span.on.under em { left: 0; right: auto; transform: translate(-50%, 15px); }
+  #names span.under:not(.on) em { transform: translate(-50%, 8px); }
+  #names span.above em { left: 0; right: auto; transform: translate(-50%, calc(-100% - 8px)); } #names span.on.above em { left: 0; right: auto; transform: translate(-50%, calc(-100% - 15px)); }
 #names span.shy em { opacity: 0; }
 #names span.wide::before { content: none; } #names span.wide em { left: 0; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); font: 600 12px/1.4 var(--ui); letter-spacing: .3em; text-transform: uppercase; text-align: center; white-space: pre; color: rgba(246,236,214,.8); }
 #names span.water em { font: italic 500 17px/1.3 var(--serif); letter-spacing: .14em; text-transform: none; color: rgba(190,222,232,.85); }
@@ -151,9 +153,9 @@ body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events:
    Keeper's Codex: a map, a timeline to swipe, and one event at a time.
    Swiping brings an event to the centre, where its tile grows to double size and its places light up on the main map.
    Double-tapping the centre tile opens the event, and the map zooms in to the detailed map of that part of the land.
-   Everything shown comes from data/register.json (the events) and data/relief.json (the maps, and where each city sits).
+   Everything shown comes from data/register.json (the events) and data/satellite.json (the maps, and where each city sits).
    Search, the views, the map styles and editing are in codex-v2.html, the version before this one.
-   A detailed map is a picture of one box of the main map. To replace one, put a new picture of the same box in assets/relief.
+   A detailed map is a picture of one box of the main map. To replace one, put a new picture of the same box in assets/satellite.
    The address after the # says what is open: #W03 is that event; #map/W03 is the timeline resting on it.
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
@@ -184,8 +186,8 @@ function clear() {
 const span = (pts, l, t, r, b) => [Math.min(...pts.map((p) => p[0])) - l, Math.min(...pts.map((p) => p[1])) - t, Math.max(...pts.map((p) => p[0])) + r, Math.max(...pts.map((p) => p[1])) + b];
 // the timeline: one resting place for every event, with every city in the clear part of the screen
 function rest() {
-  const f = clear(), [x1, y1, x2, y2] = span(Object.values(MAP.cities), 60, 60, 140, 50);
-  const s = Math.min(f.w / (x2 - x1), f.h / (y2 - y1), Math.max(f.w / MAP.w, f.h / MAP.h));
+  const f = clear(), [x1, y1, x2, y2] = span(Object.values(MAP.cities), 40, 45, 85, 35);
+  const s = Math.min(f.w / (x2 - x1), f.h / (y2 - y1));
   const x = Math.max(f.x + f.w - MAP.w * s, Math.min(f.x, f.x + f.w / 2 - (x1 + x2) / 2 * s)), y = Math.min(f.y, f.y + f.h - y2 * s);
   return { s, x, y: Math.max(y, f.y - y1 * s) };
 }
@@ -193,15 +195,15 @@ function rest() {
 function areaOf(e) {
   if (MAP.forEvent[e.id]) return MAP.forEvent[e.id].area;
   const pts = onMap(e).map((p) => MAP.cities[p]); if (!pts.length) return '';
-  const [x1, y1, x2, y2] = span(pts, 25, 25, 25, 25), war = e.category === 'War of the Judges';
-  return (war ? ['west', 'east', 'zarahemla', 'nephi', 'desolation'] : ['zarahemla', 'nephi', 'desolation']).find((k) => { const b = MAP.areas[k].box; return x1 >= b[0] && y1 >= b[1] && x2 <= b[2] && y2 <= b[3]; }) || '';
+  const [x1, y1, x2, y2] = span(pts, 12, 12, 12, 12), war = e.category === 'War of the Judges';
+  return (war ? ['west', 'east', 'zarahemla', 'nephi', 'both'] : ['zarahemla', 'nephi', 'both']).find((k) => { const b = MAP.areas[k].box; return x1 >= b[0] && y1 >= b[1] && x2 <= b[2] && y2 <= b[3]; }) || '';
 }
 function frame(e) {
   const f = clear(), a = MAP.areas[areaOf(e)], pts = onMap(e).map((p) => MAP.cities[p]); if (!a && !pts.length) return rest();
   const box = a ? a.box : [0, 0, MAP.w, MAP.h], show = MAP.forEvent[e.id] && MAP.forEvent[e.id].show, q = show || (pts.length ? span(pts, 0, 0, 0, 0) : box);
   const [l, t, r, d] = show || !pts.length ? [0, 0, 0, 0] : f.w < 640 ? [84, 34, 92, 34] : [104, 80, 120, 80];
   const fill = (k) => Math.max(f.w / (k[2] - k[0]), f.h / (k[3] - k[1])), fit = Math.min((f.w - l - r) / Math.max(1, q[2] - q[0]), (f.h - t - d) / Math.max(1, q[3] - q[1]));
-  const s = Math.max(fill([0, 0, MAP.w, MAP.h]), Math.min(fit, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400)))), w = f.w / s, h = f.h / s, b = [q[0] - l / s, q[1] - t / s, q[2] + r / s, q[3] + d / s];
+  const s = Math.max(fill([0, 0, MAP.w, MAP.h]), Math.min(fit, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400) * 1.75))), w = f.w / s, h = f.h / s, b = [q[0] - l / s, q[1] - t / s, q[2] + r / s, q[3] + d / s];
   const hold = (c, half, lo, hi) => (hi - lo <= half * 2 ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, c)));
   let cx = hold((b[0] + b[2]) / 2, w / 2, box[0], box[2]), cy = hold((b[1] + b[3]) / 2, h / 2, box[1], box[3]);
   if (show || pts.length) { cx = Math.max(b[2] - w / 2, Math.min(b[0] + w / 2, cx)); cy = Math.max(b[3] - h / 2, Math.min(b[1] + h / 2, cy)); if (b[2] - b[0] > w) cx = (b[0] + b[2]) / 2; if (b[3] - b[1] > h) cy = (b[1] + b[3]) / 2; }
@@ -214,6 +216,7 @@ function place(glide) {
   $('land').style.transform = `translate(${mv.x}px, ${mv.y}px) scale(${mv.s})`;
   $('sea').style.backgroundSize = 512 * mv.s + 'px'; $('sea').style.backgroundPosition = `${mv.x}px ${mv.y}px`;
   for (const p of spots) { const v = `${(mv.x + p.x * mv.s).toFixed(2)}px ${(mv.y + p.y * mv.s).toFixed(2)}px`; for (const el of p.els) el.style.translate = v; }
+  $('lights').style.setProperty('--glow', Math.min(1, mv.s / .62).toFixed(3));   // a small map takes a smaller light
   detail(); tidy(); drawRoute(glide);
 }
 function settleMap(glide) { base = view === 'event' ? frame(EVENTS[at]) : rest(); held = false; Object.assign(mv, base); place(glide); }
@@ -221,7 +224,7 @@ function settleMap(glide) { base = view === 'event' ? frame(EVENTS[at]) : rest()
 /* ---------- the detailed maps: one is fetched as the map closes in on it, and let go when the map goes back ---------- */
 const sheets = new Map(); let dropT = 0;
 function detail() {
-  const f = clear(), cx = (f.x + f.w / 2 - mv.x) / mv.s, cy = (f.y + f.h / 2 - mv.y) / mv.s, near = mv.s * devicePixelRatio > 1.9;
+  const f = clear(), cx = (f.x + f.w / 2 - mv.x) / mv.s, cy = (f.y + f.h / 2 - mv.y) / mv.s, near = mv.s * devicePixelRatio > 2.6;
   let k = !held && view === 'event' ? areaOf(EVENTS[at]) : '';
   if (!k && near) k = Object.keys(MAP.areas).filter((n) => { const b = MAP.areas[n].box; return cx > b[0] && cx < b[2] && cy > b[1] && cy < b[3]; }).sort((m, n) => { const c = (q) => { const b = MAP.areas[q].box; return Math.hypot((b[0] + b[2]) / 2 - cx, (b[1] + b[3]) / 2 - cy); }; return c(m) - c(n); })[0] || '';
   if (view === 'event' && !held) { const n = areaOf(EVENTS[at]); $('area').textContent = n ? MAP.areas[n].name : ''; }
@@ -255,10 +258,10 @@ function tidy() {
     }
     const em = p.name.firstElementChild, X = mv.x + p.x * mv.s, Y = mv.y + p.y * mv.s; let w = em.offsetWidth, h = em.offsetHeight, x, y;
     if (p.wide) { const t = Math.abs(parseFloat(p.name.style.getPropertyValue('--turn')) || 0) > 45; if (t) [w, h] = [h, w]; x = X - w / 2; y = Y - h / 2; }
-    const g = order(p) ? 11 : 19, side = (k) => { x = k === 'left' ? X - g - w : k === 'under' ? X - w / 2 : X + g; y = k === 'under' ? Y + 15 : Y - h / 2; };
-    const box = () => [x - 3, y + 1, x + w + 3, y + h - 1], over = (q) => kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || q[0] < f.x || q[2] > f.x + f.w;
-    // a name that has no room on its own side of the dot is tried on the other, and a lit one under it
-    if (!p.wide) { const home = p.left ? 'left' : 'right', ways = [home, p.left ? 'right' : 'left'].concat(order(p) ? [] : ['under']); let k = ways.find((v) => { side(v); return !over(box()); }); if (!k) side(k = home); p.name.classList.toggle('left', k === 'left'); p.name.classList.toggle('under', k === 'under'); }
+    const g = order(p) ? 11 : 19, side = (k) => { const mid = k === 'under' || k === 'above', off = order(p) ? 8 : 15; x = k === 'left' ? X - g - w : mid ? X - w / 2 : X + g; y = k === 'under' ? Y + off : k === 'above' ? Y - off - h : Y - h / 2; };
+    const box = () => [x - 3, y + 1, x + w + 3, y + h - 1], over = (q) => kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || q[0] < f.x || q[2] > f.x + f.w || (order(p) && spots.some((o) => !o.wide && o !== p && ((a, b) => a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2)(mv.x + o.x * mv.s, mv.y + o.y * mv.s)));
+    // a name that has no room on its own side of the dot is tried on the other, then under and over it
+    if (!p.wide) { const home = p.left ? 'left' : 'right', ways = [home, p.left ? 'right' : 'left'].concat(['under', 'above']); let k = ways.find((v) => { side(v); return !over(box()); }); if (!k) side(k = home); p.name.classList.toggle('left', k === 'left'); p.name.classList.toggle('under', k === 'under'); p.name.classList.toggle('above', k === 'above'); }
     const q = box(), out = p.wide ? (mv.s < p.from || (view === 'event' && em.textContent === $('area').textContent) || mv.s > p.to || q[0] < f.x + 6 || q[2] > f.x + f.w - 6 || q[1] < f.y + 6 || q[3] > f.y + f.h - 6) : order(p) && (X < f.x || q[0] < f.x || q[2] > f.x + f.w || q[3] > f.y + f.h);
     const hit = out || kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || (order(p) && spots.some((o) => !o.wide && o !== p && ((a, b) => a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2)(mv.x + o.x * mv.s, mv.y + o.y * mv.s)));
     p.name.classList.toggle('shy', !!hit); if (!hit) kept.push(q);
@@ -269,7 +272,7 @@ const onMap = (e) => e.places.filter((p) => MAP.cities[p]);
 function light() { const on = onMap(EVENTS[at]); for (const el of $('map').querySelectorAll('[data-city]')) el.classList.toggle('on', on.includes(el.dataset.city)); tidy(); drawRoute(false); }
 // the open event also shows its route, where the text gives one; it joins named places and is not a road
 function drawRoute(glide) {
-  const e = EVENTS[at], r = view === 'event' && e.route && e.route.every((p) => MAP.cities[p]) && e.route.map((p) => MAP.cities[p]), svg = $('routes'); clearTimeout(routeT);
+  const e = EVENTS[at], way = MAP.routes[e.id] || e.route, r = view === 'event' && way && way.every((p) => MAP.cities[p]) && way.map((p) => MAP.cities[p]), svg = $('routes'); clearTimeout(routeT);
   svg.innerHTML = r && r.length > 1 ? `<polyline points="${r.map((p) => `${(mv.x + p[0] * mv.s).toFixed(1)},${(mv.y + p[1] * mv.s).toFixed(1)}`).join(' ')}"/>` : '';
   if (glide) { svg.classList.remove('in'); routeT = setTimeout(() => svg.classList.add('in'), 560); } else if (!$('map').classList.contains('glide')) svg.classList.add('in'); else routeT = setTimeout(() => svg.classList.add('in'), 560);
 }
@@ -277,10 +280,10 @@ function drawRoute(glide) {
 (() => {
   const el = $('map'), pts = new Map(); let pan = null, pinch = null, last = 0, tap = null;
   const hold = (s, x, y) => {
-    mv.s = Math.min(Math.max(3.2, base.s * 1.5), Math.max(base.s * .9, s)); held = true; const f = clear(), cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+    mv.s = Math.min(Math.max(5, base.s * 1.5), Math.max(base.s * .9, s)); held = true; const f = clear(), cx = f.x + f.w / 2, cy = f.y + f.h / 2;
     mv.x = Math.min(cx, Math.max(cx - MAP.w * mv.s, x)); mv.y = Math.min(cy, Math.max(cy - MAP.h * mv.s, y));
   };
-  const zoom = (from, s, x, y, x0, y0) => { s = Math.min(Math.max(3.2, base.s * 1.5), Math.max(base.s * .9, s)); const r = s / from.s; hold(s, x - (x0 - from.x) * r, y - (y0 - from.y) * r); };
+  const zoom = (from, s, x, y, x0, y0) => { s = Math.min(Math.max(5, base.s * 1.5), Math.max(base.s * .9, s)); const r = s / from.s; hold(s, x - (x0 - from.x) * r, y - (y0 - from.y) * r); };
   const mid = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
   el.addEventListener('pointerdown', (e) => {
     if (!MAP) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (err) {}
@@ -430,7 +433,7 @@ async function drafts() {
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/relief.json?v=p2')]); if (!r.ok || !a.ok) throw new Error('data');
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/satellite.json?v=1')]); if (!r.ok || !a.ok) throw new Error('data');
     let all = await r.json(); MAP = await a.json();
     try { all = (await drafts()) || all; } catch (e) {}
     EVENTS = all.filter((e) => !e.hidden && !e.removed && !e.draft); if (!EVENTS.length) throw new Error('empty');
