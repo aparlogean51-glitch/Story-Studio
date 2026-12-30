@@ -133,3 +133,10 @@ Every place an event names is now marked in `satellite.json`, under `places` and
 - **Placed from the text:** Jershon (by the east sea, joining Bountiful on the south: Alma 27:22), the valley of Gideon (around the city: Alma 6:7), the waters of Mormon (in the borders of the land, near Jerusalem: Mosiah 18:4, Alma 21:1), the waters of Sebus (Alma 17:26), Middoni ("down" from Ishmael: Alma 20:7), Hill Amnihu (east of the Sidon by Zarahemla: Alma 2:15), Hill Riplah (east of the Sidon above Manti: Alma 43:31–35), Mount Antipas (Alma 47:7), Hill Shim (on the way to Cumorah: Ether 9:3), the narrow neck and narrow passage (the narrowest crossing on the map, between Bountiful and Desolation: Alma 22:32), Amalickiah's camp (on the beach by Bountiful: Alma 51:32) and the wilderness north of Antiparah (Alma 56:36–42).
 - **"The whole land"** lights every city, for things that happened everywhere. After the destruction in AD 34 it leaves out Moroni and Jerusalem, which had sunk (3 Nephi 9:4, 7).
 - **Dotted lines** join named places or show a voyage. They are not roads. The record does not say which way Lehi's ship came in, or where Hagoth's ships went.
+
+## The map styles (December 30, 2026)
+
+The menu in the top right corner changes the map between Satellite, Mosaic and Papyrus. All three are Alex's own maps of the same land, drawn to the same frame, so every city, place, light and route keeps its position. The full pictures are on the `map-images` branch (`map-images/mosaic.jpg`, `map-images/papyrus.jpg`).
+
+- Mosaic: the picture is his. Past its left and bottom edges, and above Cumorah, the sea was continued with pieces of its own tiles.
+- Papyrus: the glyph border and the black line along the top are left off here, because the page shows only part of the map. The papyrus carries on where they were, and the wave curls just above Cumorah were finished with curls from the same island's south shore. His original is unchanged.

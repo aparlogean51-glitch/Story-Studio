@@ -29,6 +29,9 @@
   --judges: #f0705a; --wars: #c9917f; --church: #7fbf9a; --mission: #b49be0; --political: #e2ad3b; --migration: #7fa6d9;
   --serif: 'Literata', 'Iowan Old Style', Palatino, Georgia, serif; --ui: 'Inter', -apple-system, 'Helvetica Neue', system-ui, sans-serif;
   --col: 320px; --lead: 0px; --bw: 292px; --bh: 195px; --th: 97px; --pitch: 131px; --foot: 0px; --ease: cubic-bezier(.22,.7,.2,1); --slow: .55s;
+  /* lettering and lights on the map: these suit the satellite map */
+  --t-city: #fbf1dc; --t-lit: #ffe3a0; --t-place: rgba(249,240,219,.9); --t-land: rgba(250,240,216,.82); --t-water: #c3e2ef; --t-sea: #e9e6da; --halo: #060d18; --halo-sea: #04101c;
+  --dot: #f0c45c; --dot-lit: #fff6d8; --dot-place: #efe3c4; --dot-water: #a9d6ea; --dot-edge: rgba(4,12,22,.75);
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,15 +48,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- the map ---------- */
 #map { position: fixed; inset: 0; overflow: hidden; touch-action: none; background: var(--sea); }
-#sea { position: absolute; inset: 0; background: url(assets/satellite/sea.webp?v=2) 0 0 / 420px; }
+/* the open water around the map, one for each style; while the style changes, the new one fades in over the old */
+.sea { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; } .sea.in { opacity: 1; }
 /* the main map, with the detailed map of one part laid exactly over its own ground */
 #land { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.coat { position: absolute; inset: 0; } .coat.old { opacity: 0; transition: opacity .3s .5s; }   /* the pictures of one style */
 #land img { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: opacity; }
 #land img.in { opacity: 1; }
 #land img.river { z-index: 1; transition: opacity .7s; }   /* the river, lit along its own course */
 #land img.river.on { opacity: 1; }
 #map.glide #land { transition: transform var(--slow) var(--ease); }
-#map.glide #sea { transition: background-position var(--slow) var(--ease), background-size var(--slow) var(--ease); }
+#map.glide .sea { transition: opacity .5s, background-position var(--slow) var(--ease), background-size var(--slow) var(--ease); }
 /* a place lights up when the event in the centre happens there. Lights, rings and names lie over the map and keep one size
    while it zooms. The light is blended with the map under it, so nothing between the two may form a layer of its own. */
 #lights b, #rings i, #names span { position: absolute; left: 0; top: 0; pointer-events: none; }
@@ -66,27 +71,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #lights.all.after b.gone:not(.on) { opacity: 0; }
 @keyframes breathe { 50% { scale: calc(var(--glow, 1) * 1.09); } }
 /* names: every city has its dot; a name gives way when there is no room for it */
-#names span::before { content: ""; position: absolute; left: calc(var(--fs) * -.27); top: calc(var(--fs) * -.27); width: calc(var(--fs) * .54); height: calc(var(--fs) * .54); border-radius: 50%; background: #f0c45c; box-shadow: 0 0 3px 1px rgba(4,12,22,.7), 0 1px 3px rgba(4,12,22,.8); }
+#names span::before { content: ""; position: absolute; left: calc(var(--fs) * -.27); top: calc(var(--fs) * -.27); width: calc(var(--fs) * .54); height: calc(var(--fs) * .54); border-radius: 50%; background: var(--dot); box-shadow: 0 0 3px 1px var(--dot-edge), 0 1px 3px var(--dot-edge); }
 #names { --fs: 13px; }
-#names em { position: absolute; left: calc(var(--fs) * .4); top: 0; transform: translateY(-52%); white-space: nowrap; font: 700 var(--fs)/1.2 Alegreya, var(--serif); color: #fbf1dc; text-shadow: 0 0 2px #060d18, 0 0 3px #060d18, 0 0 6px #060d18, 0 1px 2px #060d18; transition: opacity .3s, color .3s; }
+#names em { position: absolute; left: calc(var(--fs) * .4); top: 0; transform: translateY(-52%); white-space: nowrap; font: 700 var(--fs)/1.2 Alegreya, var(--serif); color: var(--t-city); text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 6px var(--halo), 0 1px 2px var(--halo); transition: opacity .3s, color .3s; }
 #names span.left em { left: auto; right: calc(var(--fs) * .4); }
-#names span.on { z-index: 1; } #names span.on::before { background: #fff6d8; } #names span.on em { left: 19px; font-size: calc(var(--fs) * 1.28); color: #ffe3a0; } #names span.on.left em { left: auto; right: 19px; }
+#names span.on { z-index: 1; } #names span.on::before { background: var(--dot-lit); } #names span.on em { left: 19px; font-size: calc(var(--fs) * 1.28); color: var(--t-lit); } #names span.on.left em { left: auto; right: 19px; }
 #names span.under em, #names span.on.under em { left: 0; right: auto; transform: translate(-50%, 15px); }
   #names span.under:not(.on) em { transform: translate(-50%, 8px); }
   #names span.above em { left: 0; right: auto; transform: translate(-50%, calc(-100% - 8px)); } #names span.on.above em { left: 0; right: auto; transform: translate(-50%, calc(-100% - 15px)); }
 #names span.shy em { opacity: 0; }
 /* lands, hills, valleys and waters: quieter than the cities until their event lights them */
-#names span.x:not(.on) em { font: italic 500 calc(var(--fs) * 1.02)/1.2 Alegreya, var(--serif); color: rgba(249,240,219,.9); }
-#names span.x:not(.on)::before { width: calc(var(--fs) * .44); height: calc(var(--fs) * .44); left: calc(var(--fs) * -.22); top: calc(var(--fs) * -.22); background: #efe3c4; transition: opacity .3s; }
+#names span.x:not(.on) em { font: italic 500 calc(var(--fs) * 1.02)/1.2 Alegreya, var(--serif); color: var(--t-place); }
+#names span.x:not(.on)::before { width: calc(var(--fs) * .44); height: calc(var(--fs) * .44); left: calc(var(--fs) * -.22); top: calc(var(--fs) * -.22); background: var(--dot-place); transition: opacity .3s; }
 #names span.hill::before { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; } #names span.hill:not(.on)::before { width: calc(var(--fs) * .66); height: calc(var(--fs) * .6); left: calc(var(--fs) * -.33); top: calc(var(--fs) * -.34); }
 #names span.vale::before, #names span.pass::before, #names span.camp::before { border-radius: 0; rotate: 45deg; }
-#names span.water:not(.wide):not(.on)::before { background: #a9d6ea; } #names span.water:not(.wide):not(.on) em, #names span.river:not(.on) em { color: #c3e2ef; }
+#names span.water:not(.wide):not(.on)::before { background: var(--dot-water); } #names span.water:not(.wide):not(.on) em, #names span.river:not(.on) em { color: var(--t-water); }
 #names span.land:not(.on)::before, #names span.river::before { content: none; }
-#names span.land:not(.on) em { left: 0; right: auto; transform: translate(-50%, -50%); font: 700 calc(var(--fs) * .8)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: uppercase; color: rgba(250,240,216,.82); margin-right: -.2em; }
+#names span.land:not(.on) em { left: 0; right: auto; transform: translate(-50%, -50%); font: 700 calc(var(--fs) * .8)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--t-land); margin-right: -.2em; }
 #names span.river em, #names span.river.on em { left: 0; transform: translateY(-52%); } #names span.river:not(.on) em { letter-spacing: .08em; }
 #names span.x.shy::before { opacity: 0; }
 #names span.wide::before { content: none; } #names span.wide em { left: 0; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); font: 600 12px/1.4 var(--ui); letter-spacing: .3em; text-transform: uppercase; text-align: center; white-space: pre; color: rgba(246,236,214,.8); }
-#names span.wide.water em { font: italic 500 var(--ws, 26px)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: none; color: #e9e6da; opacity: .88; text-shadow: 0 0 4px #04101c, 0 0 9px #04101c, 0 1px 2px #04101c; }
+#names span.wide.water em { font: italic 500 var(--ws, 26px)/1.2 Alegreya, var(--serif); letter-spacing: .2em; text-transform: none; color: var(--t-sea); opacity: .88; text-shadow: 0 0 4px var(--halo-sea), 0 0 9px var(--halo-sea), 0 1px 2px var(--halo-sea); }
 #names span.wide.water.shy em { opacity: 0; }
 #routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } #routes.in { opacity: 1; transition: opacity .4s; }
 #routes polyline { fill: none; stroke: #ffd869; stroke-width: 4; stroke-dasharray: .1 11; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000); }
@@ -135,8 +140,8 @@ dd a { display: inline-block; color: var(--accent); text-decoration: none; paddi
 body[data-view="event"] #event { transform: none; visibility: visible; transition: transform var(--slow) var(--ease), visibility 0s; }
 body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; }
 /* a phone held upright: the tiles are too small for words, so the event's name stands on the water below the land */
-#now { display: none; position: fixed; left: var(--col); right: 0; bottom: 0; height: var(--foot); padding: 0 18px calc(18px + env(safe-area-inset-bottom)) 14px; text-align: left; flex-direction: column; justify-content: center; gap: 8px; text-shadow: 0 0 4px #04101c, 0 0 12px #04101c, 0 1px 2px #04101c; }
-#now b { font: 500 20px/1.24 var(--serif); text-wrap: balance; } #now span { font: 500 12.5px/1.4 var(--ui); color: #d9d2bf; }
+#now { display: none; position: fixed; left: var(--col); right: 0; bottom: 0; height: var(--foot); padding: 0 18px calc(18px + env(safe-area-inset-bottom)) 14px; text-align: left; flex-direction: column; justify-content: center; gap: 8px; color: var(--t-now, var(--ink)); text-shadow: 0 0 4px var(--halo-sea), 0 0 12px var(--halo-sea), 0 1px 2px var(--halo-sea); }
+#now b { font: 500 20px/1.24 var(--serif); text-wrap: balance; } #now span { font: 500 12.5px/1.4 var(--ui); color: var(--t-now, #d9d2bf); }
 body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[data-view="event"] #now { display: none; }
 #event.turn .hero > :not(#close), #event.turn .body { animation: turn .4s ease-out; }
 @keyframes turn { from { opacity: 0; } }
@@ -150,6 +155,34 @@ body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[da
   .hole { display: block; height: clamp(220px, 40vh, 560px); }
   .body { overflow: visible; min-height: 34vh; }
 }
+
+/* ---------- the drawn styles are busier than the satellite map: their lettering has a firm edge ---------- */
+body:is([data-map="mosaic"], [data-map="papyrus"]) #names em { text-shadow: 1.5px 0 1px var(--halo), -1.5px 0 1px var(--halo), 0 1.5px 1px var(--halo), 0 -1.5px 1px var(--halo), 1.2px 1.2px 1px var(--halo), -1.2px 1.2px 1px var(--halo), 1.2px -1.2px 1px var(--halo), -1.2px -1.2px 1px var(--halo), 0 0 6px var(--halo-soft), 0 0 9px var(--halo-soft); }
+body:is([data-map="mosaic"], [data-map="papyrus"]) #names span.hill::before { clip-path: none; background: none center / contain no-repeat; width: calc(var(--fs) * .92); height: calc(var(--fs) * .86); left: calc(var(--fs) * -.46); top: calc(var(--fs) * -.48); }
+body[data-map="mosaic"] { --t-place: #fbf3df; --t-land: #f8eed6; --t-water: #d3ecf4; --t-sea: #fbf3df; --halo: #0c2226; --halo-soft: rgba(6,24,28,.75); --halo-sea: #0c2a35; --dot-edge: rgba(8,26,28,.95); }
+body[data-map="mosaic"] #names span.hill::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 13'%3E%3Cpath d='M7 1.6L12.6 11.6H1.4z' fill='%23f6ead0' stroke='%230c2226' stroke-width='1.6' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E"); }
+body[data-map="mosaic"] #now { text-shadow: 1px 0 1px var(--halo), -1px 0 1px var(--halo), 0 1px 1px var(--halo), 0 -1px 1px var(--halo), 0 0 5px var(--halo), 0 0 9px var(--halo), 0 0 14px var(--halo); } body[data-map="mosaic"] #now span { color: #f6eeda; }
+body[data-map="mosaic"] #routes polyline { filter: drop-shadow(0 0 1px #0c2226) drop-shadow(0 0 1px #0c2226) drop-shadow(0 0 2px #0c2226); }
+/* on papyrus the lettering is ink, and a lit place glows like gold leaf, with the drawing dark on top of it */
+body[data-map="papyrus"] { --t-city: #2a1608; --t-lit: #8a1604; --t-place: #43260f; --t-land: #4d2c11; --t-water: #17465c; --t-sea: #43260f; --t-now: #2a1608; --halo: #f3d59a; --halo-soft: rgba(243,213,154,.8); --halo-sea: rgba(236,196,128,.95);
+  --dot: #8a1604; --dot-lit: #8a1604; --dot-place: #43260f; --dot-water: #17465c; --dot-edge: #f3d59a; }
+body[data-map="papyrus"] #names span.hill::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 13'%3E%3Cpath d='M7 1.6L12.6 11.6H1.4z' fill='%2343260f' stroke='%23f3d59a' stroke-width='1.6' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E"); }
+body[data-map="papyrus"] #lights b { background: radial-gradient(closest-side, #ffc83c, rgba(255,186,40,.88) 34%, rgba(255,160,24,.42) 68%, rgba(255,150,20,0)); mix-blend-mode: overlay; }
+body[data-map="papyrus"] #rings i { border-color: #8a1604; box-shadow: 0 0 0 1.5px #f3d59a, inset 0 0 0 1px rgba(243,213,154,.8), 0 0 12px 3px rgba(255,176,40,.75); }
+body[data-map="papyrus"] #rings i::before { background: radial-gradient(closest-side, rgba(255,190,50,.42), rgba(255,170,30,.16) 55%, transparent); }
+body[data-map="papyrus"] #routes polyline { stroke: #8a1604; filter: drop-shadow(0 0 1px #f3d59a) drop-shadow(0 0 1px #f3d59a) drop-shadow(0 0 1px #f3d59a); }
+
+/* ---------- the menu in the top right corner: which style the map wears ---------- */
+#style { position: fixed; z-index: 4; right: max(14px, env(safe-area-inset-right)); top: calc(14px + env(safe-area-inset-top)); font: 500 14px/1 var(--ui); }
+#style button { display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; text-align: left; white-space: nowrap; } #style :focus-visible { outline-offset: -4px; }
+#styleb { background: rgba(3,6,13,.8); padding: 0 14px 0 9px; } #styleb:hover, #style.open #styleb { background: rgba(3,6,13,.94); }
+#styleb svg { width: 11px; height: 11px; margin-left: 2px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; } #style.open #styleb svg { rotate: 180deg; }
+#style i { flex: none; width: 28px; height: 28px; --s: 2px; background: var(--card) center / cover; }
+#stylem { position: absolute; right: 0; top: 50px; min-width: 100%; padding: 8px 0; background: #05080f; transform-origin: 100% 0; opacity: 0; scale: .96; visibility: hidden; transition: opacity .16s, scale .16s var(--ease), visibility 0s .16s; }
+#style.open #stylem { opacity: 1; scale: 1; visibility: visible; transition: opacity .16s, scale .16s var(--ease), visibility 0s; }
+#stylem button { padding: 0 18px 0 9px; height: 46px; color: var(--ink); } #stylem button:hover { background: rgba(242,234,217,.08); } #stylem button[aria-checked="true"] { color: var(--accent); }
+@media (max-width: 639px) and (orientation: portrait) { #style { right: 10px; top: calc(10px + env(safe-area-inset-top)); } #styleb { padding: 0 10px 0 8px; gap: 7px; } #styleb span { display: none; } }   /* the picture alone, so a place's name fits beside it */
+@media not all and (orientation: landscape) and (min-width: 640px) { body[data-view="event"] #style { opacity: 0; visibility: hidden; } }   /* held upright, the open event's page covers this corner */
 
 /* the picture on its way between the tile and the page */
 #ghost { position: fixed; z-index: 5; overflow: hidden; background: var(--card); box-shadow: 0 18px 44px rgba(0,8,18,.6); }
@@ -165,9 +198,10 @@ body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[da
 </style>
 </head>
 <body data-view="home">
-<section id="map" aria-label="Map"><div id="sea"></div><div id="land"><img id="mapimg" alt="Map of the land of promise" draggable="false"></div><div id="lights"></div><svg id="routes" aria-hidden="true"></svg><div id="rings"></div><div id="names" aria-hidden="true"></div></section>
+<section id="map" aria-label="Map"><div id="land"></div><div id="lights"></div><svg id="routes" aria-hidden="true"></svg><div id="rings"></div><div id="names" aria-hidden="true"></div></section>
 <main id="strip" role="listbox" aria-label="Timeline" aria-orientation="vertical" tabindex="0"></main>
 <button id="now" aria-label="Open this event"></button>
+<nav id="style" aria-label="Map style"><button id="styleb" class="stone" aria-haspopup="menu" aria-expanded="false" aria-controls="stylem"></button><div id="stylem" class="stone" role="menu" aria-label="Map style"></div></nav>
 <article id="event" aria-label="Event"></article>
 <div id="hint" role="status"></div>
 <i id="edge"></i>
@@ -180,7 +214,8 @@ body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[da
    The timeline runs down the left side, over open water. Scrolling brings an event to the centre, where its tile grows and its places light up on the map beside it.
    Double-tapping the centre tile opens the event, and the map zooms in with that event's city in the middle.
    Everything shown comes from data/register.json (the events) and data/satellite.json (the maps, and where every city, land, hill and river sits).
-   Search, the views, the map styles and editing are in codex-v2.html, the version before this one.
+   The menu in the top right corner changes the style of the map.
+   Search, the views and editing are in codex-v2.html, the version before this one.
    The address after the # says what is open: #W03 is that event; #map/W03 is the timeline resting on it.
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
@@ -197,7 +232,7 @@ const beside = () => matchMedia('(orientation: landscape) and (min-width: 640px)
 const era = (e) => e.era || (e.year != null || e.sortYear >= 0 ? 'Reign of the Judges' : 'Reign of Mosiah');
 const bc = (e) => { const t = e.dateLabel || '', m = /(\d+(?:–\d+)?) BC/.exec(t), n = /AD (\d+(?:–\d+)?)/.exec(t); return m ? `c. ${m[1]} BC` : n ? `c. AD ${n[1]}` : t; };
 
-let EVENTS = [], MAP = null, AT = {}, view = 'home', at = 0;   // at: the event in the centre; AT: where each city, land, hill and water lights up
+let EVENTS = [], MAP = null, LOOK = null, AT = {}, view = 'home', at = 0;   // at: the event in the centre; AT: where each city, land, hill and water lights up; LOOK: the style the map wears
 const WHOLE = 'The whole land';   // among an event's places: it happened everywhere
 
 /* ---------- the map: where it rests, where it zooms to, and the places that are lit ---------- */
@@ -229,7 +264,7 @@ function resting() {
   const wide = (x) => Math.min(H * .7, (MAP.home.shore - x) * s - edge - Math.max(26, W * .055), ((neck - x) * s - edge - 10) / (.5 + SIDE / 2)), least = W * .22;
   const bw = Math.max(least, wide(left) * .86), need = Math.min(MAP.home.shore - (edge + bw + 26) / s, neck - (edge + bw * (.5 + SIDE / 2) + 6) / s), right = Math.max(MAP.home.fit[2] + 12, Math.min(F[2], need + W / s));
   const at = right - W / s, free = (MAP.home.shore - at) * s - bw, lead = Math.max(edge, Math.min(free * .62, (neck - at) * s - 14 - bw * (.5 + SIDE / 2)));   // on a wide screen the tiles stand in the middle of the water
-  return { s, top: short ? y1 : F[1], right, bw: Math.round(bw), lead: Math.round(lead) };
+  return { s, top: short ? y1 : F[1] + ((LOOK && LOOK.top) || 0), right, bw: Math.round(bw), lead: Math.round(lead) };
 }
 const SIDE = .5;   // a tile at rest, against the one in the centre
 // how close an open event comes depends on the part of the land its places are in
@@ -246,8 +281,8 @@ function frame(e, f = clear()) {
   const fill = (k) => Math.max(f.w / (k[2] - k[0]), f.h / (k[3] - k[1])), fit = ([x1, y1, x2, y2], [x, y]) => Math.min((f.w - x * 2) / Math.max(1, x2 - x1), (f.h - y * 2) / Math.max(1, y2 - y1));
   let s = pts.length ? Math.min(fit(q, m), show ? fit(show, [0, 0]) : Infinity, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400) * 1.75)) : fit(q, m);
   // the land northward runs off the top of the map: come in just close enough that its edge stays out of sight. Above Cumorah there is open sea to show
-  const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, B = MAP.north.box, near = f.h / 2 / cy, over = cy - f.h / 2 / s, sea = over > B[1] + 70 && cx - f.w / 2 / s > B[0] + 12 && cx + f.w / 2 / s < B[2] - 12;
-  if (over < 0 && !sea && near < 6.2) s = near; s = Math.max(s, f.w / 2 / (MAP.w - cx));
+  const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, B = MAP.north.box, T = LOOK.top || 0, near = f.h / 2 / (cy - T), over = cy - f.h / 2 / s, sea = over > B[1] + 70 && cx - f.w / 2 / s > B[0] + 12 && cx + f.w / 2 / s < B[2] - 12;
+  if (over < T && !sea && near < 6.2) s = near; s = Math.max(s, f.w / 2 / ((LOOK.right || MAP.w) - cx));
   return { s, x: f.x + f.w / 2 - cx * s, y: f.y + f.h / 2 - cy * s };
 }
 let routeT = 0;
@@ -256,22 +291,22 @@ function pins() { for (const p of spots) if (!p.wide) { const [x, y] = p.name.cl
 function place(glide) {
   glide = !!glide && !still(); $('map').classList.toggle('glide', glide);
   $('land').style.transform = `translate(${mv.x}px, ${mv.y}px) scale(${mv.s})`;
-  $('sea').style.backgroundSize = 512 * mv.s + 'px'; $('sea').style.backgroundPosition = `${mv.x}px ${mv.y}px`;
+  for (const w of document.querySelectorAll('.sea')) { w.style.backgroundSize = +w.dataset.w * mv.s + 'px'; w.style.backgroundPosition = `${mv.x}px ${mv.y}px`; }
   const f = clear(), up = innerWidth < 640; $('names').style.setProperty('--fs', Math.max(up ? 13 : 12, Math.min(16, 13 * mv.s)).toFixed(2) + 'px'); $('names').style.setProperty('--ws', Math.max(15, Math.min(28, 30.4 * mv.s)).toFixed(2) + 'px');
   // the name of a sea has a second place, for when its own is out of sight
   for (const p of spots) if (p.alt) { const seen = ([x, y]) => { const X = mv.x + x * mv.s, Y = mv.y + y * mv.s, w = Math.max(60, 80 * mv.s); return X > f.x + w && X < f.x + f.w - w && Y > f.y + 16 && Y < f.y + f.h - 16; }; [p.x, p.y] = !seen(p.home) && seen(p.alt) ? p.alt : p.home; }
   for (const p of spots) { const v = put(p.x, p.y); for (const el of p.els) el.style.translate = v; } pins();
   $('lights').style.setProperty('--glow', Math.min(1, Math.max(.5, mv.s / (innerWidth < 640 ? .62 : 1.15))).toFixed(3));   // a small map takes a smaller light
   clearTimeout(lookT); if (held && !glide) lookT = setTimeout(detail, 140); else detail();   // while a finger moves the map, it waits
-  tidy(); drawRoute(glide);
+  around(); tidy(); drawRoute(glide);
 }
 function settleMap(glide) { base = view === 'event' ? frame(EVENTS[at]) : rest(); held = false; Object.assign(mv, base); place(glide); }
 
 /* ---------- sharper pictures of the part of the map in view: squares cut from the full-size map, fetched as it closes in and let go after ---------- */
 const sheets = new Map(); let dropT = 0, lookT = 0;
 function want(m, f) {
-  const need = m.s * devicePixelRatio, T = MAP.tiles, top = (f.y - m.y) / m.s; if (need <= 2.1) return []; if (need <= 3.5 && (need < 2.8 || top > MAP.home.box[1])) return [['home', MAP.home.src, MAP.home.box]];
-  const L = T.set[need > 5.6 ? 1 : 0], c = L.cell, at = (v, o) => Math.floor((v - o) / c), out = [], cx = (f.x + f.w / 2 - m.x) / m.s, cy = (f.y + f.h / 2 - m.y) / m.s, hw = f.w / 2 / m.s, hh = f.h / 2 / m.s;
+  const need = m.s * devicePixelRatio, T = LOOK.tiles, top = (f.y - m.y) / m.s; if (need <= 2.1) return []; if (LOOK.near && need <= 3.5 && (need < 2.8 || top > MAP.home.box[1])) return [['home', LOOK.near, MAP.home.box]];
+  const L = T.set[need > 5.6 && T.set[1] ? 1 : 0], c = L.cell, at = (v, o) => Math.floor((v - o) / c), out = [], cx = (f.x + f.w / 2 - m.x) / m.s, cy = (f.y + f.h / 2 - m.y) / m.s, hw = f.w / 2 / m.s, hh = f.h / 2 / m.s;
   for (let i = Math.max(0, at(cx - hw, L.x)); i <= Math.min(L.nx - 1, at(cx + hw, L.x)); i++) for (let j = Math.max(i > L.upto ? 0 : -L.up, at(cy - hh, L.y)); j <= Math.min(L.ny - 1, at(cy + hh, L.y)); j++) {
     const x = L.x + i * c, y = L.y + j * c; if (j < -1 && (x + c <= MAP.north.box[0] || x >= MAP.north.box[2])) continue; out.push([`${L.z}/${i}-${j}`, `${T.src}${L.z}/${i}-${j}.webp?v=${T.v}`, [x - 1, y - 1, x + c + 1, y + c + 1], Math.hypot(x + c / 2 - cx, y + c / 2 - cy)]);
   }
@@ -283,13 +318,51 @@ function detail() {
   for (const [k, src, b] of list) {
     if (sheets.has(k)) continue;
     const im = new Image(); sheets.set(k, im); im.alt = ''; im.draggable = false; im.src = src; im.style.cssText = `left:${b[0]}px;top:${b[1]}px;width:${b[2] - b[0]}px;height:${b[3] - b[1]}px`;
-    im.decode().then(() => { if (sheets.get(k) !== im) return; $('land').append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in'))); }).catch(() => sheets.delete(k));
+    im.decode().then(() => { if (sheets.get(k) !== im) return; coat.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in'))); }).catch(() => sheets.delete(k));
   }
 }
 
+/* ---------- the styles: the same land in other pictures. Every one is laid on the same ground, so the places, the lights and the zoom stay as they are ---------- */
+let coat = null, around = () => {};   // coat: the pictures of the style the map wears
+function dress(id) {
+  const next = MAP.styles.find((v) => v.id === id) || MAP.styles[0]; if (next === LOOK) return; LOOK = next;
+  const old = [...document.querySelectorAll('.coat, .sea')], land = $('land'), sea = document.createElement('div'), mine = coat = document.createElement('div'); sheets.clear();
+  sea.className = 'sea'; sea.dataset.src = LOOK.sea.src; sea.dataset.w = LOOK.sea.w; $('map').insertBefore(sea, land);
+  mine.className = 'coat'; mine.style.zIndex = 0; land.append(mine);
+  const lay = (src, b, cls, place) => { const im = new Image(); im.alt = ''; im.draggable = false; im.className = cls; if (place) im.dataset.place = place; im.style.cssText = `left:${b[0]}px;top:${b[1]}px;width:${b[2] - b[0]}px;height:${b[3] - b[1]}px`; im.src = src; mine.append(im); return im; };
+  // a small copy shows first, and the full one takes its place once it has arrived
+  const img = lay(LOOK.sm, [0, 0, MAP.w, MAP.h], ''); img.alt = 'Map of the land of promise';
+  const ready = () => { document.body.dataset.map = LOOK.id; img.classList.add('in'); sea.classList.add('in'); for (const o of old) { o.classList.add('old'); setTimeout(() => o.remove(), 900); } };
+  img.decode().catch(() => {}).then(() => { if (coat === mine) requestAnimationFrame(ready); else { mine.remove(); sea.remove(); } });
+  const full = new Image(); full.src = LOOK.src; full.decode().then(() => { img.src = full.src; }).catch(() => {});
+  for (const [n, v] of Object.entries(MAP.rivers)) if (LOOK.rivers[n]) lay(LOOK.rivers[n], v.box, 'river', n);   // the lit river
+  around = () => {   // what lies past the edges of the picture is fetched once it comes into view: open water, and the pieces that join it to the map
+    const x0 = -mv.x / mv.s, y0 = -mv.y / mv.s, x1 = x0 + innerWidth / mv.s, y1 = y0 + innerHeight / mv.s; if (coat !== mine) return;
+    if (sea.dataset.src && (LOOK.id !== 'mosaic' || x0 < 0 || y0 < 0 || x1 > MAP.w || y1 > MAP.h)) { sea.style.backgroundImage = `url(${sea.dataset.src})`; delete sea.dataset.src; }
+    for (const v of next.edges) if (!v.laid && x0 < v.box[2] && x1 > v.box[0] && y0 < v.box[3] - 2 && y1 > v.box[1] + 2) { v.laid = true; const im = lay(v.src, v.box, ''); im.decode().catch(() => {}).then(() => im.classList.add('in')); }
+  };
+  for (const v of next.edges) v.laid = false;
+  document.querySelector('meta[name="theme-color"]').content = LOOK.color; document.documentElement.style.setProperty('--sea', LOOK.color);
+  const face = (v) => `<i class="stone" style="background-image:url(${v.face})"></i><span>${esc(v.name)}</span>`;
+  $('styleb').innerHTML = face(LOOK) + '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>'; $('styleb').setAttribute('aria-label', 'Map style: ' + LOOK.name);
+  $('stylem').innerHTML = MAP.styles.map((v) => `<button role="menuitemradio" aria-checked="${v === LOOK}" tabindex="-1" data-id="${v.id}">${face(v)}</button>`).join('');
+}
+(() => {
+  const box = $('style'), b = $('styleb'), list = () => [...$('stylem').children], isOpen = () => box.classList.contains('open');
+  const open = (on, back) => { box.classList.toggle('open', on); b.setAttribute('aria-expanded', on); if (on) (list().find((v) => v.getAttribute('aria-checked') === 'true') || list()[0]).focus({ preventScroll: true }); else if (back) b.focus({ preventScroll: true }); };
+  b.addEventListener('click', () => open(!isOpen(), true));
+  $('stylem').addEventListener('click', (e) => { const v = e.target.closest('[data-id]'); if (!v) return; keep.set('style', v.dataset.id); open(false, true); dress(v.dataset.id); if (held) place(false); else settleMap(true); light(); });
+  addEventListener('pointerdown', (e) => { if (isOpen() && !box.contains(e.target)) open(false); }, true);
+  box.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
+  box.addEventListener('keydown', (e) => {   // the arrow keys move through the menu, not the timeline
+    if (e.key === 'Escape' && isOpen()) open(false, true); else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!isOpen()) open(true); else { const l = list(), i = l.indexOf(document.activeElement); l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); } e.preventDefault(); } else if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.stopPropagation();
+  });
+})();
+
 let spots = [];
 function loadMap() {
-  const land = $('land'), img = $('mapimg'); land.style.width = img.style.width = MAP.w + 'px'; land.style.height = img.style.height = MAP.h + 'px';
+  const land = $('land'); land.style.width = MAP.w + 'px'; land.style.height = MAP.h + 'px';
   // every place that can light: the cities, then the lands, hills, valleys and waters. Rivers have no single spot: they light along their course
   const P = [...Object.entries(MAP.cities).map(([name, at]) => ({ name, at, kind: 'city', left: MAP.left.includes(name) })), ...Object.entries(MAP.places).map(([name, p]) => ({ ...p, name, quiet: p.name }))], R = Object.entries(MAP.rivers);
   const tag = (t) => P.map((p) => `<${t} data-place="${esc(p.name)}"${p.kind === 'city' ? ` class="far${MAP.gone.cities.includes(p.name) ? ' gone' : ''}"` : ''}></${t}>`).join('');
@@ -299,15 +372,13 @@ function loadMap() {
   spots = P.map((p, i) => ({ x: p.at[0], y: p.at[1], els: [B[i], I[i]], name: N[i], left: !!p.left, city: p.kind === 'city', land: p.kind === 'land', only: !!p.only, quiet: p.quiet }))
     .concat(R.map(([, v], i) => ({ x: v.at[0][0], y: v.at[0][1], ways: v.at, river: true, els: [], name: N[k + i] })))
     .concat(MAP.lands.map((l, i) => ({ x: l.at[0], y: l.at[1], home: l.at, alt: l.else, from: l.from || 0, to: l.to || 99, wide: true, els: [N[k + R.length + i]], name: N[k + R.length + i] })));
-  const lay = (src, b, cls, id) => { const im = new Image(); im.alt = ''; im.draggable = false; im.className = cls; if (id) im.dataset.place = id; im.style.cssText = `left:${b[0]}px;top:${b[1]}px;width:${b[2] - b[0]}px;height:${b[3] - b[1]}px`; im.src = src; land.append(im); return im; };
-  for (const [n, v] of R) lay(v.src, v.box, 'river', n); lay(MAP.north.src, MAP.north.box, 'in');   // the lit river, and the open sea above the top of the map
-  // a small copy shows first, and the full one takes its place once it has arrived
-  img.onload = () => img.classList.add('in'); img.src = MAP.sm; const full = new Image(); full.src = MAP.src; full.decode().then(() => { img.src = full.src; }).catch(() => {});
+  dress(keep.get('style', ''));
 }
 // names are given room in turn: lit places, then cities, then the seas, then the lands, hills and waters that are not lit
 function tidy() {
   const f = clear(), on = (p) => p.name.classList.contains('on'), rank = (p) => (on(p) ? (p.river ? .5 : 0) : p.city ? 1 : p.wide ? 2 : p.land ? 3 : 4), px = (x, y) => [mv.x + x * mv.s, mv.y + y * mv.s];
-  const lit = spots.filter((p) => on(p) && !p.river).map((p) => [p, ...px(p.x, p.y)]), kept = lit.map(([, X, Y]) => [X - 15, Y - 15, X + 15, Y + 15]);   // no name is written over a light
+  const lit = spots.filter((p) => on(p) && !p.river).map((p) => [p, ...px(p.x, p.y)]), kept = lit.map(([, X, Y]) => [X - 15, Y - 15, X + 15, Y + 15]);   // no name is written over a light, or under the menu
+  if (view === 'home' || beside()) { const m = $('styleb').getBoundingClientRect(); kept.push([m.left - 4, m.top - 4, m.right + 4, m.bottom + 4]); }
   for (const [p, X, Y] of lit) p.els[0].style.setProperty('--dim', ((1 + lit.reduce((n, [o, a, b]) => n + (o === p ? 0 : Math.max(0, 1 - Math.hypot(a - X, b - Y) / 150)), 0)) ** -1.1).toFixed(2));
   const dots = spots.filter((p) => p.city || (on(p) && !p.river)).map((p) => [p, ...px(p.x, p.y)]), hits = (q) => kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]), covers = (q, p) => dots.some(([o, a, b]) => o !== p && a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2);
   const outside = (q, m) => q[0] < f.x + m || q[2] > f.x + f.w - m || q[1] < f.y + m || q[3] > f.y + f.h - m;
@@ -508,7 +579,7 @@ async function drafts() {
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c10a'), fetch('data/satellite.json?v=6')]); if (!r.ok || !a.ok) throw new Error('data');
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c10a'), fetch('data/satellite.json?v=7')]); if (!r.ok || !a.ok) throw new Error('data');
     let all = await r.json(); MAP = await a.json(); AT = { ...MAP.cities, ...Object.fromEntries(Object.entries(MAP.places).map(([n, p]) => [n, p.at])) };
     try { all = (await drafts()) || all; } catch (e) {}
     for (const e of all) if (e.removed && e.mergedInto) MOVED[e.id] = e.mergedInto;

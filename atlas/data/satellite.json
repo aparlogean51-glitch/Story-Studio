@@ -1,7 +1,157 @@
 {
  "name": "War for the Word",
- "src": "assets/satellite/main.webp?v=2",
- "sm": "assets/satellite/main-sm.webp?v=2",
+ "styles": [
+  {
+   "id": "satellite",
+   "name": "Satellite",
+   "color": "#1c384e",
+   "face": "assets/satellite/face.webp?v=1",
+   "src": "assets/satellite/main.webp?v=2",
+   "sm": "assets/satellite/main-sm.webp?v=2",
+   "near": "assets/satellite/peninsula.webp?v=2",
+   "sea": {
+    "src": "assets/satellite/sea.webp?v=2",
+    "w": 512
+   },
+   "edges": [
+    {
+     "src": "assets/satellite/north-sea.webp?v=1",
+     "box": [
+      940,
+      -212,
+      1432,
+      2
+     ]
+    }
+   ],
+   "rivers": {
+    "River Sidon": "assets/satellite/sidon.webp?v=1"
+   },
+   "tiles": {
+    "src": "assets/satellite/tiles/",
+    "v": 1,
+    "set": [
+     {
+      "z": 5,
+      "cell": 160,
+      "x": 680,
+      "y": 80,
+      "nx": 7,
+      "ny": 7,
+      "up": 2,
+      "upto": 4
+     },
+     {
+      "z": 8,
+      "cell": 96,
+      "x": 768,
+      "y": 96,
+      "nx": 10,
+      "ny": 12,
+      "up": 3,
+      "upto": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": "mosaic",
+   "name": "Mosaic",
+   "color": "#2b5a6c",
+   "face": "assets/mosaic/face.webp?v=1",
+   "src": "assets/mosaic/main.webp?v=1",
+   "sm": "assets/mosaic/main-sm.webp?v=1",
+   "near": "assets/mosaic/near.webp?v=1",
+   "sea": {
+    "src": "assets/mosaic/sea.webp?v=1",
+    "w": 640
+   },
+   "edges": [
+    {
+     "src": "assets/mosaic/north.webp?v=1",
+     "box": [
+      940,
+      -212,
+      1432,
+      2
+     ]
+    },
+    {
+     "src": "assets/mosaic/south.webp?v=1",
+     "box": [
+      600,
+      1740.5,
+      1640,
+      1965
+     ]
+    }
+   ],
+   "rivers": {
+    "River Sidon": "assets/satellite/sidon.webp?v=1"
+   },
+   "tiles": {
+    "src": "assets/mosaic/tiles/",
+    "v": 1,
+    "set": [
+     {
+      "z": 4,
+      "cell": 160,
+      "x": 680,
+      "y": 80,
+      "nx": 7,
+      "ny": 7,
+      "up": 2,
+      "upto": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "papyrus",
+   "name": "Papyrus",
+   "color": "#d59c53",
+   "face": "assets/papyrus/face.webp?v=1",
+   "src": "assets/papyrus/main.webp?v=1",
+   "sm": "assets/papyrus/main-sm.webp?v=1",
+   "near": "assets/papyrus/near.webp?v=1",
+   "sea": {
+    "src": "assets/papyrus/sea.webp?v=1",
+    "w": 600
+   },
+   "edges": [
+    {
+     "src": "assets/papyrus/north.webp?v=1",
+     "box": [
+      940,
+      -212,
+      1432,
+      2
+     ]
+    }
+   ],
+   "rivers": {
+    "River Sidon": "assets/satellite/sidon.webp?v=1"
+   },
+   "tiles": {
+    "src": "assets/papyrus/tiles/",
+    "v": 1,
+    "set": [
+     {
+      "z": 4,
+      "cell": 160,
+      "x": 680,
+      "y": 80,
+      "nx": 7,
+      "ny": 7,
+      "up": 2,
+      "upto": 4
+     }
+    ]
+   },
+   "top": 29,
+   "right": 1900
+  }
+ ],
  "w": 2031.0,
  "h": 1741.5,
  "cities": {
@@ -820,7 +970,6 @@
   }
  ],
  "home": {
-  "src": "assets/satellite/peninsula.webp?v=2",
   "box": [
    690,
    230,
@@ -842,32 +991,6 @@
   "shore": 971,
   "neck": 732,
   "north": 130
- },
- "tiles": {
-  "src": "assets/satellite/tiles/",
-  "v": 1,
-  "set": [
-   {
-    "z": 5,
-    "cell": 160,
-    "x": 680,
-    "y": 80,
-    "nx": 7,
-    "ny": 7,
-    "up": 2,
-    "upto": 4
-   },
-   {
-    "z": 8,
-    "cell": 96,
-    "x": 768,
-    "y": 96,
-    "nx": 10,
-    "ny": 12,
-    "up": 3,
-    "upto": 7
-   }
-  ]
  },
  "places": {
   "First Inheritance": {
@@ -1073,7 +1196,6 @@
  },
  "rivers": {
   "River Sidon": {
-   "src": "assets/satellite/sidon.webp?v=1",
    "box": [
     1176,
     300,
@@ -1106,7 +1228,6 @@
   }
  },
  "north": {
-  "src": "assets/satellite/north-sea.webp?v=1",
   "box": [
    940,
    -212,

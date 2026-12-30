@@ -1,6 +1,6 @@
 // Keeper's Codex: keeps the timeline on the device so it opens without a connection.
-const SHELL = 'codex-shell-c16a', ART = 'annals-scenes';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './data/register.json?v=c10a', './assets/fonts/alegreya-latin-700-normal.woff2', './assets/fonts/alegreya-latin-500-italic.woff2', './data/satellite.json?v=6', './assets/satellite/sea.webp?v=2', './assets/satellite/main-sm.webp?v=2', './assets/satellite/main.webp?v=2', './assets/satellite/peninsula.webp?v=2', './assets/satellite/north-sea.webp?v=1', './assets/satellite/sidon.webp?v=1'];
+const SHELL = 'codex-shell-c17a', ART = 'annals-scenes';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './data/register.json?v=c10a', './assets/fonts/alegreya-latin-700-normal.woff2', './assets/fonts/alegreya-latin-500-italic.woff2', './data/satellite.json?v=7', './assets/satellite/sea.webp?v=2', './assets/satellite/main-sm.webp?v=2', './assets/satellite/main.webp?v=2', './assets/satellite/peninsula.webp?v=2', './assets/satellite/north-sea.webp?v=1', './assets/satellite/sidon.webp?v=1', './assets/satellite/face.webp?v=1', './assets/mosaic/face.webp?v=1', './assets/papyrus/face.webp?v=1'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   // older copies of the app itself are cleared; illustrations already seen are kept
@@ -9,7 +9,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (u.pathname.includes('/assets/scenes/') || u.pathname.includes('/satellite/tiles/')) {
+  if (u.pathname.includes('/assets/scenes/') || /\/(satellite|mosaic|papyrus)\/tiles\//.test(u.pathname)) {
     // illustrations and the squares of the map: from the device once seen, otherwise from the web (and kept)
     e.respondWith(caches.open(ART).then(async (c) => (await c.match(e.request)) || fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; })));
     return;
