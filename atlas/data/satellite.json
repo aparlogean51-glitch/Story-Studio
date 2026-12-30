@@ -1,7 +1,7 @@
 {
  "name": "War for the Word",
- "src": "assets/satellite/main.webp?v=1",
- "sm": "assets/satellite/main-sm.webp?v=1",
+ "src": "assets/satellite/main.webp?v=2",
+ "sm": "assets/satellite/main-sm.webp?v=2",
  "w": 2031.0,
  "h": 1741.5,
  "cities": {
@@ -127,7 +127,7 @@
  "areas": {
   "west": {
    "name": "",
-   "src": "assets/satellite/western-front.webp?v=1",
+   "src": "assets/satellite/western-front.webp?v=2",
    "box": [
     950,
     540,
@@ -137,7 +137,7 @@
   },
   "east": {
    "name": "",
-   "src": "assets/satellite/eastern-front.webp?v=1",
+   "src": "assets/satellite/eastern-front.webp?v=2",
    "box": [
     1125,
     250,
@@ -147,7 +147,7 @@
   },
   "zarahemla": {
    "name": "",
-   "src": "assets/satellite/land-of-zarahemla.webp?v=1",
+   "src": "assets/satellite/land-of-zarahemla.webp?v=2",
    "box": [
     945,
     250,
@@ -157,7 +157,7 @@
   },
   "nephi": {
    "name": "",
-   "src": "assets/satellite/land-of-nephi.webp?v=1",
+   "src": "assets/satellite/land-of-nephi.webp?v=2",
    "box": [
     975,
     690,
@@ -167,7 +167,7 @@
   },
   "both": {
    "name": "",
-   "src": "assets/satellite/nephi-to-zarahemla.webp?v=1",
+   "src": "assets/satellite/nephi-to-zarahemla.webp?v=2",
    "box": [
     955,
     480,
@@ -177,7 +177,7 @@
   },
   "desolation": {
    "name": "",
-   "src": "assets/satellite/land-of-desolation.webp?v=1",
+   "src": "assets/satellite/land-of-desolation.webp?v=2",
    "box": [
     720,
     0,
@@ -224,6 +224,10 @@
   {
    "name": "West Sea",
    "at": [
+    830.3,
+    560.5
+   ],
+   "else": [
     1002,
     1032
    ],
@@ -232,19 +236,29 @@
   {
    "name": "East Sea",
    "at": [
-    1478,
-    436
+    1480,
+    250.5
+   ],
+   "else": [
+    1458,
+    452
    ],
    "water": true
   }
  ],
  "home": {
-  "src": "assets/satellite/peninsula.webp?v=1",
+  "src": "assets/satellite/peninsula.webp?v=2",
   "box": [
    690,
    230,
    1720,
    1160
+  ],
+  "frame": [
+   163.6,
+   0,
+   1810.5,
+   1183.4
   ],
   "fit": [
    960,
