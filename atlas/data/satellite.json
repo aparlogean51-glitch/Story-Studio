@@ -224,18 +224,33 @@
   {
    "name": "West Sea",
    "at": [
-    826,
-    561
+    1002,
+    1032
    ],
    "water": true
   },
   {
    "name": "East Sea",
    "at": [
-    1479,
-    251
+    1478,
+    436
    ],
    "water": true
   }
- ]
+ ],
+ "home": {
+  "src": "assets/satellite/peninsula.webp?v=1",
+  "box": [
+   690,
+   230,
+   1720,
+   1160
+  ],
+  "fit": [
+   960,
+   288,
+   1515,
+   1110
+  ]
+ }
 }

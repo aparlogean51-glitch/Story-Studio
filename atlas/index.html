@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Keeper’s Codex</title>
 <meta name="description" content="The story of the Nephites on a map, from Lehi’s flight from Jerusalem to the war of the judges.">
-<meta name="theme-color" content="#0b2c44">
+<meta name="theme-color" content="#03060d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap">
 <style>
-/* Keeper's Codex: the map, and the timeline floating over it. Nothing else until a tile is opened.
-   --tw and --th are the size of a tile at rest; the one in the centre is twice that. The script sets them. */
+/* Keeper's Codex: the timeline down the left side, and the map in its own space beside it. Nothing lies over the map.
+   --col is the width of the timeline, --bw and --bh the size of the tile in the centre, --pitch the step from one event to the next. The script sets them. */
 :root {
   --bg: #03060d; --card: #0e1421; --line-hi: #283346; --sea: #0b2c44;
   --ink: #f2ead9; --muted: #a49b88; --faint: #7a7262; --accent: #f3b72f;
   --judges: #f0705a; --wars: #c9917f; --church: #7fbf9a; --mission: #b49be0; --political: #e2ad3b; --migration: #7fa6d9;
   --serif: 'Literata', 'Iowan Old Style', Palatino, Georgia, serif; --ui: 'Inter', -apple-system, 'Helvetica Neue', system-ui, sans-serif;
-  --tw: 180px; --th: 120px; --gap: 16px; --ease: cubic-bezier(.22,.7,.2,1); --slow: .55s;
+  --col: 320px; --bw: 292px; --bh: 195px; --th: 97px; --pitch: 131px; --foot: 0px; --ease: cubic-bezier(.22,.7,.2,1); --slow: .55s;
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -76,12 +76,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 body[data-view="event"] #area { opacity: 1; transition-delay: .3s; }
 @media (max-width: 639px) { #lights b { width: 170px; height: 170px; margin: -85px 0 0 -85px; } #names em { font-size: 13px; } #names span.on em { font-size: 15.5px; } body[data-view="home"] #names span:not(.on) em { opacity: 0; } body[data-view="home"] #names span:not(.on)::before { scale: .7; opacity: .6; } }
 
-/* ---------- the timeline: tiles floating over the map ---------- */
-#strip { position: fixed; left: 0; right: 0; bottom: calc(max(20px, env(safe-area-inset-bottom)) - 14px); height: calc(var(--th) * 2 + 28px); padding: 14px calc(50% - (var(--tw) + var(--gap)) / 2); display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; touch-action: pan-x; overscroll-behavior: contain; scrollbar-width: none; outline: none; transition: opacity .35s, visibility 0s; }
+/* ---------- the timeline: a column of its own on the left; a thin line runs behind the tiles ---------- */
+#strip { position: fixed; left: 0; top: 0; bottom: 0; width: calc(var(--col) + env(safe-area-inset-left)); padding: calc((100vh - var(--pitch)) / 2) 0 calc((100vh - var(--pitch)) / 2) env(safe-area-inset-left); padding-block: calc((100dvh - var(--pitch)) / 2);
+  background: linear-gradient(var(--line-hi), var(--line-hi)) calc(50% + env(safe-area-inset-left) / 2) 0 / 2px 100% no-repeat, var(--bg); border-right: 1px solid var(--line-hi);
+  overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
 #strip::-webkit-scrollbar { display: none; }
-.slot { flex: none; width: calc(var(--tw) + var(--gap)); height: 100%; position: relative; scroll-snap-align: center; }
-.tile { position: absolute; left: 50%; top: 0; width: calc(var(--tw) * 2); height: 100%; margin-left: calc(var(--tw) * -1); will-change: transform; transform: scale(.5); --f: 0; cursor: pointer; }
-.tile::before { content: ""; position: absolute; inset: 14px; box-shadow: 0 18px 44px 6px rgba(0,8,18,.62), 0 3px 10px rgba(0,8,18,.6); }
+.slot { width: 100%; height: var(--pitch); position: relative; scroll-snap-align: center; }
+.tile { position: absolute; left: 50%; top: 50%; width: var(--bw); height: var(--bh); margin: calc(var(--bh) / -2) 0 0 calc(var(--bw) / -2); will-change: transform; transform: scale(.6); --f: 0; cursor: pointer; }
 .face { position: absolute; inset: 0; background: #1c1409; --s: calc(var(--th) * .066); }
 .face::before { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: var(--f); }
 .pic { position: absolute; inset: 3px; overflow: hidden; background: var(--card); --s: calc(var(--th) * .061); }
@@ -90,6 +91,7 @@ body[data-view="event"] #area { opacity: 1; transition-delay: .3s; }
   background: linear-gradient(rgba(3,6,13,.82), rgba(3,6,13,.42) 27%, transparent 46%, transparent 70%, rgba(3,6,13,.84)); }
 .cap h2 { font: 500 clamp(min(15px, calc(var(--th) * .24)), calc(var(--th) * .165), 22px)/1.22 var(--serif); text-wrap: balance; text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 .cap p { display: flex; justify-content: space-between; gap: 8px; font: 500 clamp(min(11px, calc(var(--th) * .17)), calc(var(--th) * .104), 13.5px)/1.3 var(--ui); white-space: nowrap; text-shadow: 0 1px 5px rgba(0,0,0,.9); }
+.cap p span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .cap em { margin-top: auto; padding-bottom: 3px; font: italic clamp(min(11.5px, calc(var(--th) * .18)), calc(var(--th) * .11), 14px)/1.3 var(--serif); color: #d9cfba; text-shadow: 0 1px 5px #000; }
 /* the frame that holds a picture's place until there is one, tinted by the kind of event */
 .ph { position: absolute; inset: 0; display: grid; place-items: center; color: color-mix(in srgb, var(--c) 70%, var(--ink)); background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--c) 40%, #0e1421), #0a0f1a 78%); }
@@ -115,7 +117,11 @@ dd a { display: inline-block; color: var(--accent); text-decoration: none; paddi
 #close { position: absolute; left: max(14px, env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); width: 46px; height: 46px; border-radius: 50%; background: rgba(3,6,13,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: grid; place-items: center; z-index: 2; }
 #close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 body[data-view="event"] #event { transform: none; visibility: visible; transition: transform var(--slow) var(--ease), visibility 0s; }
-body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
+body[data-view="event"] #strip { visibility: hidden; pointer-events: none; transition: visibility 0s var(--slow); }
+/* a phone held upright: the tiles are too small for words, so the event's name has its own place under the map */
+#now { display: none; position: fixed; left: var(--col); right: 0; bottom: 0; height: var(--foot); padding: 16px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line-hi); text-align: left; flex-direction: column; justify-content: center; gap: 8px; }
+#now b { font: 500 19px/1.24 var(--serif); text-wrap: balance; } #now span { font: 500 12px/1.35 var(--ui); color: var(--muted); }
+body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[data-view="event"] #now { display: none; }
 #event.turn .hero > :not(#close), #event.turn .body { animation: turn .4s ease-out; }
 @keyframes turn { from { opacity: 0; } }
 
@@ -123,6 +129,7 @@ body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events:
 @media not all and (orientation: landscape) and (min-width: 640px) {
   #event { inset: 0; display: block; background: none; box-shadow: none; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; transform: none; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
   body[data-view="event"] #event { opacity: 1; transition: opacity .4s .1s, visibility 0s; }
+  body[data-view="event"] #strip { transition: none; }
   .hero { height: min(66.67vw, 40vh); }
   .hole { display: block; height: clamp(220px, 40vh, 560px); }
   .body { overflow: visible; min-height: 34vh; }
@@ -133,7 +140,7 @@ body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events:
 #ghost img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .away { visibility: hidden !important; }
 
-#hint { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--th) * 2 + 40px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(3,6,13,.82); padding: 9px 18px; border-radius: 999px; font: 15px var(--serif); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .3s; }
+#hint { position: fixed; z-index: 6; left: calc(env(safe-area-inset-left) + var(--col) / 2); top: calc(50% + var(--bh) / 2 + 10px); transform: translateX(-50%); max-width: calc(var(--col) - 10px); background: rgba(3,6,13,.92); padding: 7px 14px; border-radius: 14px; font: 14px/1.3 var(--serif); text-align: center; width: max-content; pointer-events: none; opacity: 0; transition: opacity .3s; }
 #hint.in { opacity: 1; }
 #load { position: fixed; inset: 0; display: grid; place-items: center; background: var(--sea); z-index: 60; color: var(--ink); font: italic 18px var(--serif); padding: 30px; text-align: center; transition: opacity .5s; }
 #load.out { opacity: 0; pointer-events: none; }
@@ -142,7 +149,8 @@ body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events:
 </head>
 <body data-view="home">
 <section id="map" aria-label="Map"><div id="sea"></div><div id="land"><img id="mapimg" alt="Map of the land of promise" draggable="false"></div><div id="lights"></div><svg id="routes" aria-hidden="true"></svg><div id="rings"></div><div id="names" aria-hidden="true"></div><div id="area"></div></section>
-<main id="strip" role="listbox" aria-label="Timeline" aria-orientation="horizontal" tabindex="0"></main>
+<main id="strip" role="listbox" aria-label="Timeline" aria-orientation="vertical" tabindex="0"></main>
+<button id="now" aria-label="Open this event"></button>
 <article id="event" aria-label="Event"></article>
 <div id="hint" role="status"></div>
 <div id="load">Keeper’s Codex</div>
@@ -151,7 +159,7 @@ body[data-view="event"] #strip { opacity: 0; visibility: hidden; pointer-events:
 'use strict';
 /* =====================================================================
    Keeper's Codex: a map, a timeline to swipe, and one event at a time.
-   Swiping brings an event to the centre, where its tile grows to double size and its places light up on the main map.
+   The timeline runs down the left side. Scrolling brings an event to the centre, where its tile grows and its places light up on the map beside it.
    Double-tapping the centre tile opens the event, and the map zooms in to the detailed map of that part of the land.
    Everything shown comes from data/register.json (the events) and data/satellite.json (the maps, and where each city sits).
    Search, the views, the map styles and editing are in codex-v2.html, the version before this one.
@@ -176,20 +184,21 @@ let EVENTS = [], MAP = null, view = 'home', at = 0;   // at: the event in the ce
 
 /* ---------- the map: where it rests, where it zooms to, and the places that are lit ---------- */
 const mv = { s: 1, x: 0, y: 0 }; let base = { s: 1, x: 0, y: 0 }, held = false;   // held: moved by hand
-// the part of the screen the places must be seen in: above the tiles, beside the event, or in the gap in its page
+// the part of the screen the map has to itself: beside the timeline, beside the event, or in the gap in its page
 function clear() {
   const w = innerWidth, h = innerHeight;
-  if (view === 'home') return { x: 0, y: 0, w, h: $('strip').getBoundingClientRect().top + 8 };
+  if (view === 'home') { const x = $('strip').getBoundingClientRect().right; return { x, y: 0, w: w - x, h: h - foot }; }
   if (beside()) return { x: w / 2, y: 0, w: w / 2, h };
   const g = $('event').querySelector('.hole'); return { x: 0, y: g.offsetTop, w, h: g.offsetHeight };
 }
 const span = (pts, l, t, r, b) => [Math.min(...pts.map((p) => p[0])) - l, Math.min(...pts.map((p) => p[1])) - t, Math.max(...pts.map((p) => p[0])) + r, Math.max(...pts.map((p) => p[1])) + b];
-// the timeline: one resting place for every event, with every city in the clear part of the screen
+// the timeline: one resting place for every event, cropped in on the whole peninsula, or on its cities alone when the screen is very short.
+// Room to spare goes mostly to the open sea on the left, so that less of the land across the water shows
 function rest() {
-  const f = clear(), [x1, y1, x2, y2] = span(Object.values(MAP.cities), 40, 45, 85, 35);
-  const s = Math.min(f.w / (x2 - x1), f.h / (y2 - y1));
-  const x = Math.max(f.x + f.w - MAP.w * s, Math.min(f.x, f.x + f.w / 2 - (x1 + x2) / 2 * s)), y = Math.min(f.y, f.y + f.h - y2 * s);
-  return { s, x, y: Math.max(y, f.y - y1 * s) };
+  const f = clear(), [a, b, c, d] = MAP.home.fit, [x1, y1, x2, y2] = span(Object.values(MAP.cities), 45, 28, 55, 28);
+  const s = Math.min(f.w / (x2 - x1), f.h / (f.h < 520 ? y2 - y1 : d - b)), w = f.w / s, h = f.h / s;
+  const x = Math.max(0, Math.min(MAP.w - w, w > c - a ? c + (w - c + a) * .36 - w : (a + c - w) / 2)), y = Math.max(0, Math.min(MAP.h - h, h < d - b ? Math.max(y2 - h, Math.min(y1, b)) : (b + d - h) / 2));
+  return { s, x: f.x - x * s, y: f.y - y * s };
 }
 // an open event: close in on its places, inside the detailed map that holds them all
 function areaOf(e) {
@@ -224,13 +233,14 @@ function settleMap(glide) { base = view === 'event' ? frame(EVENTS[at]) : rest()
 /* ---------- the detailed maps: one is fetched as the map closes in on it, and let go when the map goes back ---------- */
 const sheets = new Map(); let dropT = 0;
 function detail() {
-  const f = clear(), cx = (f.x + f.w / 2 - mv.x) / mv.s, cy = (f.y + f.h / 2 - mv.y) / mv.s, near = mv.s * devicePixelRatio > 2.6;
+  const f = clear(), cx = (f.x + f.w / 2 - mv.x) / mv.s, cy = (f.y + f.h / 2 - mv.y) / mv.s, near = mv.s * devicePixelRatio > 2.6, sheet = (n) => (n === 'home' ? MAP.home : MAP.areas[n]);
   let k = !held && view === 'event' ? areaOf(EVENTS[at]) : '';
+  if (!k && !held && mv.s * devicePixelRatio > 2) k = 'home';   // the peninsula has a sharper picture of its own
   if (!k && near) k = Object.keys(MAP.areas).filter((n) => { const b = MAP.areas[n].box; return cx > b[0] && cx < b[2] && cy > b[1] && cy < b[3]; }).sort((m, n) => { const c = (q) => { const b = MAP.areas[q].box; return Math.hypot((b[0] + b[2]) / 2 - cx, (b[1] + b[3]) / 2 - cy); }; return c(m) - c(n); })[0] || '';
   if (view === 'event' && !held) { const n = areaOf(EVENTS[at]); $('area').textContent = n ? MAP.areas[n].name : ''; }
   clearTimeout(dropT); dropT = setTimeout(() => { for (const [n, im] of sheets) if (n !== k) { im.remove(); sheets.delete(n); } }, 900);
   if (!k || sheets.has(k)) return;
-  const a = MAP.areas[k], im = new Image(); sheets.set(k, im); im.alt = ''; im.draggable = false; im.src = a.src;
+  const a = sheet(k), im = new Image(); sheets.set(k, im); im.alt = ''; im.draggable = false; im.src = a.src;
   im.style.cssText = `left:${a.box[0]}px;top:${a.box[1]}px;width:${a.box[2] - a.box[0]}px;height:${a.box[3] - a.box[1]}px`;
   im.decode().then(() => { if (sheets.get(k) !== im) return; $('land').append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in'))); }).catch(() => sheets.delete(k));
 }
@@ -306,49 +316,52 @@ function drawRoute(glide) {
 })();
 
 /* ---------- the timeline ---------- */
-const strip = $('strip'); let pitch = 196, tw = 180, tiles = [], reach = 6;
+const strip = $('strip'), SMALL = .6; let pitch = 131, bh = 195, foot = 0, tiles = [], reach = 6;   // SMALL: a tile at rest, against the one in the centre
 function measure() {
-  const w = innerWidth, h = innerHeight, th = Math.round(Math.min(Math.max(54, Math.min(140, h * .118)), w * .206)), gap = Math.round(Math.max(10, Math.min(20, w * .013)));
-  tw = Math.round(th * 1.5); pitch = tw + gap; reach = Math.ceil(w / 2 / pitch) + 1;
-  for (const [k, v] of [['--th', th], ['--tw', tw], ['--gap', gap]]) document.documentElement.style.setProperty(k, v + 'px');
+  const w = innerWidth, h = innerHeight, tall = w < 640 && h > w, mid = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
+  const col = Math.round(tall ? mid(104, w * .31, 180) : mid(Math.max(150, w * .24), w - h * 1.15, Math.max(150, Math.min(560, w * .31))));
+  const bw = Math.round(Math.min(col - (tall ? 12 : 26), h * .33 * 1.5)), gap = Math.round(mid(9, h * .014, 16)); bh = Math.round(bw / (tall ? 1.12 : 1.5));
+  pitch = Math.round(bh * SMALL) + gap; reach = Math.ceil(h / 2 / pitch) + 1; foot = tall ? Math.round(mid(118, h * .2, 190)) : 0; document.body.classList.toggle('tall', tall);
+  for (const [k, v] of [['--col', col], ['--bw', bw], ['--bh', bh], ['--th', bh / 2], ['--pitch', pitch], ['--foot', foot]]) document.documentElement.style.setProperty(k, v + 'px');
 }
 function renderStrip() {
   strip.innerHTML = EVENTS.map((e, i) => `<div class="slot" id="s${i}" role="option" aria-label="${esc(`${e.title}, ${bc(e)}`)}"><div class="tile" style="--c:${cat(e)[1]}" hidden><div class="face stone"><div class="pic stone">${hasArt(e) ? `<img data-src="${art(e, 'sm')}" alt="" draggable="false">` : PH}
     <div class="cap"><h2>${esc(e.title)}</h2>${onMap(e).length ? '' : '<em>Not on the map</em>'}<p><span>${era(e)}</span><span>${esc(bc(e))}</span></p></div></div></div></div></div>`).join('');
   tiles = [...strip.children].map((s) => s.firstElementChild);
 }
-// each tile's size follows its distance from the centre: half size a whole step away, full size in the middle,
+// each tile's size follows its distance from the centre: small a whole step away, full size in the middle,
 // and its neighbours are moved aside by just as much as it grows, so the gaps never change
 let seen = [0, -1];
 function paint() {
-  const pos = strip.scrollLeft / pitch, a = Math.max(0, Math.floor(pos) - reach), b = Math.min(tiles.length - 1, Math.ceil(pos) + reach);
+  const pos = strip.scrollTop / pitch, a = Math.max(0, Math.floor(pos) - reach), b = Math.min(tiles.length - 1, Math.ceil(pos) + reach);
   for (let i = seen[0]; i <= seen[1]; i++) if (i < a || i > b) tiles[i].hidden = true;
   for (let i = a; i <= b; i++) {
     const t = tiles[i], d = i - pos, f = Math.max(0, 1 - Math.abs(d)); t.hidden = false;
-    t.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * tw / 2).toFixed(2)}px,0,0) scale(${(.5 + f / 2).toFixed(4)})`; t.style.setProperty('--f', f.toFixed(3));
+    t.style.transform = `translate3d(0,${(Math.max(-1, Math.min(1, d)) * bh * (1 - SMALL) / 2).toFixed(2)}px,0) scale(${(SMALL + f * (1 - SMALL)).toFixed(4)})`; t.style.setProperty('--f', f.toFixed(3));
   }
   seen = [a, b];
   for (let i = Math.max(0, a - 5); i <= Math.min(tiles.length - 1, b + 5); i++) { const im = tiles[i].querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }   // fetched a little ahead of the swipe
   const n = Math.max(0, Math.min(EVENTS.length - 1, Math.round(pos))); if (n !== at && view === 'home') { at = n; light(); mark(); }
 }
-function mark() { strip.setAttribute('aria-activedescendant', 's' + at); for (const s of strip.querySelectorAll('[aria-selected]')) s.removeAttribute('aria-selected'); $('s' + at).setAttribute('aria-selected', 'true'); }
+function mark() { strip.setAttribute('aria-activedescendant', 's' + at); for (const s of strip.querySelectorAll('[aria-selected]')) s.removeAttribute('aria-selected'); $('s' + at).setAttribute('aria-selected', 'true'); const e = EVENTS[at]; $('now').innerHTML = `<b>${esc(e.title)}</b><span>${era(e)}<br>${esc(bc(e))}</span>`; }
 // once a tile has come to rest in the centre, the sharper picture takes the place of the small one
 function rested() {
   const e = EVENTS[at], im = tiles[at].querySelector('img'), a = MAP.areas[areaOf(e)]; keep.set('at', e.id);
   if (a) new Image().src = a.src;   // the detailed map is on hand before it is asked for
   if (im && !im.dataset.md && !imgs.has(e.id)) { im.dataset.md = 1; const big = new Image(); big.onload = () => { im.src = big.src; }; big.src = art(e, 'md'); }
 }
-function toTile(i, glide) { strip.scrollTo({ left: i * pitch, behavior: glide && !still() ? 'smooth' : 'instant' }); if (!glide) { paint(); rested(); } }
+function toTile(i, glide) { strip.scrollTo({ top: i * pitch, behavior: glide && !still() ? 'smooth' : 'instant' }); if (!glide) { paint(); rested(); } }
 let raf = 0, restT = 0;
 strip.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); clearTimeout(restT); restT = setTimeout(rested, 160); }, { passive: true });
 let lastTap = 0, hintT = 0, sideTap = 0;
 strip.addEventListener('click', (ev) => {
   const s = ev.target.closest('.slot'); if (!s) return; const i = +s.id.slice(1); clearTimeout(hintT);
   if (Date.now() - sideTap < 400) return;   // the second half of a double tap on a side tile, which is already on its way
-  if (i !== at || Math.abs(strip.scrollLeft / pitch - i) > .2) { lastTap = 0; sideTap = Date.now(); toTile(i, true); return; }   // a tile at the side comes to the centre
+  if (i !== at || Math.abs(strip.scrollTop / pitch - i) > .2) { lastTap = 0; sideTap = Date.now(); toTile(i, true); return; }   // a tile at the side comes to the centre
   if (ev.detail === 0 || Date.now() - lastTap < 380) { lastTap = 0; nav('event'); return; }
   lastTap = Date.now(); hintT = setTimeout(() => hint('Double-tap to open'), 420);
 });
+$('now').addEventListener('click', () => nav('event'));
 let hintOff = 0;
 function hint(t) { $('hint').textContent = t; $('hint').classList.add('in'); clearTimeout(hintOff); hintOff = setTimeout(() => $('hint').classList.remove('in'), 1600); }
 
@@ -391,8 +404,9 @@ function step(d) {
 }
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || !EVENTS.length) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
-  else if (e.key === 'Enter' && view === 'home') nav('event'); else if (e.key === 'Escape' && view === 'event') shut();
+  const to = { ArrowRight: 1, ArrowLeft: -1, ...(view === 'home' ? { ArrowDown: 1, ArrowUp: -1 } : {}) }[e.key];
+  if (to) { e.preventDefault(); step(to); }
+  else if (e.key === 'Enter' && view === 'home' && document.activeElement !== $('now')) nav('event'); else if (e.key === 'Escape' && view === 'event') shut();
 });
 
 /* ---------- opening and closing ---------- */
@@ -433,7 +447,7 @@ async function drafts() {
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/satellite.json?v=1')]); if (!r.ok || !a.ok) throw new Error('data');
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/satellite.json?v=2')]); if (!r.ok || !a.ok) throw new Error('data');
     let all = await r.json(); MAP = await a.json();
     try { all = (await drafts()) || all; } catch (e) {}
     EVENTS = all.filter((e) => !e.hidden && !e.removed && !e.draft); if (!EVENTS.length) throw new Error('empty');
