@@ -76,9 +76,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #names span.water.shy em { opacity: 0; }
 #routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; } #routes.in { opacity: 1; transition: opacity .4s; }
 #routes polyline { fill: none; stroke: #ffd869; stroke-width: 4; stroke-dasharray: .1 11; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000); }
-/* which part of the land the open event is in */
-#area { position: absolute; font: 600 11px var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); text-shadow: 0 0 6px #06121c, 0 1px 3px #06121c; opacity: 0; transition: opacity .4s; pointer-events: none; }
-body[data-view="event"] #area { opacity: 1; transition-delay: .3s; }
 @media (max-width: 639px) { #lights b { width: 170px; height: 170px; margin: -85px 0 0 -85px; } body[data-view="home"] #names span:not(.on) em { opacity: 0; } body[data-view="home"] #names span:not(.on)::before { scale: .7; opacity: .6; } }
 
 /* ---------- the timeline: tiles floating down the left side, over open water ---------- */
@@ -154,7 +151,7 @@ body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[da
 </style>
 </head>
 <body data-view="home">
-<section id="map" aria-label="Map"><div id="sea"></div><div id="land"><img id="mapimg" alt="Map of the land of promise" draggable="false"></div><div id="lights"></div><svg id="routes" aria-hidden="true"></svg><div id="rings"></div><div id="names" aria-hidden="true"></div><div id="area"></div></section>
+<section id="map" aria-label="Map"><div id="sea"></div><div id="land"><img id="mapimg" alt="Map of the land of promise" draggable="false"></div><div id="lights"></div><svg id="routes" aria-hidden="true"></svg><div id="rings"></div><div id="names" aria-hidden="true"></div></section>
 <main id="strip" role="listbox" aria-label="Timeline" aria-orientation="vertical" tabindex="0"></main>
 <button id="now" aria-label="Open this event"></button>
 <article id="event" aria-label="Event"></article>
@@ -167,10 +164,9 @@ body.tall #now { display: flex; } body.tall .cap { display: none; } body.tall[da
 /* =====================================================================
    Keeper's Codex: a map, a timeline to swipe, and one event at a time.
    The timeline runs down the left side, over open water. Scrolling brings an event to the centre, where its tile grows and its places light up on the map beside it.
-   Double-tapping the centre tile opens the event, and the map zooms in to the detailed map of that part of the land.
+   Double-tapping the centre tile opens the event, and the map zooms in with that event's city in the middle.
    Everything shown comes from data/register.json (the events) and data/satellite.json (the maps, and where each city sits).
    Search, the views, the map styles and editing are in codex-v2.html, the version before this one.
-   A detailed map is a picture of one box of the main map. To replace one, put a new picture of the same box in assets/satellite.
    The address after the # says what is open: #W03 is that event; #map/W03 is the timeline resting on it.
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
@@ -192,9 +188,9 @@ let EVENTS = [], MAP = null, view = 'home', at = 0;   // at: the event in the ce
 /* ---------- the map: where it rests, where it zooms to, and the places that are lit ---------- */
 const mv = { s: 1, x: 0, y: 0 }; let base = { s: 1, x: 0, y: 0 }, held = false;   // held: moved by hand
 // the part of the screen with nothing over the map: beside the tiles, beside the event, or in the gap in its page
-function clear() {
+function clear(v = view) {
   const w = innerWidth, h = innerHeight;
-  if (view === 'home') { const x = $('strip').getBoundingClientRect().right; return { x, y: 0, w: w - x, h: h - foot }; }
+  if (v === 'home') { const x = $('strip').getBoundingClientRect().right; return { x, y: 0, w: w - x, h: h - foot }; }
   if (beside()) return { x: w / 2, y: 0, w: w / 2, h };
   const g = $('event').querySelector('.hole'); return { x: 0, y: g.offsetTop, w, h: g.offsetHeight };
 }
@@ -212,29 +208,25 @@ function resting() {
   const neck = short ? MAP.home.shore : MAP.home.neck, left = F[2] - W / s, edge = Math.max($('edge').offsetWidth + 8, W * .018);
   // the water, from the edge of the screen to the shore beside the centre tile, and to the narrow neck above it, beside the small ones
   const wide = (x) => Math.min(H * .7, (MAP.home.shore - x) * s - edge - Math.max(26, W * .055), ((neck - x) * s - edge - 10) / (.5 + SIDE / 2)), least = W * .22;
-  const bw = Math.max(least, wide(left)), need = Math.min(MAP.home.shore - (edge + bw + 26) / s, neck - (edge + bw * (.5 + SIDE / 2) + 6) / s), right = Math.max(MAP.home.fit[2] + 12, Math.min(F[2], need + W / s));
-  const at = right - W / s, free = (MAP.home.shore - at) * s - bw, lead = Math.max(edge, Math.min(free * .55, (neck - at) * s - 14 - bw * (.5 + SIDE / 2)));   // on a wide screen the tiles stand in the middle of the water
+  const bw = Math.max(least, wide(left) * .86), need = Math.min(MAP.home.shore - (edge + bw + 26) / s, neck - (edge + bw * (.5 + SIDE / 2) + 6) / s), right = Math.max(MAP.home.fit[2] + 12, Math.min(F[2], need + W / s));
+  const at = right - W / s, free = (MAP.home.shore - at) * s - bw, lead = Math.max(edge, Math.min(free * .62, (neck - at) * s - 14 - bw * (.5 + SIDE / 2)));   // on a wide screen the tiles stand in the middle of the water
   return { s, top: short ? y1 : F[1], right, bw: Math.round(bw), lead: Math.round(lead) };
 }
 const SIDE = .5;   // a tile at rest, against the one in the centre
-// an open event: close in on its places, inside the detailed map that holds them all
+// how close an open event comes depends on the part of the land its places are in
 function areaOf(e) {
   if (MAP.forEvent[e.id]) return MAP.forEvent[e.id].area;
   const pts = onMap(e).map((p) => MAP.cities[p]); if (!pts.length) return '';
   const [x1, y1, x2, y2] = span(pts, 12, 12, 12, 12), war = e.category === 'War of the Judges';
   return (war ? ['west', 'east', 'zarahemla', 'nephi', 'both'] : ['zarahemla', 'nephi', 'both']).find((k) => { const b = MAP.areas[k].box; return x1 >= b[0] && y1 >= b[1] && x2 <= b[2] && y2 <= b[3]; }) || '';
 }
-function frame(e) {
-  const f = clear(), a = MAP.areas[areaOf(e)], pts = onMap(e).map((p) => MAP.cities[p]); if (!a && !pts.length) return rest();
-  const box = a ? a.box : [0, 0, MAP.w, MAP.h], show = MAP.forEvent[e.id] && MAP.forEvent[e.id].show, q = show || (pts.length ? span(pts, 0, 0, 0, 0) : box);
-  const [l, t, r, d] = show || !pts.length ? [0, 0, 0, 0] : f.w < 640 ? [84, 34, 92, 34] : [104, 80, 120, 80];
-  const fill = (k) => Math.max(f.w / (k[2] - k[0]), f.h / (k[3] - k[1])), fit = Math.min((f.w - l - r) / Math.max(1, q[2] - q[0]), (f.h - t - d) / Math.max(1, q[3] - q[1]));
-  const s = Math.max(fill([0, 0, MAP.w, MAP.h]), Math.min(fit, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400) * 1.75))), w = f.w / s, h = f.h / s, b = [q[0] - l / s, q[1] - t / s, q[2] + r / s, q[3] + d / s];
-  const hold = (c, half, lo, hi) => (hi - lo <= half * 2 ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, c)));
-  let cx = hold((b[0] + b[2]) / 2, w / 2, box[0], box[2]), cy = hold((b[1] + b[3]) / 2, h / 2, box[1], box[3]);
-  if (show || pts.length) { cx = Math.max(b[2] - w / 2, Math.min(b[0] + w / 2, cx)); cy = Math.max(b[3] - h / 2, Math.min(b[1] + h / 2, cy)); if (b[2] - b[0] > w) cx = (b[0] + b[2]) / 2; if (b[3] - b[1] > h) cy = (b[1] + b[3]) / 2; }
-  cx = hold(cx, w / 2, 0, MAP.w); cy = hold(cy, h / 2, 0, MAP.h);
-  return { s, x: f.x + f.w / 2 - cx * s, y: f.y + f.h / 2 - cy * s };
+// an open event: its city stands in the very middle of the map's part of the screen; several cities are centred together
+function frame(e, f = clear()) {
+  const a = MAP.areas[areaOf(e)], pts = onMap(e).map((p) => MAP.cities[p]), show = MAP.forEvent[e.id] && MAP.forEvent[e.id].show, box = a ? a.box : [0, 0, MAP.w, MAP.h];
+  const q = pts.length ? span(pts, 0, 0, 0, 0) : show || MAP.home.fit, m = !pts.length ? [0, 0] : f.w < 640 ? [84, 34] : [112, 80];   // m: room for the names
+  const fill = (k) => Math.max(f.w / (k[2] - k[0]), f.h / (k[3] - k[1])), fit = ([x1, y1, x2, y2], [x, y]) => Math.min((f.w - x * 2) / Math.max(1, x2 - x1), (f.h - y * 2) / Math.max(1, y2 - y1));
+  const s = pts.length ? Math.min(fit(q, m), show ? fit(show, [0, 0]) : Infinity, Math.max(fill(box) * 1.12, Math.min(1, f.w / 400) * 1.75)) : fit(q, m);
+  return { s, x: f.x + f.w / 2 - (q[0] + q[2]) / 2 * s, y: f.y + f.h / 2 - (q[1] + q[3]) / 2 * s };
 }
 let routeT = 0;
 function place(glide) {
@@ -246,23 +238,29 @@ function place(glide) {
   for (const p of spots) if (p.alt) { const seen = ([x, y]) => { const X = mv.x + x * mv.s, Y = mv.y + y * mv.s, w = Math.max(60, 80 * mv.s); return X > f.x + w && X < f.x + f.w - w && Y > f.y + 16 && Y < f.y + f.h - 16; }; [p.x, p.y] = !seen(p.home) && seen(p.alt) ? p.alt : p.home; }
   for (const p of spots) { const v = `${(mv.x + p.x * mv.s).toFixed(2)}px ${(mv.y + p.y * mv.s).toFixed(2)}px`; for (const el of p.els) el.style.translate = v; }
   $('lights').style.setProperty('--glow', Math.min(1, Math.max(.5, mv.s / (innerWidth < 640 ? .62 : 1.15))).toFixed(3));   // a small map takes a smaller light
-  detail(); tidy(); drawRoute(glide);
+  clearTimeout(lookT); if (held && !glide) lookT = setTimeout(detail, 140); else detail();   // while a finger moves the map, it waits
+  tidy(); drawRoute(glide);
 }
 function settleMap(glide) { base = view === 'event' ? frame(EVENTS[at]) : rest(); held = false; Object.assign(mv, base); place(glide); }
 
-/* ---------- the detailed maps: one is fetched as the map closes in on it, and let go when the map goes back ---------- */
-const sheets = new Map(); let dropT = 0;
+/* ---------- sharper pictures of the part of the map in view: squares cut from the full-size map, fetched as it closes in and let go after ---------- */
+const sheets = new Map(); let dropT = 0, lookT = 0;
+function want(m, f) {
+  const need = m.s * devicePixelRatio, T = MAP.tiles; if (need <= 2.1) return []; if (need <= 3.5) return [['home', MAP.home.src, MAP.home.box]];
+  const L = T.set[need > 5.6 ? 1 : 0], c = L.cell, at = (v, o) => Math.floor((v - o) / c), out = [], cx = (f.x + f.w / 2 - m.x) / m.s, cy = (f.y + f.h / 2 - m.y) / m.s, hw = f.w / 2 / m.s, hh = f.h / 2 / m.s;
+  for (let i = Math.max(0, at(cx - hw, L.x)); i <= Math.min(L.nx - 1, at(cx + hw, L.x)); i++) for (let j = Math.max(0, at(cy - hh, L.y)); j <= Math.min(L.ny - 1, at(cy + hh, L.y)); j++) {
+    const x = L.x + i * c, y = L.y + j * c; out.push([`${L.z}/${i}-${j}`, `${T.src}${L.z}/${i}-${j}.webp?v=${T.v}`, [x - 1, y - 1, x + c + 1, y + c + 1], Math.hypot(x + c / 2 - cx, y + c / 2 - cy)]);
+  }
+  return out.sort((a, b) => a[3] - b[3]);   // the middle first
+}
 function detail() {
-  const f = clear(), cx = (f.x + f.w / 2 - mv.x) / mv.s, cy = (f.y + f.h / 2 - mv.y) / mv.s, near = mv.s * devicePixelRatio > 2.6, sheet = (n) => (n === 'home' ? MAP.home : MAP.areas[n]);
-  let k = !held && view === 'event' ? areaOf(EVENTS[at]) : '';
-  if (!k && !held && mv.s * devicePixelRatio > 2) k = 'home';   // the peninsula has a sharper picture of its own
-  if (!k && near) k = Object.keys(MAP.areas).filter((n) => { const b = MAP.areas[n].box; return cx > b[0] && cx < b[2] && cy > b[1] && cy < b[3]; }).sort((m, n) => { const c = (q) => { const b = MAP.areas[q].box; return Math.hypot((b[0] + b[2]) / 2 - cx, (b[1] + b[3]) / 2 - cy); }; return c(m) - c(n); })[0] || '';
-  if (view === 'event' && !held) { const n = areaOf(EVENTS[at]); $('area').textContent = n ? MAP.areas[n].name : ''; }
-  clearTimeout(dropT); dropT = setTimeout(() => { for (const [n, im] of sheets) if (n !== k) { im.remove(); sheets.delete(n); } }, 900);
-  if (!k || sheets.has(k)) return;
-  const a = sheet(k), im = new Image(); sheets.set(k, im); im.alt = ''; im.draggable = false; im.src = a.src;
-  im.style.cssText = `left:${a.box[0]}px;top:${a.box[1]}px;width:${a.box[2] - a.box[0]}px;height:${a.box[3] - a.box[1]}px`;
-  im.decode().then(() => { if (sheets.get(k) !== im) return; $('land').append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in'))); }).catch(() => sheets.delete(k));
+  const list = want(mv, clear()), ids = new Set(list.map((t) => t[0]));
+  clearTimeout(dropT); dropT = setTimeout(() => { for (const [n, im] of sheets) if (!ids.has(n)) { im.remove(); sheets.delete(n); } }, 900);
+  for (const [k, src, b] of list) {
+    if (sheets.has(k)) continue;
+    const im = new Image(); sheets.set(k, im); im.alt = ''; im.draggable = false; im.src = src; im.style.cssText = `left:${b[0]}px;top:${b[1]}px;width:${b[2] - b[0]}px;height:${b[3] - b[1]}px`;
+    im.decode().then(() => { if (sheets.get(k) !== im) return; $('land').append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('in'))); }).catch(() => sheets.delete(k));
+  }
 }
 
 let spots = [];
@@ -276,23 +274,17 @@ function loadMap() {
   // a small copy shows first, and the full one takes its place once it has arrived
   img.onload = () => img.classList.add('in'); img.src = MAP.sm; const full = new Image(); full.src = MAP.src; full.decode().then(() => { img.src = full.src; }).catch(() => {});
 }
-// names are given room in turn: lit places, then cities, then the names of lands and seas
+// names are given room in turn: lit places, then cities, then the names of the seas
 function tidy() {
   const kept = [], f = clear(), order = (p) => (p.name.classList.contains('on') ? 0 : p.wide ? 2 : 1);
-  let corner = view !== 'event';
   for (const p of [...spots].sort((a, b) => order(a) - order(b))) {
-    if (!corner && order(p)) {   // the name of the part of the land takes whichever corner is free of lit places
-      corner = true; const el = $('area'), w = el.offsetWidth, h = el.offsetHeight, m = beside() ? 26 : 16, x2 = f.x + f.w - m - w, y2 = f.y + f.h - m - h;
-      const free = [[x2, f.y + m], [x2, y2], [f.x + m, y2], [f.x + m, f.y + m]].find(([x, y]) => !kept.some((k) => x - 8 < k[2] && x + w + 8 > k[0] && y - 8 < k[3] && y + h + 8 > k[1])), [x, y] = free || [0, 0];
-      el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.visibility = free ? '' : 'hidden'; if (free && el.textContent) kept.push([x - 6, y - 6, x + w + 6, y + h + 6]);
-    }
     const em = p.name.firstElementChild, X = mv.x + p.x * mv.s, Y = mv.y + p.y * mv.s; let w = em.offsetWidth, h = em.offsetHeight, x, y;
     if (p.wide) { const t = Math.abs(parseFloat(p.name.style.getPropertyValue('--turn')) || 0) > 45; if (t) [w, h] = [h, w]; x = X - w / 2; y = Y - h / 2; }
     const g = order(p) ? em.offsetHeight / 1.2 * .4 : 19, side = (k) => { const mid = k === 'under' || k === 'above', off = order(p) ? 8 : 15; x = k === 'left' ? X - g - w : mid ? X - w / 2 : X + g; y = k === 'under' ? Y + off : k === 'above' ? Y - off - h : Y - h / 2; };
     const box = () => [x - 3, y + 1, x + w + 3, y + h - 1], over = (q) => kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || q[0] < f.x || q[2] > f.x + f.w || (order(p) && spots.some((o) => !o.wide && o !== p && ((a, b) => a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2)(mv.x + o.x * mv.s, mv.y + o.y * mv.s)));
     // a name that has no room on its own side of the dot is tried on the other, then under and over it
     if (!p.wide) { const home = p.left ? 'left' : 'right', ways = [home, p.left ? 'right' : 'left'].concat(['under', 'above']); let k = ways.find((v) => { side(v); return !over(box()); }); if (!k) side(k = home); p.name.classList.toggle('left', k === 'left'); p.name.classList.toggle('under', k === 'under'); p.name.classList.toggle('above', k === 'above'); }
-    const q = box(), out = p.wide ? (mv.s < p.from || (view === 'event' && em.textContent === $('area').textContent) || mv.s > p.to || q[0] < f.x + 6 || q[2] > f.x + f.w - 6 || q[1] < f.y + 6 || q[3] > f.y + f.h - 6) : order(p) && (X < f.x || q[0] < f.x || q[2] > f.x + f.w || q[3] > f.y + f.h);
+    const q = box(), out = p.wide ? (mv.s < p.from || mv.s > p.to || q[0] < f.x + 6 || q[2] > f.x + f.w - 6 || q[1] < f.y + 6 || q[3] > f.y + f.h - 6) : order(p) && (X < f.x || q[0] < f.x || q[2] > f.x + f.w || q[3] > f.y + f.h);
     const hit = out || kept.some((k) => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]) || (order(p) && spots.some((o) => !o.wide && o !== p && ((a, b) => a > q[0] - 4 && a < q[2] + 4 && b > q[1] - 2 && b < q[3] + 2)(mv.x + o.x * mv.s, mv.y + o.y * mv.s)));
     p.name.classList.toggle('shy', !!hit); if (!hit) kept.push(q);
     if (!p.wide && !order(p)) kept.push([X - 15, Y - 15, X + 15, Y + 15]);
@@ -366,8 +358,8 @@ function paint() {
 function mark() { strip.setAttribute('aria-activedescendant', 's' + at); for (const s of strip.querySelectorAll('[aria-selected]')) s.removeAttribute('aria-selected'); $('s' + at).setAttribute('aria-selected', 'true'); const e = EVENTS[at]; $('now').innerHTML = `<b>${esc(e.title)}</b><span>${era(e)}<br>${esc(bc(e))}</span>`; }
 // once a tile has come to rest in the centre, the sharper picture takes the place of the small one
 function rested() {
-  const e = EVENTS[at], im = tiles[at].querySelector('img'), a = MAP.areas[areaOf(e)]; keep.set('at', e.id);
-  if (a) new Image().src = a.src;   // the detailed map is on hand before it is asked for
+  const e = EVENTS[at], im = tiles[at].querySelector('img'); keep.set('at', e.id);
+  if (view === 'home' && beside()) { const f = clear('event'); for (const t of want(frame(e, f), f)) new Image().src = t[1]; }   // the closer pictures are on hand before they are asked for
   if (im && !im.dataset.md && !imgs.has(e.id)) { im.dataset.md = 1; const big = new Image(); big.onload = () => { im.src = big.src; }; big.src = art(e, bw * devicePixelRatio > 1000 ? '' : 'md'); }
 }
 function toTile(i, glide) { strip.scrollTo({ top: i * pitch, behavior: glide && !still() ? 'smooth' : 'instant' }); if (!glide) { paint(); rested(); } }
@@ -467,7 +459,7 @@ async function drafts() {
 }
 (async () => {
   try {
-    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/satellite.json?v=4')]); if (!r.ok || !a.ok) throw new Error('data');
+    const [r, a] = await Promise.all([fetch('data/register.json?v=c9a'), fetch('data/satellite.json?v=5')]); if (!r.ok || !a.ok) throw new Error('data');
     let all = await r.json(); MAP = await a.json();
     try { all = (await drafts()) || all; } catch (e) {}
     EVENTS = all.filter((e) => !e.hidden && !e.removed && !e.draft); if (!EVENTS.length) throw new Error('empty');
