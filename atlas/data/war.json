@@ -1,0 +1,2193 @@
+{
+ "events": [
+  {
+   "id": "K01",
+   "title": "Nehor kills Gideon",
+   "year": 1,
+   "dateLabel": "Year 1 · about 91 BC",
+   "era": "Year 1",
+   "category": "Turning point",
+   "summary": "Nehor teaches that priests should be paid by the people and that everyone will be saved in the end. Gideon, an old man and a teacher in the church, stands up to him, and Nehor kills him with a sword. Alma, the first chief judge, condemns him to death.",
+   "impact": "His death does not stop the preaching (Alma 1:16). Amlici, the people of Ammonihah and many of the Amalekites follow his order (Alma 2:1; 16:11; 21:4).",
+   "people": [
+    "Nehor",
+    "Gideon",
+    "Alma"
+   ],
+   "places": [
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 1:2–16",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/1?lang=eng&id=p2-p16#p2"
+    }
+   ],
+   "source": "canon",
+   "pic": "E02",
+   "chronologyNote": "The text does not say where Gideon was killed. Nehor was executed on the hill Manti (Alma 1:15). The map shows Zarahemla, where the chief judge sat.",
+   "scene": "Nehor, a large, powerful man in costly clothing, stands bound before Alma's judgment seat after killing the aged Gideon."
+  },
+  {
+   "id": "K02",
+   "title": "Amlici is crowned against the vote",
+   "year": 5,
+   "dateLabel": "Year 5 · about 87 BC",
+   "era": "Year 5",
+   "category": "Turning point",
+   "summary": "Amlici follows Nehor’s order and wants to be king, and he means to destroy the church. The people vote, and he loses. His followers crown him anyway, and he orders them to take up arms.",
+   "impact": "The reign of the judges is five years old, and it has to fight its own people to survive.",
+   "people": [
+    "Amlici",
+    "Alma"
+   ],
+   "places": [
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 2:1–14",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/2?lang=eng&id=p1-p14#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "E04",
+   "chronologyNote": "The text does not say where this happened. The map shows Zarahemla, the capital.",
+   "scene": "Amlici's followers raise him onto a timber platform at night and proclaim him their king, after the voice of the people has rejected him."
+  },
+  {
+   "id": "K03",
+   "title": "Battle of the hill Amnihu",
+   "year": 5,
+   "dateLabel": "Year 5 · about 87 BC",
+   "era": "Year 5",
+   "category": "Battle",
+   "summary": "The Amlicites attack on the hill Amnihu, east of the river Sidon. Alma, the chief judge, leads the army himself. The Nephites break them and chase them all day. The dead are 12,532 Amlicites and 6,562 Nephites.",
+   "impact": "Alma camps in the valley of Gideon and sends spies after the survivors. In the morning they come back terrified (Alma 2:20–23).",
+   "people": [
+    "Alma",
+    "Amlici"
+   ],
+   "places": [
+    "Hill Amnihu",
+    "River Sidon",
+    "Valley of Gideon"
+   ],
+   "refs": [
+    {
+     "label": "Alma 2:15–23",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/2?lang=eng&id=p15-p23#p15"
+    }
+   ],
+   "source": "canon",
+   "pic": "E05",
+   "scene": "On the slopes of the hill Amnihu, east of the river Sidon, Alma's Nephite army breaks the Amlicite ranks, which begin to flee down toward the river."
+  },
+  {
+   "id": "K04",
+   "title": "Alma kills Amlici at the river",
+   "year": 5,
+   "dateLabel": "Year 5 · about 87 BC",
+   "era": "Year 5",
+   "category": "Battle",
+   "summary": "The Amlicites have joined a huge Lamanite army in Minon and are driving families toward Zarahemla. The Nephites race back and are attacked as they cross the river. Alma kills Amlici with the sword, drives off the Lamanite king and clears the west bank so his army can cross. The enemy runs, and many die in the wilderness called Hermounts.",
+   "impact": "The Amlicites had marked their foreheads red, like the Lamanites (Alma 3:4). Nephite rebels who come home with a Lamanite army will be the pattern of this war.",
+   "people": [
+    "Alma",
+    "Amlici",
+    "The king of the Lamanites"
+   ],
+   "places": [
+    "River Sidon",
+    "Zarahemla",
+    "Minon",
+    "Valley of Gideon",
+    "Hermounts"
+   ],
+   "refs": [
+    {
+     "label": "Alma 2:24–38",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/2?lang=eng&id=p24-p38#p24"
+    },
+    {
+     "label": "Alma 3:1–4",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/3?lang=eng&id=p1-p4#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "E06",
+   "route": [
+    "Valley of Gideon",
+    "Zarahemla",
+    "Hermounts"
+   ],
+   "chronologyNote": "Hermounts lay west and north, past the borders of the land (Alma 2:36–37). Its spot on the map is a best guess.",
+   "scene": "In the middle of the Sidon crossing, Alma raises his eyes in a desperate prayer as Amlici charges at him through waist-deep water, while Lamanite and Amlicite forces surge across the river behind."
+  },
+  {
+   "id": "K05",
+   "title": "A second Lamanite army is driven out",
+   "year": 5,
+   "dateLabel": "Year 5 · about 87 BC",
+   "era": "Year 5",
+   "category": "Battle",
+   "summary": "Not many days later, another Lamanite army comes in at the same place. Alma is wounded, so he sends a large army without him. It kills many of the Lamanites and drives the rest out of the land.",
+   "impact": "All of this happens in one year. Tens of thousands are dead, and fields and flocks are ruined (Alma 3:26; 4:2).",
+   "people": [
+    "Alma"
+   ],
+   "places": [
+    "Minon"
+   ],
+   "refs": [
+    {
+     "label": "Alma 3:20–27",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/3?lang=eng&id=p20-p27#p20"
+    },
+    {
+     "label": "Alma 4:1–3",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/4?lang=eng&id=p1-p3#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "E07",
+   "chronologyNote": "The text says only that it was where the first army met the Amlicites, which was in Minon (Alma 2:24).",
+   "scene": "In the foreground, a field of grain lies trampled and broken, with a lost sandal and a cracked water jar; far behind, Nephite troops drive the second invading army back over a ridge."
+  },
+  {
+   "id": "K06",
+   "title": "The converts will not fight",
+   "year": 11,
+   "dateLabel": "Year 11 · about 81 BC",
+   "era": "Year 11",
+   "category": "Turning point",
+   "summary": "The sons of Mosiah have converted thousands of Lamanites, who buried their weapons and swore never to kill again. Amalekites and Amulonites stir up the other Lamanites to attack them. The converts go out, lie down on the ground and pray. 1,005 are killed before the attackers stop. More than that number throw down their weapons and join them.",
+   "impact": "The others are angrier than before. They swear vengeance on the Nephites and march on Ammonihah (Alma 25:1–2).",
+   "people": [
+    "The Anti-Nephi-Lehies",
+    "Amalekites",
+    "Amulonites"
+   ],
+   "places": [
+    "Nephi"
+   ],
+   "refs": [
+    {
+     "label": "Alma 24:1–2",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/24?lang=eng&id=p1-p2#p1"
+    },
+    {
+     "label": "Alma 24:16–28",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/24?lang=eng&id=p16-p28#p16"
+    }
+   ],
+   "source": "canon",
+   "pic": "M09",
+   "chronologyNote": "The text gives no year. It comes just before Ammonihah falls in year 11.",
+   "scene": "A line of unarmed Anti-Nephi-Lehies lies prostrate on the earth praising God as Lamanite warriors charge at them, and the front warriors halt and throw down their weapons."
+  },
+  {
+   "id": "K07",
+   "title": "Ammonihah is destroyed in a day",
+   "year": 11,
+   "dateLabel": "Year 11 · about 81 BC",
+   "era": "Year 11",
+   "category": "Battle",
+   "summary": "On the fifth day of the second month, Lamanite armies come out of the wilderness and reach Ammonihah before anyone can stop them. They kill everyone in the city and some of the people around Noah, and take others captive.",
+   "impact": "The ruins are called the Desolation of Nehors, and nobody lives there for years (Alma 16:11). When the Lamanites come back in year 19, the city will have walls.",
+   "people": [
+    "Not named"
+   ],
+   "places": [
+    "Ammonihah",
+    "Noah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 16:1–3",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/16?lang=eng&id=p1-p3#p1"
+    },
+    {
+     "label": "Alma 16:9–11",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/16?lang=eng&id=p9-p11#p9"
+    },
+    {
+     "label": "Alma 25:1–2",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/25?lang=eng&id=p1-p2#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "E19",
+   "scene": "The city of Ammonihah lies empty and destroyed in a single day, its streets silent, its roofs burned away."
+  },
+  {
+   "id": "K08",
+   "title": "Zoram brings the captives home",
+   "year": 11,
+   "dateLabel": "Year 11 · about 81 BC",
+   "era": "Year 11",
+   "category": "Battle",
+   "summary": "Zoram, the chief captain, and his sons Lehi and Aha ask Alma where to look for the captives. Alma asks the Lord and tells them the Lamanites will cross the Sidon in the south wilderness, beyond Manti. Zoram goes there, scatters the Lamanites and brings every captive home.",
+   "impact": "The Nephites have three years of peace (Alma 16:12). Before the battle at Manti, Moroni will ask Alma the same kind of question (Alma 43:23).",
+   "people": [
+    "Zoram",
+    "Lehi",
+    "Aha",
+    "Alma"
+   ],
+   "places": [
+    "South wilderness",
+    "Manti",
+    "River Sidon"
+   ],
+   "refs": [
+    {
+     "label": "Alma 16:4–8",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/16?lang=eng&id=p4-p8#p4"
+    }
+   ],
+   "source": "canon",
+   "pic": "E20",
+   "scene": "At a jungle river ford in the south wilderness, rescued Nephite women and children run through the shallows into the arms of soldiers, as Zoram stands watch on a rock."
+  },
+  {
+   "id": "K09",
+   "title": "The Nephites give Jershon to the converts",
+   "year": 14,
+   "dateLabel": "Years 14–15 · about 78–77 BC",
+   "era": "Years 14–15",
+   "category": "Turning point",
+   "summary": "The Amalekites turn on the converts again, and again they will not fight. Ammon leads them out to the Nephites. The people vote to give them Jershon, by the east sea, and to guard it with an army. From then on they are called the people of Ammon.",
+   "impact": "The Nephites now protect a people who have sworn never to fight. In return the people of Ammon help feed the army (Alma 27:24). About eleven years later, their sons will march with Helaman.",
+   "people": [
+    "Ammon",
+    "Alma",
+    "The people of Ammon"
+   ],
+   "places": [
+    "Nephi",
+    "Jershon"
+   ],
+   "refs": [
+    {
+     "label": "Alma 27:1–26",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/27?lang=eng&id=p1-p26#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "M12",
+   "route": [
+    "Nephi",
+    "Manti",
+    "Jershon"
+   ],
+   "scene": "The people of Ammon, carrying their bundles and driving their flocks, walk into the land of Jershon by the sea, while a line of Nephite soldiers stands between them and the inland wilderness, facing outward to guard them."
+  },
+  {
+   "id": "K10",
+   "title": "The largest battle since Jerusalem",
+   "year": 15,
+   "dateLabel": "Year 15 · about 77 BC",
+   "era": "Year 15",
+   "category": "Battle",
+   "summary": "The Lamanites follow the people of Ammon into Nephite land. No battle has been this large since Lehi left Jerusalem. Tens of thousands of Lamanites are killed, and the Nephites lose many too.",
+   "impact": "The whole land mourns (Alma 28:4–6). Three years later the Lamanites come back with new allies.",
+   "people": [
+    "Not named"
+   ],
+   "places": [
+    "Jershon"
+   ],
+   "refs": [
+    {
+     "label": "Alma 28:1–12",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/28?lang=eng&id=p1-p12#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "M13",
+   "chronologyNote": "The text does not give the exact spot. The Nephite armies were posted around Jershon at the time (Alma 28:1).",
+   "scene": "After a tremendous battle, the women and old men of Jershon mourn in the rain: a widow cries out to the sky with her torn mantle in her fists, and an old father holds his son's broken bow against his chest."
+  },
+  {
+   "id": "K11",
+   "title": "The Zoramites join the Lamanites",
+   "year": 17,
+   "dateLabel": "Years 17–18 · about 75–74 BC",
+   "era": "Years 17–18",
+   "category": "Turning point",
+   "summary": "The Zoramites have already broken away from the Nephites. When Alma’s preaching wins over many of their people, their leaders drive those people out, and the people of Ammon take them in. The Zoramites are furious. They join the Lamanites and prepare for war. The people of Ammon move to Melek so that the army can use Jershon.",
+   "impact": "The Zoramites know the Nephite cities and their weak places (Alma 48:5). Amalickiah will make them his chief captains.",
+   "people": [
+    "Alma",
+    "The Zoramites",
+    "The people of Ammon"
+   ],
+   "places": [
+    "Antionum",
+    "Jershon",
+    "Melek"
+   ],
+   "refs": [
+    {
+     "label": "Alma 35:3–13",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/35?lang=eng&id=p3-p13#p3"
+    }
+   ],
+   "source": "canon",
+   "pic": "M18",
+   "route": [
+    "Jershon",
+    "Melek"
+   ],
+   "scene": "At a river ford, the people of Ammon leave Jershon heading west with their bundles and flocks, while a Nephite army marches the other way to take up position in the land they are vacating."
+  },
+  {
+   "id": "K12",
+   "title": "Moroni’s armor stops an army",
+   "year": 18,
+   "dateLabel": "Year 18 · about 74 BC",
+   "era": "Year 18",
+   "category": "Turning point",
+   "summary": "Zerahemnah brings thousands of Lamanites to Antionum, with Amalekite and Zoramite captains. Moroni, 25 years old, commands all the Nephite armies. He meets them at Jershon with men in breastplates, shields and thick clothing. Most of the Lamanites wear only a skin around the waist. They have far more men, but they will not attack. They go into the wilderness and head around by the head of the Sidon for Manti.",
+   "impact": "Moroni sends spies after them, and messengers to Alma to ask where they will strike. The answer is Manti (Alma 43:23–24).",
+   "people": [
+    "Moroni",
+    "Zerahemnah",
+    "Alma"
+   ],
+   "places": [
+    "Antionum",
+    "Jershon",
+    "Manti"
+   ],
+   "refs": [
+    {
+     "label": "Alma 43:3–24",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/43?lang=eng&id=p3-p24#p3"
+    }
+   ],
+   "source": "canon",
+   "art": false,
+   "route": [
+    "Antionum",
+    [
+     1385,
+     745
+    ],
+    [
+     1345,
+     778
+    ],
+    [
+     1300,
+     790
+    ],
+    "Manti"
+   ]
+  },
+  {
+   "id": "K13",
+   "title": "Battle at the hill Riplah",
+   "year": 18,
+   "dateLabel": "Year 18 · about 74 BC",
+   "era": "Year 18",
+   "category": "Battle",
+   "summary": "Moroni gets to Manti first. He hides men by the hill Riplah and in the valley west of the river. As the Lamanites start to cross, Lehi attacks from behind and drives them into the water, and Moroni meets them on the other side. They have more than twice his numbers and fight “like dragons.” His men are about to run, until he reminds them what they are fighting for.",
+   "impact": "The Lamanites are surrounded on both banks. Moroni stops the killing and offers terms (Alma 43:54; 44:1).",
+   "people": [
+    "Moroni",
+    "Lehi",
+    "Zerahemnah"
+   ],
+   "places": [
+    "Hill Riplah",
+    "River Sidon",
+    "Manti"
+   ],
+   "refs": [
+    {
+     "label": "Alma 43:25–54",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/43?lang=eng&id=p25-p54#p25"
+    }
+   ],
+   "source": "canon",
+   "pic": "W01",
+   "scene": "On the banks of the river Sidon, Moroni raises his hand to stop his soldiers as the surrounded Lamanite army, pressed against the water, wavers in terror."
+  },
+  {
+   "id": "K14",
+   "title": "Zerahemnah refuses the oath",
+   "year": 18,
+   "dateLabel": "Year 18 · about 74 BC",
+   "era": "Year 18",
+   "category": "Battle",
+   "summary": "Moroni will let the Lamanites go if they swear not to make war again. Zerahemnah offers his weapons but not the oath. He rushes at Moroni, and a soldier breaks his sword and cuts off his scalp. Many Lamanites swear and leave. Zerahemnah fights on with the rest until they are nearly wiped out, and then he swears too.",
+   "impact": "The dead on both sides are too many to count, and they are put in the Sidon (Alma 44:21–22). The next threat comes from inside.",
+   "people": [
+    "Moroni",
+    "Zerahemnah"
+   ],
+   "places": [
+    "River Sidon",
+    "Manti"
+   ],
+   "refs": [
+    {
+     "label": "Alma 44:1–24",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/44?lang=eng&id=p1-p24#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "N02",
+   "scene": "A Nephite soldier lifts Zerahemnah's scalp, a dark tuft of hair, on the point of his sword and shouts a warning to the Lamanite army, while Zerahemnah stumbles back clutching his head and Lamanite warriors begin to drop their weapons."
+  },
+  {
+   "id": "K15",
+   "title": "Moroni raises the title of liberty",
+   "year": 19,
+   "dateLabel": "Year 19 · about 73 BC",
+   "era": "Year 19",
+   "category": "Turning point",
+   "summary": "Amalickiah wants to be king, and many of the lower judges back him because he promises them power. Moroni tears his coat and writes on it, “In memory of our God, our religion, and freedom, and our peace, our wives, and our children.” He carries it on a pole among the people, and they come running in their armor to make a covenant.",
+   "impact": "Amalickiah sees that he is outnumbered and leaves for the land of Nephi (Alma 46:29).",
+   "people": [
+    "Moroni",
+    "Amalickiah",
+    "Helaman"
+   ],
+   "places": [
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 46:1–28",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/46?lang=eng&id=p1-p28#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W03",
+   "chronologyNote": "The text does not say where this happened. The map shows Zarahemla, the capital.",
+   "scene": "In a wind-whipped plaza, Moroni lifts a pole bearing a torn piece of his own red coat while the people run to him girding on their armor, tearing their garments and casting them at his feet as a covenant."
+  },
+  {
+   "id": "K16",
+   "title": "Amalickiah gets away",
+   "year": 19,
+   "dateLabel": "Year 19 · about 73 BC",
+   "era": "Year 19",
+   "category": "Turning point",
+   "summary": "Moroni knows Amalickiah will stir up the Lamanites. He marches into the wilderness and cuts him off. Amalickiah escapes with a few men. The rest are brought back, and the few who refuse to support a free government are put to death.",
+   "impact": "The title of liberty goes up on every tower in the land (Alma 46:36). But the man Moroni most needed to stop is gone.",
+   "people": [
+    "Moroni",
+    "Amalickiah"
+   ],
+   "places": [
+    "South wilderness",
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 46:29–37",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/46?lang=eng&id=p29-p37#p29"
+    }
+   ],
+   "source": "canon",
+   "art": false,
+   "route": [
+    "Zarahemla",
+    "South wilderness"
+   ],
+   "chronologyNote": "The text says only that it was in the wilderness, on the way to the land of Nephi. Its spot on the map is a best guess."
+  },
+  {
+   "id": "K17",
+   "title": "Lehonti is poisoned",
+   "year": 19,
+   "dateLabel": "Year 19 · about 73 BC",
+   "era": "Year 19",
+   "category": "Turning point",
+   "summary": "The Lamanite king calls for war, but most of his people are afraid and refuse. He sends Amalickiah with the loyal troops to force them. They have gathered on Mount Antipas under Lehonti. Amalickiah secretly hands his men over to Lehonti in return for being second in command. Then he has Lehonti poisoned, a little at a time.",
+   "impact": "If a chief leader is killed, the Lamanites give his place to the second (Alma 47:17). Amalickiah now commands the whole army.",
+   "people": [
+    "Amalickiah",
+    "Lehonti"
+   ],
+   "places": [
+    "Mount Antipas"
+   ],
+   "refs": [
+    {
+     "label": "Alma 47:1–19",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/47?lang=eng&id=p1-p19#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W04",
+   "scene": "At night on the slope of Mount Antipas, Amalickiah clasps Lehonti's forearm in a show of friendship, while behind him a servant waits in shadow holding a small clay vessel."
+  },
+  {
+   "id": "K18",
+   "title": "Amalickiah takes the Lamanite throne",
+   "year": 19,
+   "dateLabel": "Year 19 · about 73 BC",
+   "era": "Year 19",
+   "category": "Turning point",
+   "summary": "Amalickiah marches to the city of Nephi. The king comes out to meet him, and one of Amalickiah’s servants stabs him in the heart. Amalickiah blames the king’s own servants, who run for their lives. He convinces the queen, marries her and becomes king.",
+   "impact": "A Nephite by birth now rules the Lamanites, and he wants to rule the Nephites too (Alma 48:2; 49:25). One of the murdered king’s servants, Laman, will later help Moroni take Gid (Alma 55:5).",
+   "people": [
+    "Amalickiah",
+    "The queen of the Lamanites"
+   ],
+   "places": [
+    "Mount Antipas",
+    "Nephi"
+   ],
+   "refs": [
+    {
+     "label": "Alma 47:20–35",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/47?lang=eng&id=p20-p35#p20"
+    },
+    {
+     "label": "Alma 48:1–6",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/48?lang=eng&id=p1-p6#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W05",
+   "route": [
+    "Mount Antipas",
+    "Nephi"
+   ],
+   "scene": "In the throne room of the city of Nephi, Amalickiah kneels in false sympathy before the grieving Lamanite queen, while his false witnesses point toward the doorway, blaming the king's fled servants."
+  },
+  {
+   "id": "K19",
+   "title": "The walls of Ammonihah",
+   "year": 19,
+   "dateLabel": "Year 19 · about 73 BC",
+   "era": "Year 19",
+   "category": "Turning point",
+   "summary": "In the eleventh month the Lamanites come for Ammonihah again, expecting an easy win. This time a ridge of earth stands around it, too high for their stones and arrows, with one way in. They have brought shields and breastplates of their own. Their captains still do not dare to attack.",
+   "impact": "They march to Noah instead and swear to destroy it. That is just what Moroni planned (Alma 49:13–15).",
+   "people": [
+    "Moroni",
+    "Zoramite captains"
+   ],
+   "places": [
+    "Ammonihah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 48:7–10",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/48?lang=eng&id=p7-p10#p7"
+    },
+    {
+     "label": "Alma 49:1–12",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/49?lang=eng&id=p1-p12#p1"
+    }
+   ],
+   "source": "canon",
+   "art": false
+  },
+  {
+   "id": "K20",
+   "title": "Battle at Noah",
+   "year": 19,
+   "dateLabel": "Year 19 · about 73 BC",
+   "era": "Year 19",
+   "category": "Battle",
+   "summary": "Noah had been the weakest city in the land. Now it is stronger than Ammonihah, and it is commanded by Lehi, whom the Lamanites fear. They attack the entrance, then try to dig down the banks. Every one of their chief captains is killed, with more than a thousand men. No Nephites die, and about fifty are wounded.",
+   "impact": "Amalickiah curses God and swears to drink Moroni’s blood (Alma 49:27).",
+   "people": [
+    "Lehi",
+    "Moroni",
+    "Amalickiah"
+   ],
+   "places": [
+    "Ammonihah",
+    "Noah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 49:12–30",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/49?lang=eng&id=p12-p30#p12"
+    }
+   ],
+   "source": "canon",
+   "pic": "W06",
+   "route": [
+    "Ammonihah",
+    "Noah"
+   ],
+   "scene": "From the top of the earth bank at the city of Noah, Lehi's defenders hurl stones and shoot arrows down into the ditch, where Lamanite soldiers try to dig at the bank with picks and climb it."
+  },
+  {
+   "id": "K21",
+   "title": "Moroni clears the east wilderness",
+   "year": 20,
+   "dateLabel": "Year 20 · about 72 BC",
+   "era": "Year 20",
+   "category": "Battle",
+   "summary": "Moroni puts banks of earth, timber walls and towers around every city. Then he drives the Lamanites out of the east wilderness and sends Nephites to settle it down to the seashore. He fortifies the line between Zarahemla and Nephi and starts new cities, among them Moroni, Nephihah and Lehi.",
+   "impact": "There was never a happier time among the Nephites since the days of Nephi (Alma 50:23). But these are the cities Amalickiah will come for.",
+   "people": [
+    "Moroni"
+   ],
+   "places": [
+    "Moroni",
+    "Nephihah",
+    "Lehi"
+   ],
+   "refs": [
+    {
+     "label": "Alma 50:1–24",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/50?lang=eng&id=p1-p24#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W07",
+   "scene": "Moroni's people build a long line of earthworks topped with timber pickets and watchtowers stretching toward the east sea, as families arrive at the new city of Moroni with their goods."
+  },
+  {
+   "id": "K22",
+   "title": "Teancum stops Morianton at the narrow pass",
+   "year": 24,
+   "dateLabel": "Year 24 · about 68 BC",
+   "era": "Year 24",
+   "category": "Battle",
+   "summary": "The people of Morianton claim part of the land of Lehi and take up arms. When the people of Lehi go to Moroni for help, Morianton decides to take his people to the land northward. He beats a maidservant, and she escapes and tells Moroni the plan. Teancum catches them by the narrow pass, kills Morianton in battle and brings the rest back.",
+   "impact": "Moroni feared that losing the north would cost the Nephites their liberty (Alma 50:32). The same year the chief judge dies, and his son Pahoran takes his place (Alma 50:37–40).",
+   "people": [
+    "Teancum",
+    "Morianton",
+    "Moroni",
+    "Pahoran"
+   ],
+   "places": [
+    "Morianton",
+    "Lehi",
+    "Narrow Passage"
+   ],
+   "refs": [
+    {
+     "label": "Alma 50:25–40",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/50?lang=eng&id=p25-p40#p25"
+    }
+   ],
+   "source": "canon",
+   "pic": "W08",
+   "route": [
+    "Morianton",
+    "Omner",
+    [
+     1290,
+     425
+    ],
+    [
+     1238,
+     392
+    ],
+    "Bountiful",
+    [
+     1120,
+     262
+    ],
+    "Narrow Passage"
+   ],
+   "scene": "On a rainy night, a young maidservant who has fled Morianton bursts into Moroni's camp, soaked and breathless, and soldiers part as Moroni rises to hear her warning."
+  },
+  {
+   "id": "K23",
+   "title": "The king-men lose the vote",
+   "year": 25,
+   "dateLabel": "Year 25 · about 67 BC",
+   "era": "Year 25",
+   "category": "Turning point",
+   "summary": "Some of the people want the law changed so that a king can rule. Pahoran, the chief judge, refuses. Those who want him gone are called king-men, and many of them are of high birth. Those who support him are called freemen. The people vote, and the freemen win.",
+   "impact": "The king-men go quiet, but not for long. Amalickiah is already gathering an army (Alma 51:9).",
+   "people": [
+    "Pahoran",
+    "The king-men",
+    "The freemen"
+   ],
+   "places": [
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 51:1–8",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/51?lang=eng&id=p1-p8#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W10",
+   "chronologyNote": "The text does not say where this happened. The map shows Zarahemla, the capital.",
+   "scene": "In a Zarahemla plaza, the king-men in rich dress confront the freemen in plain dress, and Pahoran stands alone in the middle where the voice of the people will decide."
+  },
+  {
+   "id": "K24",
+   "title": "Moroni puts down the king-men",
+   "year": 25,
+   "dateLabel": "Year 25 · about 67 BC",
+   "era": "Year 25",
+   "category": "Battle",
+   "summary": "When the king-men hear that the Lamanites are coming, they are glad, and they refuse to fight. Moroni asks for power to make them defend the country or put them to death, and the people grant it. His army kills 4,000 of them. The leaders who live are put in prison, because there is no time for trials. The rest take up arms for the country.",
+   "impact": "While Moroni fights his own people, the Lamanites come into the land of Moroni (Alma 51:22).",
+   "people": [
+    "Moroni",
+    "Pahoran",
+    "The king-men"
+   ],
+   "places": [
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 51:9–21",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/51?lang=eng&id=p9-p21#p9"
+    }
+   ],
+   "source": "canon",
+   "art": false,
+   "chronologyNote": "The text does not say where this happened. The map shows Zarahemla, the capital."
+  },
+  {
+   "id": "K25",
+   "title": "The city of Moroni falls",
+   "year": 25,
+   "dateLabel": "Year 25 · about 67 BC",
+   "era": "Year 25 · East",
+   "category": "Battle",
+   "summary": "This time Amalickiah leads the army himself. The city of Moroni does not have enough men, and he takes it and all its defenses. The survivors run to Nephihah, and the people of Lehi get ready to fight. Amalickiah will not let his army attack Nephihah. He keeps it down by the seashore.",
+   "impact": "He leaves men to hold every city he takes, and moves on up the coast (Alma 51:25–26).",
+   "people": [
+    "Amalickiah"
+   ],
+   "places": [
+    "Moroni",
+    "Nephihah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 51:22–25",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/51?lang=eng&id=p22-p25#p22"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "art": false
+  },
+  {
+   "id": "K26",
+   "title": "The east coast falls",
+   "year": 25,
+   "dateLabel": "Year 25 · about 67 BC",
+   "era": "Year 25 · East",
+   "category": "Battle",
+   "summary": "Amalickiah takes Lehi, Morianton, Omner, Gid and Mulek. All of them had been fortified the way Moroni taught, so each one becomes a stronghold for the Lamanites.",
+   "impact": "The way to Bountiful is open. With Bountiful and the narrow pass, the Lamanites could attack from every side (Alma 52:9).",
+   "people": [
+    "Amalickiah"
+   ],
+   "places": [
+    "Lehi",
+    "Morianton",
+    "Omner",
+    "Gid",
+    "Mulek"
+   ],
+   "refs": [
+    {
+     "label": "Alma 51:25–28",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/51?lang=eng&id=p25-p28#p25"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "art": false,
+   "route": [
+    "Moroni",
+    "Lehi",
+    "Morianton",
+    "Omner",
+    "Gid",
+    "Mulek"
+   ],
+   "chronologyNote": "Alma 51:26 also lists Nephihah. But verse 25 says Amalickiah passed it by, and Alma 59 tells of its fall in year 30."
+  },
+  {
+   "id": "K27",
+   "title": "Teancum stops the invasion at Bountiful",
+   "year": 25,
+   "dateLabel": "Year 25 · about 67 BC",
+   "era": "Year 25 · East",
+   "category": "Battle",
+   "summary": "Amalickiah drives the Nephites ahead of him toward Bountiful and the land northward. At the border he meets Teancum. Teancum’s men are stronger and more skilled than the Lamanites, and they fight until dark. Teancum camps at the edge of Bountiful, and Amalickiah camps on the beach.",
+   "impact": "The invasion has stopped for the night. Teancum does not wait for morning.",
+   "people": [
+    "Teancum",
+    "Amalickiah"
+   ],
+   "places": [
+    "Bountiful",
+    "Amalickiah’s camp",
+    "Mulek"
+   ],
+   "refs": [
+    {
+     "label": "Alma 51:28–32",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/51?lang=eng&id=p28-p32#p28"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W11",
+   "scene": "On the seashore at the borders of Bountiful, Teancum's warriors hold a line on the dunes against Amalickiah's advancing army as the sun sets, fighting until dark."
+  },
+  {
+   "id": "K28",
+   "title": "Teancum kills Amalickiah",
+   "year": 25,
+   "dateLabel": "Year 25 · about 67 BC",
+   "era": "Year 25 · East",
+   "category": "Turning point",
+   "summary": "That night both armies are worn out. Teancum and his servant slip into the Lamanite camp. Teancum finds the king’s tent and puts a javelin through his heart without waking his servants. Then he goes back and gets his men ready. On the first morning of the new year the Lamanites wake and find Amalickiah dead.",
+   "impact": "They give up on the land northward and fall back to Mulek. Amalickiah’s brother Ammoron becomes king and orders them to hold every city they have taken (Alma 52:2–4).",
+   "people": [
+    "Teancum",
+    "Amalickiah",
+    "Ammoron"
+   ],
+   "places": [
+    "Amalickiah’s camp",
+    "Bountiful"
+   ],
+   "refs": [
+    {
+     "label": "Alma 51:33–37",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/51?lang=eng&id=p33-p37#p33"
+    },
+    {
+     "label": "Alma 52:1–4",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/52?lang=eng&id=p1-p4#p1"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W12",
+   "route": [
+    "Bountiful",
+    "Amalickiah’s camp"
+   ],
+   "scene": "Inside a royal tent at night, Amalickiah sleeps in the foreground, and in the open tent flap behind him stands Teancum's silhouette, javelin raised, against the moonlit beach."
+  },
+  {
+   "id": "K34",
+   "title": "Four western cities fall",
+   "year": 26,
+   "dateLabel": "Year 26 · about 66 BC",
+   "era": "Year 26 · West",
+   "category": "Battle",
+   "summary": "Ammoron raises a large army and marches on the west coast to draw Nephite soldiers away from the east. The Lamanites take Manti, Zeezrom, Cumeni and Antiparah. Antipus, who commands the Nephites there, loses a vast number of men.",
+   "impact": "Quarrels among the Nephites helped the Lamanites gain ground (Alma 53:8–9). Antipus digs in at Judea, to hold it or die (Alma 56:15–17).",
+   "people": [
+    "Ammoron",
+    "Antipus",
+    "Moroni"
+   ],
+   "places": [
+    "Manti",
+    "Zeezrom",
+    "Cumeni",
+    "Antiparah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 52:11–14",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/52?lang=eng&id=p11-p14#p11"
+    },
+    {
+     "label": "Alma 53:8–9",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/53?lang=eng&id=p8-p9#p8"
+    },
+    {
+     "label": "Alma 56:9–17",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/56?lang=eng&id=p9-p17#p9"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "pic": "W13",
+   "scene": "At dawn on the beach, Lamanite captains gather at the open royal tent and recoil in fear at finding Amalickiah dead, while far down the shore Teancum's army stands ready for battle."
+  },
+  {
+   "id": "K35",
+   "title": "Two thousand sons follow Helaman",
+   "year": 26,
+   "dateLabel": "Year 26 · about 66 BC",
+   "era": "Year 26 · West",
+   "category": "Turning point",
+   "summary": "The people of Ammon see what the war is costing and are about to break their oath and fight. Helaman persuades them not to. Their sons never took the oath. Two thousand of them take up arms and ask Helaman to lead them. He brings them to Judea, where Antipus badly needs men.",
+   "impact": "Judea is now strong enough that Ammoron orders his army not to attack it (Alma 56:18).",
+   "people": [
+    "Helaman",
+    "Antipus",
+    "The two thousand"
+   ],
+   "places": [
+    "Melek",
+    "Judea"
+   ],
+   "refs": [
+    {
+     "label": "Alma 53:10–22",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/53?lang=eng&id=p10-p22#p10"
+    },
+    {
+     "label": "Alma 56:3–20",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/56?lang=eng&id=p3-p20#p3"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "pic": "W14",
+   "route": [
+    "Melek",
+    "Judea"
+   ],
+   "chronologyNote": "Alma 53:22–23 tells this at the end of year 28. Helaman’s own letter dates it to year 26 (Alma 56:9).",
+   "scene": "At the half-built defenses of Judea, Antipus's weary, bandaged soldiers look up from their digging as Helaman leads a column of two thousand young men out of the morning fog toward them."
+  },
+  {
+   "id": "K29",
+   "title": "Teancum holds the north",
+   "year": 26,
+   "dateLabel": "Years 26–27 · about 66–65 BC",
+   "era": "Years 26–27 · East",
+   "category": "Turning point",
+   "summary": "Teancum builds walls, fortifies Bountiful and secures the narrow pass. Moroni cannot come to him, because he is fighting in the west. On Moroni’s orders Teancum marches on Mulek, sees that he cannot take it and goes back to wait.",
+   "impact": "Moroni reaches Bountiful near the end of year 27 (Alma 52:18). Together they plan how to get the Lamanites out of Mulek.",
+   "people": [
+    "Teancum",
+    "Moroni"
+   ],
+   "places": [
+    "Bountiful",
+    "Mulek",
+    "Narrow Passage"
+   ],
+   "refs": [
+    {
+     "label": "Alma 52:4–18",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/52?lang=eng&id=p4-p18#p4"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "art": false
+  },
+  {
+   "id": "K36",
+   "title": "The young soldiers turn back to battle",
+   "year": 27,
+   "dateLabel": "Year 27 · about 65 BC",
+   "era": "Year 27 · West",
+   "category": "Battle",
+   "summary": "Helaman marches past Antiparah as if he is taking food to another city. The strongest Lamanite army comes out after him, and Antipus follows it. The chase runs into a third day. When the Lamanites stop, Helaman asks his young men if they will go back. They find Antipus dead and his army giving way. They attack from behind, the Nephites rally, and the Lamanites surrender.",
+   "impact": "Not one of the two thousand is killed (Alma 56:56). Their mothers had taught them that if they did not doubt, God would deliver them (Alma 56:47).",
+   "people": [
+    "Helaman",
+    "Antipus",
+    "The two thousand"
+   ],
+   "places": [
+    "Judea",
+    "Antiparah",
+    "The wilderness"
+   ],
+   "refs": [
+    {
+     "label": "Alma 56:21–57",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/56?lang=eng&id=p21-p57#p21"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "pic": "W15",
+   "route": [
+    "Judea",
+    "Antiparah",
+    "The wilderness"
+   ],
+   "scene": "On a jungle trail, Helaman's two thousand young soldiers stop their flight and turn around as one to go back to help the army of Antipus."
+  },
+  {
+   "id": "K30",
+   "title": "Battle for Mulek",
+   "year": 28,
+   "dateLabel": "Year 28 · about 64 BC",
+   "era": "Year 28 · East",
+   "category": "Battle",
+   "summary": "Jacob, a Zoramite, holds Mulek and will not come out to fight. So Teancum marches near with a small force and runs north along the seashore. The Lamanites chase him, and Moroni takes the city behind them. Near Bountiful they meet Lehi and fresh troops, turn back and run into Moroni. Jacob tries to cut his way through and is killed. Moroni is wounded.",
+   "impact": "The prisoners outnumber the dead of both sides (Alma 52:40). Mulek is the first eastern city the Nephites win back.",
+   "people": [
+    "Moroni",
+    "Teancum",
+    "Lehi",
+    "Jacob"
+   ],
+   "places": [
+    "Mulek",
+    "Bountiful"
+   ],
+   "refs": [
+    {
+     "label": "Alma 52:19–40",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/52?lang=eng&id=p19-p40#p19"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W16",
+   "route": [
+    "Mulek",
+    [
+     1236,
+     342
+    ],
+    "Bountiful"
+   ],
+   "scene": "Along the seashore, Teancum's small force retreats north, drawing a huge Lamanite army out of the fortified city of Mulek in pursuit, while behind them Moroni's men slip into the emptied city."
+  },
+  {
+   "id": "K31",
+   "title": "Prisoners wall in Bountiful",
+   "year": 28,
+   "dateLabel": "Year 28 · about 64 BC",
+   "era": "Year 28 · East",
+   "category": "Turning point",
+   "summary": "Moroni has the Lamanite prisoners dig a ditch around Bountiful and raise a high wall of timber and earth. Then he keeps them in the city, inside the wall they built.",
+   "impact": "Working prisoners are easy to guard, and Moroni wants all his men for the next attack (Alma 53:5). Bountiful is a stronghold from then on.",
+   "people": [
+    "Moroni",
+    "Teancum",
+    "Lehi"
+   ],
+   "places": [
+    "Bountiful",
+    "Mulek"
+   ],
+   "refs": [
+    {
+     "label": "Alma 53:1–7",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/53?lang=eng&id=p1-p7#p1"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W17",
+   "scene": "Lamanite prisoners haul heavy timbers out of the deep ditch around Bountiful and raise them into a towering wall, under watch from guards on the bank above."
+  },
+  {
+   "id": "K37",
+   "title": "Antiparah is abandoned",
+   "year": 28,
+   "dateLabel": "Year 28 · about 64 BC",
+   "era": "Year 28 · West",
+   "category": "Turning point",
+   "summary": "Ammoron offers to give back Antiparah if Helaman will return his prisoners. Helaman answers that he can take the city himself, and that he will only trade prisoners for prisoners. Ammoron refuses. The Lamanites leave Antiparah for their other cities, and the Nephites have it back.",
+   "impact": "Next Helaman turns to Cumeni (Alma 57:7).",
+   "people": [
+    "Helaman",
+    "Ammoron"
+   ],
+   "places": [
+    "Antiparah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 57:1–5",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/57?lang=eng&id=p1-p5#p1"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "pic": "W18",
+   "scene": "Helaman's young soldiers walk warily into the deserted city of Antiparah, where doors hang open, pots are left on cold hearths and a single cooking fire still smokes."
+  },
+  {
+   "id": "K32",
+   "title": "Moroni and Ammoron trade letters",
+   "year": 29,
+   "dateLabel": "Year 29 · about 63 BC",
+   "era": "Year 29 · East",
+   "category": "Turning point",
+   "summary": "Ammoron asks to exchange prisoners. Moroni agrees, but only a Nephite man with his wife and children for each Lamanite soldier, and he calls Ammoron “a child of hell.” Ammoron accepts the trade. He also writes that the war is to avenge his brother and to win back the right to rule, and that it will not end until the Nephites submit or are gone.",
+   "impact": "Moroni will not give him back any soldiers while he fights for that. He decides to free the prisoners himself (Alma 55:2–3).",
+   "people": [
+    "Moroni",
+    "Ammoron"
+   ],
+   "places": [
+    "Bountiful"
+   ],
+   "refs": [
+    {
+     "label": "Alma 54:1–24",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/54?lang=eng&id=p1-p24#p1"
+    },
+    {
+     "label": "Alma 55:1–3",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/55?lang=eng&id=p1-p3#p1"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W19",
+   "chronologyNote": "The text does not say where Moroni was when he wrote. The map shows Bountiful, his stronghold in the east.",
+   "scene": "In his army tent, Moroni crushes Ammoron's insulting letter in his fist, his jaw tight with anger, while the Lamanite messenger waits stiffly at the tent door."
+  },
+  {
+   "id": "K33",
+   "title": "Gid is taken without a fight",
+   "year": 29,
+   "dateLabel": "Year 29 · about 63 BC",
+   "era": "Year 29 · East",
+   "category": "Turning point",
+   "summary": "The Lamanites are holding Nephite prisoners in Gid. Moroni sends Laman, once a servant of the Lamanite king Amalickiah had murdered, to bring the guards strong wine. When they are asleep, Moroni gets weapons to the prisoners, even the women and any children able to use them. He will not kill men who are drunk. In the morning the Lamanites see armed Nephites outside and inside the walls, and they give up.",
+   "impact": "Gid is back, and the freed prisoners make Moroni’s army stronger (Alma 55:24).",
+   "people": [
+    "Moroni",
+    "Laman"
+   ],
+   "places": [
+    "Gid"
+   ],
+   "refs": [
+    {
+     "label": "Alma 55:4–27",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/55?lang=eng&id=p4-p27#p4"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W20",
+   "scene": "On a moonless night, bundles of swords and spears are lowered on cords over the wall of Gid into the reaching hands of Nephite prisoners below, while drunken Lamanite guards sleep slumped beside empty wine jars."
+  },
+  {
+   "id": "K38",
+   "title": "Siege of Cumeni",
+   "year": 29,
+   "dateLabel": "Year 29 · about 63 BC",
+   "era": "Year 29 · West",
+   "category": "Battle",
+   "summary": "Six thousand men join Helaman, along with sixty more of the young Ammonites. He surrounds Cumeni by night and camps around it for many nights, his men sleeping on their swords. They capture the supplies on their way to the city. The Lamanites lose hope and give it up.",
+   "impact": "There are now so many prisoners that it takes the whole army to guard them (Alma 57:13).",
+   "people": [
+    "Helaman"
+   ],
+   "places": [
+    "Cumeni"
+   ],
+   "refs": [
+    {
+     "label": "Alma 57:6–12",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/57?lang=eng&id=p6-p12#p6"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "art": false
+  },
+  {
+   "id": "K39",
+   "title": "Battle at Cumeni",
+   "year": 29,
+   "dateLabel": "Year 29 · about 63 BC",
+   "era": "Year 29 · West",
+   "category": "Battle",
+   "summary": "The prisoners keep breaking out, so Gid is sent to march them to Zarahemla. On the way they revolt, and most are killed. A new Lamanite army attacks Cumeni. The rest of the army is about to give way, but Helaman’s 2,060 hold. Gid gets back in time, and the Lamanites are driven to Manti.",
+   "impact": "A thousand Nephites die. All 2,060 of the young men are wounded, two hundred faint from loss of blood, and none of them die (Alma 57:25–26).",
+   "people": [
+    "Helaman",
+    "Gid",
+    "The two thousand and sixty"
+   ],
+   "places": [
+    "Cumeni"
+   ],
+   "refs": [
+    {
+     "label": "Alma 57:13–36",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/57?lang=eng&id=p13-p36#p13"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "pic": "W21",
+   "scene": "As the Lamanites counterattack at Cumeni, Helaman's young soldiers hold their line without flinching, shields locked and atlatls drawn back, while older Nephite troops waver behind them."
+  },
+  {
+   "id": "K40",
+   "title": "Manti is retaken by a trick",
+   "year": 29,
+   "dateLabel": "Year 29 · about 63 BC",
+   "era": "Year 29 · West",
+   "category": "Battle",
+   "summary": "Helaman waits many months for help, until his men are close to starving. Only two thousand men come with food. He camps near Manti and lets the Lamanites see how few he has. When their whole army comes out, he runs, and Gid and Teomner come out of hiding and take the city. Helaman marches back by night and gets there before the Lamanites.",
+   "impact": "The Lamanites leave this part of the land and take many women and children with them (Alma 58:30). Helaman still does not know why the government has sent so little (Alma 58:34–36).",
+   "people": [
+    "Helaman",
+    "Gid",
+    "Teomner"
+   ],
+   "places": [
+    "Manti"
+   ],
+   "refs": [
+    {
+     "label": "Alma 58:1–41",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/58?lang=eng&id=p1-p41#p1"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the west",
+   "pic": "W22",
+   "chronologyNote": "The text never tells how Zeezrom was won back. By now all the western cities are in Nephite hands again (Alma 58:31).",
+   "scene": "On a hillside before dawn, Helaman's exhausted, hungry army kneels in prayer, and across the valley the watchfires of Manti burn on the opposite hill."
+  },
+  {
+   "id": "K41",
+   "title": "Nephihah falls",
+   "year": 30,
+   "dateLabel": "Year 30 · about 62 BC",
+   "era": "Year 30 · East",
+   "category": "Battle",
+   "summary": "Moroni asks Pahoran to send men to Helaman. Before any help comes, the Lamanites attack Nephihah on Ammoron’s orders, joined by the ones who fled from Manti. They kill a great many people, and the survivors run to Moroni.",
+   "impact": "Moroni had expected the government to send men to the city. Now he is angry, and he writes to the chief judge again (Alma 59:9–13; 60:1).",
+   "people": [
+    "Moroni",
+    "Ammoron",
+    "Pahoran"
+   ],
+   "places": [
+    "Nephihah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 59:1–13",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/59?lang=eng&id=p1-p13#p1"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W23",
+   "scene": "At dusk on the road, Moroni listens to a soot-blackened captain report the fall of Nephihah, while a stream of refugees passes behind them and the city burns on the horizon."
+  },
+  {
+   "id": "K42",
+   "title": "The king-men take Zarahemla",
+   "year": 30,
+   "dateLabel": "Year 30 · about 62 BC",
+   "era": "Year 30",
+   "category": "Turning point",
+   "summary": "The king-men rebel again. They drive Pahoran out of Zarahemla and make Pachus their king. He makes an alliance with the king of the Lamanites and agrees to hold the city for him.",
+   "impact": "This is why the armies went hungry: the rebels held back their provisions (Alma 61:4). Pahoran gathers loyal men in Gideon.",
+   "people": [
+    "Pachus",
+    "Pahoran",
+    "Ammoron"
+   ],
+   "places": [
+    "Zarahemla",
+    "Gideon"
+   ],
+   "refs": [
+    {
+     "label": "Alma 61:3–8",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/61?lang=eng&id=p3-p8#p3"
+    },
+    {
+     "label": "Alma 62:6",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p6#p6"
+    }
+   ],
+   "source": "canon",
+   "art": false,
+   "route": [
+    "Zarahemla",
+    "Gideon"
+   ]
+  },
+  {
+   "id": "K43",
+   "title": "Moroni and Pahoran trade letters",
+   "year": 30,
+   "dateLabel": "Year 30 · about 62 BC",
+   "era": "Year 30",
+   "category": "Turning point",
+   "summary": "Moroni does not know about the rebellion. He writes to Pahoran and blames the government for doing nothing while his men go hungry. He says he will come to Zarahemla with the sword. Pahoran answers that he is not angry. He has been driven out, and he asks Moroni to come quickly with a few men.",
+   "impact": "Moroni is filled with joy that Pahoran is faithful. He leaves Lehi and Teancum in command and marches for Gideon (Alma 62:1–3).",
+   "people": [
+    "Moroni",
+    "Pahoran"
+   ],
+   "places": [
+    "Gideon",
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 60:1–36",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/60?lang=eng&id=p1-p36#p1"
+    },
+    {
+     "label": "Alma 61:1–21",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/61?lang=eng&id=p1-p21#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W24",
+   "scene": "Sitting on a rock outside his camp at morning, Moroni reads Pahoran's reply, and his hard, angry face softens into relief and joy as he learns that Pahoran was loyal all along."
+  },
+  {
+   "id": "K44",
+   "title": "Moroni and Pahoran take back Zarahemla",
+   "year": 30,
+   "dateLabel": "Year 30 · about 62 BC",
+   "era": "Year 30",
+   "category": "Battle",
+   "summary": "Moroni raises the standard of liberty everywhere he goes, and thousands join him. Together with Pahoran’s men they are stronger than the rebels. They go down to Zarahemla and fight. Pachus is killed, and Pahoran has his judgment seat back.",
+   "impact": "Rebels who will not defend the country are tried and put to death (Alma 62:9–10). Moroni sends 6,000 men to Helaman, and 6,000 to Lehi and Teancum (Alma 62:12–13).",
+   "people": [
+    "Moroni",
+    "Pahoran",
+    "Pachus"
+   ],
+   "places": [
+    "Gideon",
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:1–13",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p1-p13#p1"
+    }
+   ],
+   "source": "canon",
+   "pic": "W25",
+   "route": [
+    "Gideon",
+    "Zarahemla"
+   ],
+   "scene": "Moroni and Pahoran march side by side toward Zarahemla at the head of a swelling army of volunteers who have rallied to the standard of liberty, the torn red banner snapping above them."
+  },
+  {
+   "id": "K45",
+   "title": "Four thousand Lamanites swear off war",
+   "year": 31,
+   "dateLabel": "Year 31 · about 61 BC",
+   "era": "Year 31 · East",
+   "category": "Battle",
+   "summary": "Moroni and Pahoran march for Nephihah with a large army. On the way they meet a large body of Lamanites, kill many of them and take their food and weapons. About four thousand are left. They make a covenant never to fight the Nephites again and go to live with the people of Ammon.",
+   "impact": "The Nephites gain neighbors instead of prisoners to guard and feed.",
+   "people": [
+    "Moroni",
+    "Pahoran",
+    "The people of Ammon"
+   ],
+   "places": [
+    "Zarahemla",
+    "Nephihah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:14–17",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p14-p17#p14"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "art": false,
+   "route": [
+    "Zarahemla",
+    "Nephihah"
+   ],
+   "chronologyNote": "The text says only that it was on the march to Nephihah."
+  },
+  {
+   "id": "K46",
+   "title": "Nephihah is retaken in the night",
+   "year": 31,
+   "dateLabel": "Year 31 · about 61 BC",
+   "era": "Year 31 · East",
+   "category": "Battle",
+   "summary": "The Lamanites will not come out and fight on the plain. That night Moroni climbs the wall himself and sees them asleep by the east entrance. His men let themselves down inside the west wall with cords and ladders. In the morning the whole army is in the city, and the Lamanites run.",
+   "impact": "No Nephites die (Alma 62:26). Many of the prisoners ask to join the people of Ammon, and they are allowed to (Alma 62:27–29).",
+   "people": [
+    "Moroni",
+    "Pahoran"
+   ],
+   "places": [
+    "Nephihah"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:18–29",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p18-p29#p18"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W26",
+   "scene": "By moonlight, Moroni's soldiers climb strong cords and ladders up the outside of Nephihah's west wall, the first reaching the top, while the Lamanite army sleeps at the far east gate."
+  },
+  {
+   "id": "K47",
+   "title": "The Lamanites are driven to the sea",
+   "year": 31,
+   "dateLabel": "Year 31 · about 61 BC",
+   "era": "Year 31 · East",
+   "category": "Turning point",
+   "summary": "Moroni goes on to the land of Lehi. The Lamanites run, and he chases them from city to city until Lehi and Teancum meet them and drive them down the seashore. Now the whole Lamanite army is in the land of Moroni, with King Ammoron, and the Nephites camp around it.",
+   "impact": "Everyone is worn out from the march, and nobody plans anything for the night except Teancum (Alma 62:35).",
+   "people": [
+    "Moroni",
+    "Lehi",
+    "Teancum",
+    "Ammoron"
+   ],
+   "places": [
+    "Nephihah",
+    "Lehi",
+    "Moroni"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:30–35",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p30-p35#p30"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "art": false,
+   "route": [
+    "Nephihah",
+    "Lehi",
+    "Moroni"
+   ],
+   "chronologyNote": "The text never says when Morianton and Omner were won back. This pursuit is the likeliest time (Alma 62:32)."
+  },
+  {
+   "id": "K48",
+   "title": "Teancum’s last mission",
+   "year": 31,
+   "dateLabel": "Year 31 · about 61 BC",
+   "era": "Year 31 · East",
+   "category": "Turning point",
+   "summary": "Teancum blames Ammoron and Amalickiah for this long war. He goes over the city wall alone, with a cord, and searches until he finds the king. His javelin strikes Ammoron near the heart. But Ammoron wakes his servants before he dies, and they chase Teancum and kill him.",
+   "impact": "Both of the brothers behind the war have now died by Teancum’s hand.",
+   "people": [
+    "Teancum",
+    "Ammoron"
+   ],
+   "places": [
+    "Moroni"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:35–37",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p35-p37#p35"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "W27",
+   "scene": "Inside the enemy-held city of Moroni at night, Teancum crouches in the shadow of a wall, javelin drawn back, looking toward the lit doorway of King Ammoron's tent."
+  },
+  {
+   "id": "K49",
+   "title": "The last battle",
+   "year": 31,
+   "dateLabel": "Year 31 · about 61 BC",
+   "era": "Year 31 · East",
+   "category": "Battle",
+   "summary": "Moroni and Lehi mourn for Teancum, who had fought bravely for his country. In the morning Moroni attacks. The Lamanites are killed in great numbers and driven out of the land.",
+   "impact": "The Lamanites do not come back at this time (Alma 62:38). The long war has hardened many people and humbled many others (Alma 62:41).",
+   "people": [
+    "Moroni",
+    "Lehi"
+   ],
+   "places": [
+    "Moroni"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:37–41",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p37-p41#p37"
+    }
+   ],
+   "source": "canon",
+   "front": "War in the east",
+   "pic": "N06",
+   "scene": "At gray dawn on the seashore, Moroni and Lehi stand over Teancum's body, which lies covered by a mantle on a litter with his javelin laid across it, as soldiers stand with bowed heads."
+  },
+  {
+   "id": "K50",
+   "title": "Moroni goes home",
+   "year": 31,
+   "dateLabel": "Year 31 · about 61 BC",
+   "era": "Year 31",
+   "category": "Turning point",
+   "summary": "Moroni fortifies the places most open to attack. Then he gives command of the armies to his son Moronihah and goes home to live in peace. Pahoran returns to the judgment seat, and Helaman goes back to preaching.",
+   "impact": "Moroni dies about five years later, in year 36 (Alma 63:3). In year 39 the Lamanites attack again, and Moronihah drives them back (Alma 63:14–15).",
+   "people": [
+    "Moroni",
+    "Moronihah",
+    "Helaman",
+    "Pahoran"
+   ],
+   "places": [
+    "Zarahemla"
+   ],
+   "refs": [
+    {
+     "label": "Alma 62:42–52",
+     "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/62?lang=eng&id=p42-p52#p42"
+    }
+   ],
+   "source": "canon",
+   "pic": "W28",
+   "scene": "In the courtyard of his own house, an older Moroni lays his copper breastplate on a bench, while through the open gate his son Moronihah leads the soldiers away down the road."
+  }
+ ],
+ "map": {
+  "name": "War for the Word",
+  "sheet": true,
+  "w": 1560,
+  "h": 1348,
+  "read": 1.9,
+  "styles": [
+   {
+    "id": "war",
+    "name": "War for the Word",
+    "color": "#d9b381",
+    "box": [
+     690.6,
+     189,
+     1560.17,
+     1348.42
+    ],
+    "src": "assets/war/main.webp?v=1",
+    "sm": "assets/war/main-sm.webp?v=1",
+    "sea": {
+     "src": "assets/war/paper.webp?v=1",
+     "w": 420
+    },
+    "left": {
+     "src": "assets/war/left.webp?v=1",
+     "box": [
+      -2640,
+      189,
+      760,
+      1348.42
+     ],
+     "w": 600
+    },
+    "open": {
+     "src": "assets/war/open.webp?v=1",
+     "box": [
+      754.37,
+      357.12,
+      1064.51,
+      1273.06
+     ]
+    },
+    "edges": [],
+    "rivers": {
+     "River Sidon": "assets/satellite/sidon.webp?v=1"
+    },
+    "tiles": {
+     "src": "assets/war/tiles/",
+     "v": 1,
+     "set": [
+      {
+       "z": 5,
+       "cell": 160,
+       "x": 690,
+       "y": 189,
+       "nx": 6,
+       "ny": 8,
+       "up": 0,
+       "upto": -1
+      },
+      {
+       "z": 10,
+       "cell": 96,
+       "x": 690,
+       "y": 189,
+       "nx": 10,
+       "ny": 13,
+       "up": 0,
+       "upto": -1
+      }
+     ]
+    }
+   }
+  ],
+  "cities": {
+   "Zarahemla": [
+    1204.7,
+    569.2
+   ],
+   "Gideon": [
+    1253.4,
+    599.5
+   ],
+   "Manti": [
+    1259.9,
+    721.5
+   ],
+   "Melek": [
+    1115.7,
+    611.1
+   ],
+   "Ammonihah": [
+    1176.8,
+    485.8
+   ],
+   "Noah": [
+    1193.2,
+    396.5
+   ],
+   "Zeezrom": [
+    1196.2,
+    694.9
+   ],
+   "Cumeni": [
+    1105.4,
+    723.2
+   ],
+   "Antiparah": [
+    1027.9,
+    773.4
+   ],
+   "Judea": [
+    1101.3,
+    662.0
+   ],
+   "Moroni": [
+    1426.6,
+    710.2
+   ],
+   "Nephihah": [
+    1368.3,
+    715.8
+   ],
+   "Lehi": [
+    1494.9,
+    652.9
+   ],
+   "Morianton": [
+    1433.6,
+    545.7
+   ],
+   "Omner": [
+    1338.3,
+    484.7
+   ],
+   "Gid": [
+    1371.2,
+    398.1
+   ],
+   "Mulek": [
+    1252.1,
+    365.0
+   ],
+   "Bountiful": [
+    1193.3,
+    309.1
+   ],
+   "Nephi": [
+    1289.9,
+    906.4
+   ],
+   "Aaron": [
+    1412.3,
+    615.2
+   ],
+   "Amulon": [
+    1087.5,
+    812.2
+   ],
+   "Helam": [
+    1188.0,
+    842.5
+   ],
+   "Shimnilom": [
+    1304.6,
+    823.2
+   ],
+   "Ishmael": [
+    1124.7,
+    894.1
+   ],
+   "Ani-Anti": [
+    1245.9,
+    862.3
+   ],
+   "Lemuel": [
+    1328.7,
+    856.9
+   ],
+   "Shilom": [
+    1287.1,
+    881.3
+   ],
+   "Jerusalem": [
+    1214.3,
+    905.3
+   ]
+  },
+  "places": {
+   "Hill Amnihu": {
+    "kind": "hill",
+    "at": [
+     1244,
+     549
+    ],
+    "verse": "Alma 2:15",
+    "only": true
+   },
+   "Valley of Gideon": {
+    "kind": "vale",
+    "at": [
+     1267,
+     618
+    ],
+    "verse": "Alma 2:20; 6:7",
+    "only": true
+   },
+   "Minon": {
+    "kind": "land",
+    "at": [
+     1222,
+     636
+    ],
+    "verse": "Alma 2:24",
+    "only": true
+   },
+   "Jershon": {
+    "kind": "land",
+    "at": [
+     1303,
+     430
+    ],
+    "verse": "Alma 27:22",
+    "only": true
+   },
+   "Antionum": {
+    "kind": "land",
+    "at": [
+     1450,
+     661
+    ],
+    "verse": "Alma 31:3",
+    "only": true
+   },
+   "Hill Riplah": {
+    "kind": "hill",
+    "at": [
+     1291,
+     729
+    ],
+    "verse": "Alma 43:31–35",
+    "only": true
+   },
+   "Mount Antipas": {
+    "kind": "hill",
+    "at": [
+     1371,
+     938
+    ],
+    "verse": "Alma 47:7",
+    "only": true
+   },
+   "Amalickiah’s camp": {
+    "kind": "camp",
+    "at": [
+     1216,
+     338
+    ],
+    "only": true,
+    "verse": "Alma 51:32"
+   },
+   "The wilderness": {
+    "kind": "camp",
+    "at": [
+     1048,
+     640
+    ],
+    "left": true,
+    "only": true,
+    "verse": "Alma 56:36–42"
+   },
+   "Narrow Passage": {
+    "kind": "pass",
+    "at": [
+     1046,
+     221
+    ],
+    "only": true,
+    "verse": "Mormon 2:29"
+   },
+   "South wilderness": {
+    "kind": "camp",
+    "at": [
+     1308,
+     756
+    ],
+    "only": true,
+    "verse": "Alma 16:6"
+   },
+   "Hermounts": {
+    "kind": "camp",
+    "at": [
+     1077,
+     500
+    ],
+    "left": true,
+    "only": true,
+    "verse": "Alma 2:36–37"
+   }
+  },
+  "print": {
+   "Bountiful": [
+    "left",
+    1189.7,
+    316.0,
+    55.1
+   ],
+   "Noah": [
+    "right",
+    1198.4,
+    396.5,
+    30.1
+   ],
+   "Ammonihah": [
+    "mid",
+    1177.0,
+    476.0,
+    69.6
+   ],
+   "Zarahemla": [
+    "right",
+    1213.5,
+    569.3,
+    89.9
+   ],
+   "Gideon": [
+    "right",
+    1258.7,
+    600.0,
+    40.0
+   ],
+   "Melek": [
+    "right",
+    1121.3,
+    611.0,
+    34.8
+   ],
+   "Judea": [
+    "right",
+    1106.8,
+    662.0,
+    33.6
+   ],
+   "Zeezrom": [
+    "right",
+    1203.6,
+    695.1,
+    55.1
+   ],
+   "Cumeni": [
+    "right",
+    1113.2,
+    722.9,
+    45.8
+   ],
+   "Manti": [
+    "left",
+    1252.9,
+    721.8,
+    38.3
+   ],
+   "Nephihah": [
+    "left",
+    1360.7,
+    715.4,
+    62.0
+   ],
+   "Moroni": [
+    "left",
+    1421.0,
+    702.0,
+    49.3
+   ],
+   "Lehi": [
+    "right",
+    1502.8,
+    652.8,
+    26.1
+   ],
+   "Aaron": [
+    "left",
+    1404.8,
+    615.1,
+    41.7
+   ],
+   "Morianton": [
+    "right",
+    1439.6,
+    537.4,
+    73.0
+   ],
+   "Omner": [
+    "right",
+    1346.3,
+    484.7,
+    42.3
+   ],
+   "Gid": [
+    "right",
+    1378.7,
+    397.7,
+    21.4
+   ],
+   "Mulek": [
+    "right",
+    1258.7,
+    375.1,
+    38.3
+   ],
+   "Antiparah": [
+    "right",
+    1035.5,
+    773.3,
+    68.4
+   ],
+   "Amulon": [
+    "right",
+    1092.9,
+    812.2,
+    44.6
+   ],
+   "Helam": [
+    "right",
+    1193.2,
+    842.3,
+    37.7
+   ],
+   "Shimnilom": [
+    "left",
+    1299.3,
+    823.2,
+    62.0
+   ],
+   "Lemuel": [
+    "left",
+    1323.1,
+    856.8,
+    41.7
+   ],
+   "Shilom": [
+    "right",
+    1292.3,
+    881.2,
+    40.6
+   ],
+   "Nephi": [
+    "right",
+    1298.7,
+    906.7,
+    44.6
+   ],
+   "Ishmael": [
+    "right",
+    1130.0,
+    893.9,
+    45.2
+   ],
+   "Jerusalem": [
+    "mid",
+    1214.1,
+    915.4,
+    59.1
+   ],
+   "Ani-Anti": [
+    "left",
+    1240.7,
+    862.0,
+    51.0
+   ]
+  },
+  "lettering": [
+   [
+    1122,
+    509,
+    1240,
+    561
+   ],
+   [
+    1294,
+    914,
+    1482,
+    992
+   ],
+   [
+    1403,
+    316,
+    1512,
+    445
+   ],
+   [
+    1449,
+    726,
+    1530,
+    781
+   ]
+  ],
+  "rivers": {
+   "River Sidon": {
+    "box": [
+     1176,
+     300,
+     1344,
+     792
+    ],
+    "at": [
+     [
+      1229,
+      523
+     ],
+     [
+      1263,
+      656
+     ],
+     [
+      1221,
+      421
+     ],
+     [
+      1284,
+      752
+     ],
+     [
+      1164,
+      533
+     ]
+    ],
+    "verse": "Alma 22:27; 2:15",
+    "print": [
+     1222.8,
+     623.8
+    ]
+   }
+  },
+  "gone": {
+   "after": "",
+   "cities": []
+  },
+  "left": [
+   "Bountiful",
+   "Mulek",
+   "Ammonihah",
+   "Nephihah",
+   "Manti"
+  ],
+  "lands": [],
+  "areas": {
+   "west": {
+    "name": "",
+    "box": [
+     950,
+     540,
+     1330,
+     840
+    ]
+   },
+   "east": {
+    "name": "",
+    "box": [
+     1125,
+     250,
+     1560,
+     785
+    ]
+   },
+   "zarahemla": {
+    "name": "",
+    "box": [
+     945,
+     250,
+     1560,
+     800
+    ]
+   },
+   "nephi": {
+    "name": "",
+    "box": [
+     975,
+     690,
+     1485,
+     1110
+    ]
+   },
+   "both": {
+    "name": "",
+    "box": [
+     955,
+     480,
+     1485,
+     985
+    ]
+   },
+   "desolation": {
+    "name": "",
+    "box": [
+     720,
+     0,
+     1330,
+     400
+    ]
+   }
+  },
+  "forEvent": {},
+  "routes": {},
+  "home": {
+   "frame": [
+    690.6,
+    189,
+    1560.17,
+    1348.42
+   ],
+   "fit": [
+    960,
+    288,
+    1515,
+    1110
+   ],
+   "north": 178,
+   "shore": 752,
+   "neck": 752,
+   "box": [
+    690.6,
+    189,
+    1560.17,
+    1348.42
+   ]
+  }
+ }
+}

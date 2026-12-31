@@ -140,3 +140,15 @@ The menu in the top right corner changes the map between Satellite, Mosaic and P
 
 - Mosaic: the picture is his. Past its left and bottom edges, and above Cumorah, the sea was continued with pieces of its own tiles.
 - Papyrus: the glyph border and the black line along the top are left off here, because the page shows only part of the map. The papyrus carries on where they were, and the wave curls just above Cumorah were finished with curls from the same island's south shore. His original is unchanged.
+
+## The War Chapters tab (31 December 2026)
+
+A second timeline of the war chapters only, with a map of its own. It is scripture only: nothing from Alex's story is in the events. They are in `war.json`, with the map's settings.
+
+- **50 events, K01–K50,** from year 1 of the judges (Nehor) to year 31 (peace). The number is the entry's number in the "War chapters battle list", so K23 is entry 23. The page shows them in order of time, so the eastern and western fronts are mixed together from year 26 to year 29.
+- **Battle** marks fighting. **Turning point** marks everything else.
+- **39 events use pictures the codex already had** (`pic`). These 11 have none yet: K12, K16, K19, K24, K25, K26, K29, K38, K42, K45, K47.
+- **The map is Alex's "War for the Word" sheet,** dated 63 BC, year 29 (`map-images/war-for-the-word-map.jpg` on the `map-images` branch). Its borders and captured cities follow his story, not Alma. Do not correct them. The same sheet is used for every year.
+- **Its picture is whole.** The sea and the border were carried on to the left, so that the tiles stand on open water. On an upright screen the tiles would stand on the title box, so plain sea covers it there.
+- **Where the text gives two answers:** Nephihah falls in year 30 (Alma 51:25 and 59:5–8, against 51:26), and Helaman marches in year 26 (Alma 56:9, against 53:22–23).
+- **Places the text does not name** (K01, K02, K15, K23, K24) are shown at Zarahemla, and the event says so. Hermounts and the south wilderness are best guesses from Alma 2:36–37 and 16:6–7.
