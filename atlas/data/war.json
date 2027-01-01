@@ -7,7 +7,7 @@
    "dateLabel": "Year 1 · about 91 BC",
    "era": "Year 1",
    "category": "Turning point",
-   "summary": "Nehor teaches that priests should be paid by the people and that everyone will be saved in the end. Gideon, an old man and a teacher in the church, stands up to him, and Nehor kills him with a sword. Alma, the first chief judge, condemns him to death.",
+   "summary": "Nehor teaches that priests should be paid by the people and that everyone will be saved in the end. Gideon, an old man and a teacher in the church, stands up to him, and Nehor kills him with a sword. Alma, the first chief judge, condemns him to death, and he dies on the hill Manti.",
    "impact": "His death does not stop the preaching (Alma 1:16). Amlici, the people of Ammonihah and many of the Amalekites follow his order (Alma 2:1; 16:11; 21:4).",
    "people": [
     "Nehor",
@@ -15,7 +15,8 @@
     "Alma"
    ],
    "places": [
-    "Zarahemla"
+    "Zarahemla",
+    "Hill Manti"
    ],
    "refs": [
     {
@@ -25,7 +26,7 @@
    ],
    "source": "canon",
    "pic": "E02",
-   "chronologyNote": "The text does not say where Gideon was killed. Nehor was executed on the hill Manti (Alma 1:15). The map shows Zarahemla, where the chief judge sat.",
+   "chronologyNote": "The text does not say where Gideon was killed, or where the hill Manti was. The map shows Zarahemla, where the chief judge sat, and puts the hill near it.",
    "scene": "Nehor, a large, powerful man in costly clothing, stands bound before Alma's judgment seat after killing the aged Gideon."
   },
   {
@@ -372,16 +373,24 @@
    "route": [
     "Antionum",
     [
-     1385,
-     745
+     1394,
+     686
     ],
     [
-     1345,
-     778
+     1366,
+     727
     ],
     [
-     1300,
-     790
+     1325,
+     755
+    ],
+    [
+     1294.9,
+     777.8
+    ],
+    [
+     1278,
+     758
     ],
     "Manti"
    ]
@@ -508,14 +517,15 @@
    "dateLabel": "Year 19 · about 73 BC",
    "era": "Year 19",
    "category": "Turning point",
-   "summary": "The Lamanite king calls for war, but most of his people are afraid and refuse. He sends Amalickiah with the loyal troops to force them. They have gathered on Mount Antipas under Lehonti. Amalickiah secretly hands his men over to Lehonti in return for being second in command. Then he has Lehonti poisoned, a little at a time.",
+   "summary": "The Lamanite king calls for war, but most of his people are afraid and refuse. He sends Amalickiah with the loyal troops to force them. They have fled to Onidah, the place of arms, and gathered on top of Mount Antipas under Lehonti. Amalickiah secretly hands his men over to Lehonti in return for being second in command. Then he has Lehonti poisoned, a little at a time.",
    "impact": "If a chief leader is killed, the Lamanites give his place to the second (Alma 47:17). Amalickiah now commands the whole army.",
    "people": [
     "Amalickiah",
     "Lehonti"
    ],
    "places": [
-    "Mount Antipas"
+    "Mount Antipas",
+    "Onidah"
    ],
    "refs": [
     {
@@ -636,6 +646,7 @@
     "Moroni"
    ],
    "places": [
+    "East wilderness",
     "Moroni",
     "Nephihah",
     "Lehi"
@@ -668,7 +679,7 @@
    "places": [
     "Morianton",
     "Lehi",
-    "Narrow Passage"
+    "Narrow Pass"
    ],
    "refs": [
     {
@@ -694,7 +705,7 @@
      1120,
      262
     ],
-    "Narrow Passage"
+    "Narrow Pass"
    ],
    "scene": "On a rainy night, a young maidservant who has fled Morianton bursts into Moroni's camp, soaked and breathless, and soldiers part as Moroni rises to hear her warning."
   },
@@ -976,7 +987,7 @@
    "places": [
     "Bountiful",
     "Mulek",
-    "Narrow Passage"
+    "Narrow Pass"
    ],
    "refs": [
     {
@@ -1005,7 +1016,7 @@
    "places": [
     "Judea",
     "Antiparah",
-    "The wilderness"
+    "West wilderness"
    ],
    "refs": [
     {
@@ -1019,8 +1030,9 @@
    "route": [
     "Judea",
     "Antiparah",
-    "The wilderness"
+    "West wilderness"
    ],
+   "chronologyNote": "The text says only that they went north, into the wilderness (Alma 56:36–39). The map shows the western wilderness, which lies north of Antiparah.",
    "scene": "On a jungle trail, Helaman's two thousand young soldiers stop their flight and turn around as one to go back to help the army of Antipus."
   },
   {
@@ -1564,45 +1576,45 @@
   }
  ],
  "map": {
-  "name": "War for the Word",
+  "name": "The Book of Mormon lands, 63 BC",
   "sheet": true,
-  "w": 1560,
-  "h": 1348,
+  "w": 1690,
+  "h": 1259,
   "read": 1.9,
   "styles": [
    {
     "id": "war",
-    "name": "War for the Word",
-    "color": "#d9b381",
+    "name": "Geography map",
+    "color": "#ddb783",
     "box": [
-     690.6,
-     189,
-     1560.17,
-     1348.42
+     676.31,
+     -0.7,
+     1690.41,
+     1259.04
     ],
-    "src": "assets/war/main.webp?v=1",
-    "sm": "assets/war/main-sm.webp?v=1",
+    "src": "assets/war/main.webp?v=2",
+    "sm": "assets/war/main-sm.webp?v=2",
     "sea": {
-     "src": "assets/war/paper.webp?v=1",
+     "src": "assets/war/paper.webp?v=2",
      "w": 420
     },
     "left": {
-     "src": "assets/war/left.webp?v=1",
+     "src": "assets/war/left.webp?v=2",
      "box": [
-      -2640,
-      189,
-      760,
-      1348.42
+      -2688,
+      -0.7,
+      712,
+      1259.04
      ],
      "w": 600
     },
     "open": {
-     "src": "assets/war/open.webp?v=1",
+     "src": "assets/war/open.webp?v=2",
      "box": [
-      754.37,
-      357.12,
-      1064.51,
-      1273.06
+      777.09,
+      169.37,
+      976.13,
+      918.91
      ]
     },
     "edges": [],
@@ -1611,14 +1623,14 @@
     },
     "tiles": {
      "src": "assets/war/tiles/",
-     "v": 1,
+     "v": 2,
      "set": [
       {
        "z": 5,
        "cell": 160,
-       "x": 690,
-       "y": 189,
-       "nx": 6,
+       "x": 676,
+       "y": -1,
+       "nx": 7,
        "ny": 8,
        "up": 0,
        "upto": -1
@@ -1626,10 +1638,10 @@
       {
        "z": 10,
        "cell": 96,
-       "x": 690,
-       "y": 189,
-       "nx": 10,
-       "ny": 13,
+       "x": 676,
+       "y": -1,
+       "nx": 11,
+       "ny": 14,
        "up": 0,
        "upto": -1
       }
@@ -1676,15 +1688,15 @@
    ],
    "Judea": [
     1101.3,
-    662.0
+    662
    ],
    "Moroni": [
-    1426.6,
-    710.2
+    1412.4,
+    729.9
    ],
    "Nephihah": [
-    1368.3,
-    715.8
+    1339.1,
+    712.4
    ],
    "Lehi": [
     1494.9,
@@ -1704,26 +1716,26 @@
    ],
    "Mulek": [
     1252.1,
-    365.0
+    365
    ],
    "Bountiful": [
     1193.3,
     309.1
    ],
    "Nephi": [
-    1289.9,
-    906.4
+    1294.2,
+    905
    ],
    "Aaron": [
     1412.3,
     615.2
    ],
    "Amulon": [
-    1087.5,
-    812.2
+    1108,
+    838.2
    ],
    "Helam": [
-    1188.0,
+    1188,
     842.5
    ],
    "Shimnilom": [
@@ -1734,86 +1746,182 @@
     1124.7,
     894.1
    ],
-   "Ani-Anti": [
-    1245.9,
-    862.3
-   ],
    "Lemuel": [
-    1328.7,
-    856.9
+    1328,
+    853.3
    ],
    "Shilom": [
     1287.1,
     881.3
    ],
    "Jerusalem": [
-    1214.3,
-    905.3
+    1216.3,
+    892.7
+   ],
+   "Ani-Anti": [
+    1240.2,
+    865.9
    ]
   },
   "places": {
    "Hill Amnihu": {
-    "kind": "hill",
+    "kind": "mark",
     "at": [
-     1244,
-     549
+     1256.7,
+     558.6
     ],
-    "verse": "Alma 2:15",
-    "only": true
-   },
-   "Valley of Gideon": {
-    "kind": "vale",
-    "at": [
-     1267,
-     618
-    ],
-    "verse": "Alma 2:20; 6:7",
-    "only": true
-   },
-   "Minon": {
-    "kind": "land",
-    "at": [
-     1222,
-     636
-    ],
-    "verse": "Alma 2:24",
-    "only": true
-   },
-   "Jershon": {
-    "kind": "land",
-    "at": [
-     1303,
-     430
-    ],
-    "verse": "Alma 27:22",
-    "only": true
-   },
-   "Antionum": {
-    "kind": "land",
-    "at": [
-     1450,
-     661
-    ],
-    "verse": "Alma 31:3",
-    "only": true
+    "only": true,
+    "verse": "Alma 2:15"
    },
    "Hill Riplah": {
-    "kind": "hill",
+    "kind": "mark",
     "at": [
-     1291,
-     729
+     1291.1,
+     728.4
     ],
-    "verse": "Alma 43:31–35",
-    "only": true
+    "only": true,
+    "verse": "Alma 43:31–35"
+   },
+   "Hill Manti": {
+    "kind": "mark",
+    "at": [
+     1180.2,
+     605.2
+    ],
+    "only": true,
+    "verse": "Alma 1:15"
    },
    "Mount Antipas": {
-    "kind": "hill",
+    "kind": "mark",
     "at": [
-     1371,
-     938
+     1371.1,
+     937.5
     ],
-    "verse": "Alma 47:7",
-    "only": true
+    "only": true,
+    "verse": "Alma 47:7"
+   },
+   "Onidah": {
+    "kind": "mark",
+    "at": [
+     1338.9,
+     965.8
+    ],
+    "only": true,
+    "verse": "Alma 47:5"
+   },
+   "Narrow Pass": {
+    "kind": "mark",
+    "at": [
+     1046.0,
+     221.0
+    ],
+    "only": true,
+    "verse": "Alma 50:34; 52:9"
+   },
+   "Valley of Gideon": {
+    "kind": "area",
+    "at": [
+     1284.0,
+     635.6
+    ],
+    "only": true,
+    "verse": "Alma 2:20; 6:7",
+    "area": [
+     42.5,
+     19.8
+    ]
+   },
+   "Minon": {
+    "kind": "area",
+    "at": [
+     1200.1,
+     634.1
+    ],
+    "only": true,
+    "verse": "Alma 2:24",
+    "area": [
+     36.5,
+     14.2
+    ]
+   },
+   "Jershon": {
+    "kind": "area",
+    "at": [
+     1304.1,
+     433.9
+    ],
+    "only": true,
+    "verse": "Alma 27:22",
+    "area": [
+     38.7,
+     15.7
+    ]
+   },
+   "Antionum": {
+    "kind": "area",
+    "at": [
+     1442.1,
+     643.7
+    ],
+    "only": true,
+    "verse": "Alma 31:3",
+    "area": [
+     45.7,
+     14.5
+    ]
+   },
+   "Hermounts": {
+    "kind": "area",
+    "at": [
+     1105.6,
+     518.9
+    ],
+    "only": true,
+    "verse": "Alma 2:36–37",
+    "area": [
+     82.5,
+     21.4
+    ]
+   },
+   "South wilderness": {
+    "kind": "area",
+    "at": [
+     1316.6,
+     749.2
+    ],
+    "only": true,
+    "verse": "Alma 16:6",
+    "area": [
+     58.6,
+     20.8
+    ]
+   },
+   "West wilderness": {
+    "kind": "area",
+    "at": [
+     1047.3,
+     679.9
+    ],
+    "only": true,
+    "verse": "Alma 22:28",
+    "area": [
+     76.8,
+     22.0
+    ]
+   },
+   "East wilderness": {
+    "kind": "area",
+    "at": [
+     1351.5,
+     610.0
+    ],
+    "only": true,
+    "verse": "Alma 50:7–9",
+    "area": [
+     105.1,
+     9
+    ],
+    "turn": 40
    },
    "Amalickiah’s camp": {
     "kind": "camp",
@@ -1823,240 +1931,460 @@
     ],
     "only": true,
     "verse": "Alma 51:32"
-   },
-   "The wilderness": {
-    "kind": "camp",
-    "at": [
-     1048,
-     640
-    ],
-    "left": true,
-    "only": true,
-    "verse": "Alma 56:36–42"
-   },
-   "Narrow Passage": {
-    "kind": "pass",
-    "at": [
-     1046,
-     221
-    ],
-    "only": true,
-    "verse": "Mormon 2:29"
-   },
-   "South wilderness": {
-    "kind": "camp",
-    "at": [
-     1308,
-     756
-    ],
-    "only": true,
-    "verse": "Alma 16:6"
-   },
-   "Hermounts": {
-    "kind": "camp",
-    "at": [
-     1077,
-     500
-    ],
-    "left": true,
-    "only": true,
-    "verse": "Alma 2:36–37"
    }
   },
   "print": {
    "Bountiful": [
     "left",
-    1189.7,
-    316.0,
-    55.1
+    1187.8,
+    309.0,
+    44.4,
+    7.9
+   ],
+   "Mulek": [
+    "right",
+    1256.7,
+    373.4,
+    29.0,
+    7.6
+   ],
+   "Gid": [
+    "right",
+    1379.3,
+    398.2,
+    15.1,
+    7.9
    ],
    "Noah": [
+    "left",
+    1187.1,
+    396.6,
+    23.6,
+    7.9
+   ],
+   "Omner": [
     "right",
-    1198.4,
-    396.5,
-    30.1
+    1343.3,
+    484.8,
+    33.4,
+    7.9
    ],
    "Ammonihah": [
+    "left",
+    1171.1,
+    485.9,
+    56.7,
+    7.6
+   ],
+   "Morianton": [
     "mid",
-    1177.0,
-    476.0,
-    69.6
+    1460.7,
+    536.9,
+    48.8,
+    7.6
    ],
    "Zarahemla": [
-    "right",
-    1213.5,
-    569.3,
-    89.9
+    "left",
+    1195.3,
+    569.2,
+    100.2,
+    10.4
    ],
    "Gideon": [
     "right",
-    1258.7,
-    600.0,
-    40.0
+    1259.6,
+    598.5,
+    31.8,
+    7.9
    ],
    "Melek": [
     "right",
-    1121.3,
-    611.0,
-    34.8
+    1121.6,
+    611.2,
+    28.0,
+    7.6
+   ],
+   "Aaron": [
+    "right",
+    1418.0,
+    615.2,
+    28.7,
+    7.9
+   ],
+   "Lehi": [
+    "right",
+    1503.3,
+    652.9,
+    20.2,
+    7.9
    ],
    "Judea": [
     "right",
     1106.8,
-    662.0,
-    33.6
+    662.1,
+    27.4,
+    7.9
    ],
    "Zeezrom": [
-    "right",
-    1203.6,
-    695.1,
-    55.1
+    "left",
+    1190.6,
+    695.0,
+    39.7,
+    7.6
    ],
-   "Cumeni": [
+   "Nephihah": [
     "right",
-    1113.2,
-    722.9,
-    45.8
+    1344.9,
+    713.4,
+    44.7,
+    9.8
    ],
    "Manti": [
     "left",
-    1252.9,
-    721.8,
-    38.3
+    1253.9,
+    721.4,
+    26.8,
+    7.6
    ],
-   "Nephihah": [
-    "left",
-    1360.7,
-    715.4,
-    62.0
+   "Cumeni": [
+    "right",
+    1111.6,
+    723.2,
+    34.6,
+    7.9
    ],
    "Moroni": [
     "left",
-    1421.0,
-    702.0,
-    49.3
-   ],
-   "Lehi": [
-    "right",
-    1502.8,
-    652.8,
-    26.1
-   ],
-   "Aaron": [
-    "left",
-    1404.8,
-    615.1,
-    41.7
-   ],
-   "Morianton": [
-    "right",
-    1439.6,
-    537.4,
-    73.0
-   ],
-   "Omner": [
-    "right",
-    1346.3,
-    484.7,
-    42.3
-   ],
-   "Gid": [
-    "right",
-    1378.7,
-    397.7,
-    21.4
-   ],
-   "Mulek": [
-    "right",
-    1258.7,
-    375.1,
-    38.3
+    1407.9,
+    724.1,
+    32.8,
+    7.9
    ],
    "Antiparah": [
     "right",
-    1035.5,
-    773.3,
-    68.4
-   ],
-   "Amulon": [
-    "right",
-    1092.9,
-    812.2,
-    44.6
-   ],
-   "Helam": [
-    "right",
-    1193.2,
-    842.3,
-    37.7
+    1033.8,
+    774.5,
+    47.9,
+    10.4
    ],
    "Shimnilom": [
     "left",
-    1299.3,
+    1298.6,
     823.2,
-    62.0
+    49.4,
+    7.6
+   ],
+   "Amulon": [
+    "mid",
+    1112.0,
+    847.1,
+    36.2,
+    7.6
+   ],
+   "Helam": [
+    "right",
+    1194.1,
+    842.5,
+    29.6,
+    7.9
    ],
    "Lemuel": [
     "left",
-    1323.1,
-    856.8,
-    41.7
+    1321.9,
+    853.4,
+    33.7,
+    7.6
    ],
    "Shilom": [
-    "right",
-    1292.3,
-    881.2,
-    40.6
-   ],
-   "Nephi": [
-    "right",
-    1298.7,
-    906.7,
-    44.6
+    "left",
+    1281.3,
+    881.3,
+    31.8,
+    7.9
    ],
    "Ishmael": [
     "right",
-    1130.0,
-    893.9,
-    45.2
+    1130.8,
+    894.0,
+    36.2,
+    7.6
    ],
    "Jerusalem": [
     "mid",
-    1214.1,
-    915.4,
-    59.1
+    1220.2,
+    901.6,
+    47.9,
+    7.6
+   ],
+   "Nephi": [
+    "right",
+    1300.8,
+    905.1,
+    50.1,
+    10.1
    ],
    "Ani-Anti": [
     "left",
-    1240.7,
-    862.0,
-    51.0
+    1234.4,
+    865.8,
+    41.6,
+    7.9
+   ],
+   "Hill Amnihu": [
+    "right",
+    1263.7,
+    559.3,
+    60.2,
+    8.2
+   ],
+   "Hill Riplah": [
+    "right",
+    1296.7,
+    730.0,
+    53.9,
+    10.1
+   ],
+   "Hill Manti": [
+    "mid",
+    1179.9,
+    616.7,
+    51.0,
+    7.9
+   ],
+   "Mount Antipas": [
+    "mid",
+    1370.9,
+    948.7,
+    71.5,
+    9.8
+   ],
+   "Onidah": [
+    "mid",
+    1338.0,
+    979.5,
+    58.6,
+    18.0
+   ],
+   "Narrow Pass": [
+    "left",
+    1029.0,
+    244.2,
+    59.8,
+    7.9
+   ],
+   "Valley of Gideon": [
+    "mid",
+    1284.0,
+    635.6,
+    42.5,
+    19.8
+   ],
+   "Minon": [
+    "mid",
+    1200.1,
+    634.1,
+    36.5,
+    14.2
+   ],
+   "Jershon": [
+    "mid",
+    1304.1,
+    433.9,
+    38.7,
+    15.7
+   ],
+   "Antionum": [
+    "mid",
+    1442.1,
+    643.7,
+    45.7,
+    14.5
+   ],
+   "Hermounts": [
+    "mid",
+    1105.6,
+    518.9,
+    82.5,
+    21.4
+   ],
+   "South wilderness": [
+    "mid",
+    1316.6,
+    749.2,
+    58.6,
+    20.8
+   ],
+   "West wilderness": [
+    "mid",
+    1047.3,
+    679.9,
+    76.8,
+    22.0
+   ],
+   "East wilderness": [
+    "mid",
+    1351.5,
+    610.0,
+    80.6,
+    67.4
    ]
   },
   "lettering": [
    [
-    1122,
-    509,
-    1240,
-    561
+    1138.6,
+    344.5,
+    1228.1,
+    370.9
    ],
    [
-    1294,
-    914,
-    1482,
-    992
+    1163.8,
+    527.8,
+    1208.6,
+    546.0
    ],
    [
-    1403,
-    316,
-    1512,
-    445
+    1375.5,
+    682.7,
+    1417.0,
+    699.7
    ],
    [
-    1449,
-    726,
-    1530,
-    781
+    1371.7,
+    656.9,
+    1431.5,
+    667.0
+   ],
+   [
+    1095.8,
+    764.0,
+    1273.4,
+    790.4
+   ],
+   [
+    1276.0,
+    783.5,
+    1334.5,
+    804.3
+   ],
+   [
+    1129.8,
+    823.2,
+    1200.4,
+    833.3
+   ],
+   [
+    1138.6,
+    857.2,
+    1180.2,
+    874.2
+   ],
+   [
+    1158.2,
+    920.8,
+    1201.6,
+    938.4
+   ],
+   [
+    1213.0,
+    924.6,
+    1302.4,
+    947.3
+   ],
+   [
+    1355.3,
+    889.3,
+    1399.4,
+    906.9
+   ],
+   [
+    1373.0,
+    993.2,
+    1439.7,
+    1010.9
+   ],
+   [
+    1507.7,
+    730.0,
+    1627.4,
+    764.6
+   ],
+   [
+    1172.7,
+    161.2,
+    1258.3,
+    170.6
+   ],
+   [
+    1217.4,
+    256.9,
+    1308.7,
+    267.6
+   ],
+   [
+    1133.0,
+    204.0,
+    1197.2,
+    226.1
+   ],
+   [
+    851.4,
+    178.8,
+    964.2,
+    208.4
+   ],
+   [
+    1085.7,
+    934.0,
+    1124.8,
+    954.8
+   ],
+   [
+    1219.3,
+    639.2,
+    1257.1,
+    706.0
+   ],
+   [
+    1292.3,
+    112.7,
+    1320.0,
+    139.1
+   ],
+   [
+    1340.8,
+    141.0,
+    1366.0,
+    166.2
+   ],
+   [
+    1381.8,
+    174.4,
+    1410.1,
+    199.6
+   ],
+   [
+    1416.4,
+    213.5,
+    1446.0,
+    241.8
+   ],
+   [
+    1465.5,
+    301.6,
+    1490.7,
+    321.8
+   ],
+   [
+    1480.0,
+    352.0,
+    1509.0,
+    374.7
+   ],
+   [
+    1491.4,
+    404.3,
+    1516.6,
+    427.6
    ]
   ],
   "rivers": {
@@ -2091,8 +2419,8 @@
     ],
     "verse": "Alma 22:27; 2:15",
     "print": [
-     1222.8,
-     623.8
+     1237.8,
+     672.6
     ]
    }
   },
@@ -2102,10 +2430,16 @@
   },
   "left": [
    "Bountiful",
-   "Mulek",
+   "Noah",
    "Ammonihah",
-   "Nephihah",
-   "Manti"
+   "Zarahemla",
+   "Zeezrom",
+   "Manti",
+   "Moroni",
+   "Shimnilom",
+   "Lemuel",
+   "Shilom",
+   "Ani-Anti"
   ],
   "lands": [],
   "areas": {
@@ -2168,25 +2502,25 @@
   "routes": {},
   "home": {
    "frame": [
-    690.6,
-    189,
-    1560.17,
-    1348.42
+    745.6,
+    -0.7,
+    1690.41,
+    1259.04
    ],
    "fit": [
     960,
-    288,
+    281,
     1515,
     1110
    ],
    "north": 178,
-   "shore": 752,
-   "neck": 752,
+   "shore": 780,
+   "neck": 762,
    "box": [
-    690.6,
-    189,
-    1560.17,
-    1348.42
+    676.31,
+    -0.7,
+    1690.41,
+    1259.04
    ]
   }
  }

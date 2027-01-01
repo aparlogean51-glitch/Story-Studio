@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #land { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .coat { position: absolute; inset: 0; } .coat.old { opacity: 0; transition: opacity .3s .5s; }   /* the pictures of one style */
 #land img { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: opacity; }
-#land img.in, body.upright #land .coat.in img.open { opacity: 1; }
+#land img.in, body.upright[data-view=home] #land .coat.in img.open { opacity: 1; }
 #land img.open { z-index: 1; } #land img.river { z-index: 1; transition: opacity .7s; }   /* the river, lit along its own course */
 #land img.river.on { opacity: 1; }
 #map.glide #land { transition: transform var(--slow) var(--ease); }
@@ -176,13 +176,14 @@ body[data-map="papyrus"] #routes polyline { stroke: #8a1604; filter: drop-shadow
 /* ---------- the war chapters: a printed map, so a lit place is a mark on paper, and its name a slip laid over the small printed one ---------- */
 .left { position: absolute; background-repeat: repeat-x; opacity: 0; transition: opacity .5s; } .coat.in .left { opacity: 1; }
 body[data-map="war"].tall #now { height: var(--under, var(--foot)); gap: 5px; }   /* the title stands on the paper under the sheet */
-body[data-map="war"] { --t-now: #2a1a10; --halo-sea: rgba(217,179,129,.9); --dot-lit: #a3170f; --dot-edge: transparent; }
+body[data-map="war"] { --t-now: #2a1a10; --halo-sea: rgba(221,183,132,.9); --dot-lit: #a3170f; --dot-edge: transparent; }
 body[data-map="war"] #names span em { opacity: 0; } body[data-map="war"] #names span.on:not(.shy) em { opacity: 1; }
 body[data-map="war"] #names span.on em { left: var(--x, 0); top: var(--y, 0); right: auto; transform: none; min-width: var(--w, 0); text-align: center; font: 700 calc(var(--fs) * 1.22)/1.25 'Old Standard TT', var(--serif); color: #23170f; background: #f6e4b8; padding: .06em .42em .1em; border: 1px solid #23170f; text-shadow: none; box-shadow: 0 1px 4px rgba(40,20,0,.45); }
-body[data-map="war"] #names span::before { content: none; } body[data-map="war"]:not(.small) #names span.on.x:not(.river)::before { content: ""; } body[data-map="war"] #names span.hill.on::before { width: 14px; height: 12px; left: -7px; top: -7px; }
-body[data-map="war"] #lights b { background: radial-gradient(closest-side, rgba(255,232,170,.95), rgba(255,222,150,.7) 32%, rgba(255,214,140,.3) 66%, rgba(255,210,130,0)); mix-blend-mode: overlay; }
+body[data-map="war"] #names span::before { content: none; } body[data-map="war"]:not(.small) #names span.on.x:not(.river, .mark, .area)::before { content: ""; } body[data-map="war"] #names span.hill.on::before { width: 14px; height: 12px; left: -7px; top: -7px; }
+body[data-map="war"] #lights b { background: radial-gradient(closest-side, rgba(255,236,196,.9), rgba(255,226,176,.62) 32%, rgba(255,218,160,.25) 66%, rgba(255,214,150,0)); mix-blend-mode: overlay; }
 body[data-map="war"] #rings i { width: var(--ring); height: var(--ring); margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2); border: 2.5px solid #a3170f; box-shadow: 0 0 0 1.5px #fff3cd, 0 0 10px 3px rgba(255,238,170,.8); } body[data-map="war"] #rings i::before { background: none; }
 body[data-map="war"].small #rings i { background: radial-gradient(circle, #a3170f 0 27%, #fff3cd 31%); }   /* while the printed mark is too small to see, a pin stands on it */
+body[data-map="war"] #rings i.area { width: var(--aw); height: var(--ah); margin: calc(var(--ah) / -2) 0 0 calc(var(--aw) / -2); rotate: var(--turn, 0deg); } body[data-map="war"].small #rings i.area { visibility: hidden; }   /* a land has no mark, only lettering: that is circled in red ink */
 body[data-map="war"] #routes polyline { stroke: #a3170f; stroke-width: 4.5; stroke-dasharray: 11 9; stroke-linecap: butt; filter: drop-shadow(0 0 1px #fff3cd) drop-shadow(0 0 1px #fff3cd) drop-shadow(0 0 1px #fff3cd); }
 body[data-map="war"] .tile::before { box-shadow: 0 10px 26px 2px rgba(30,24,8,.5), 0 2px 8px rgba(30,24,8,.5); }
 
@@ -364,7 +365,7 @@ function dress(id) {
   img.decode().catch(() => {}).then(() => { if (coat === mine) requestAnimationFrame(ready); else { mine.remove(); sea.remove(); } });
   const full = new Image(); full.src = LOOK.src; full.decode().then(() => { img.src = full.src; }).catch(() => {});
   for (const [n, v] of Object.entries(MAP.rivers)) if (LOOK.rivers[n]) lay(LOOK.rivers[n], v.box, 'river', n);   // the lit river
-  if (LOOK.open) lay(LOOK.open.src, LOOK.open.box, 'open');   // on an upright screen the tiles stand over the title box, so there it is plain sea
+  if (LOOK.open) lay(LOOK.open.src, LOOK.open.box, 'open');   // on an upright screen the tiles stand over two names in the sea, so there it is plain sea
   around = () => {   // what lies past the edges of the picture is fetched once it comes into view: open water, and the pieces that join it to the map
     const x0 = -mv.x / mv.s, y0 = -mv.y / mv.s, x1 = x0 + innerWidth / mv.s, y1 = y0 + innerHeight / mv.s; if (coat !== mine) return;
     if (sea.dataset.src && (LOOK.id !== 'mosaic' || x0 < 0 || y0 < 0 || x1 > MAP.w || y1 > MAP.h)) { sea.style.backgroundImage = `url(${sea.dataset.src})`; delete sea.dataset.src; }
@@ -393,12 +394,12 @@ let spots = [];
 function loadMap() {
   const land = $('land'); land.style.width = MAP.w + 'px'; land.style.height = MAP.h + 'px';
   // every place that can light: the cities, then the lands, hills, valleys and waters. Rivers have no single spot: they light along their course
-  const print = MAP.print || {}, P = [...Object.entries(MAP.cities).map(([name, at]) => ({ name, at, kind: 'city', left: MAP.left.includes(name), tag: print[name] })), ...Object.entries(MAP.places).map(([name, p]) => ({ ...p, name, quiet: p.name }))], R = Object.entries(MAP.rivers);
-  const tag = (t) => P.map((p) => `<${t} data-place="${esc(p.name)}"${p.kind === 'city' ? ` class="far${MAP.gone.cities.includes(p.name) ? ' gone' : ''}"` : ''}></${t}>`).join('');
+  const print = MAP.print || {}, P = [...Object.entries(MAP.cities).map(([name, at]) => ({ name, at, kind: 'city', left: MAP.left.includes(name), tag: print[name] })), ...Object.entries(MAP.places).map(([name, p]) => ({ ...p, name, quiet: p.name, tag: print[name] }))], R = Object.entries(MAP.rivers);
+  const tag = (t) => P.map((p) => `<${t} data-place="${esc(p.name)}"${p.kind === 'city' ? ` class="far${MAP.gone.cities.includes(p.name) ? ' gone' : ''}"` : p.area ? ` class="area" style="--turn:${p.turn || 0}deg"` : ''}></${t}>`).join('');
   $('lights').innerHTML = tag('b'); $('rings').innerHTML = tag('i');
   $('names').innerHTML = P.map((p) => `<span data-place="${esc(p.name)}" class="${p.kind === 'city' ? 'city' : 'x ' + p.kind}${p.left ? ' left' : ''}"><em>${esc(p.name)}</em></span>`).join('') + R.map(([n]) => `<span data-place="${esc(n)}" class="x river"><em>${esc(n)}</em></span>`).join('') + MAP.lands.map((l) => `<span class="wide${l.water ? ' water' : ''}" style="--turn:${l.turn || 0}deg"><em>${esc(l.name)}</em></span>`).join('');
   const N = [...$('names').children], B = [...$('lights').children], I = [...$('rings').children], k = P.length;
-  spots = P.map((p, i) => ({ x: p.at[0], y: p.at[1], els: [B[i], I[i]], name: N[i], left: !!p.left, city: p.kind === 'city', land: p.kind === 'land', only: !!p.only, quiet: p.quiet, tag: p.tag }))
+  spots = P.map((p, i) => ({ x: p.at[0], y: p.at[1], els: [B[i], I[i]], name: N[i], left: !!p.left, city: p.kind === 'city', land: p.kind === 'land', only: !!p.only, quiet: p.quiet, tag: p.tag, area: p.area, turn: p.turn || 0 }))
     .concat(R.map(([, v], i) => ({ x: v.at[0][0], y: v.at[0][1], ways: v.at, print: v.print, river: true, els: [], name: N[k + i] })))
     .concat(MAP.lands.map((l, i) => ({ x: l.at[0], y: l.at[1], home: l.at, alt: l.else, from: l.from || 0, to: l.to || 99, wide: true, els: [N[k + R.length + i]], name: N[k + R.length + i] })));
   document.body.dataset.tab = TAB; dress(keep.get('style', ''));
@@ -407,13 +408,14 @@ function loadMap() {
 /* The war chapters' sheet has its names printed on it. While they are too small to read, a lit place gets a slip of paper with its name, laid
    over the printed one if it can be. Each slip takes the place where it covers least: never a light or another slip, and other lettering only if it must. */
 function slips() {
-  const f = clear(), s = mv.s, px = (x, y) => [mv.x + x * s, mv.y + y * s], small = s < MAP.read, on = (p) => p.name.classList.contains('on'), R = ringSize() / 2 + 3, H = 8 * s;
+  const f = clear(), s = mv.s, px = (x, y) => [mv.x + x * s, mv.y + y * s], small = s < MAP.read, on = (p) => p.name.classList.contains('on'), R = ringSize() / 2 + 3;
   const lap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])), scaled = ([a, b, c, d]) => [...px(a, b), ...px(c, d)];
-  const ink = (p) => { const [k, a, b, n] = p.tag, [X, Y] = px(a, b), w = n * s, x = k === 'left' ? X - w : k === 'mid' ? X - w / 2 : X; return [x, Y - H / 2, x + w, Y + H / 2]; };
-  const lit = spots.filter(on), marks = lit.filter((p) => !p.river).map((p) => { const [X, Y] = px(p.x, p.y); return [X - R, Y - R, X + R, Y + R]; }), hard = [...marks], soft = MAP.lettering.map((v) => [scaled(v), .7]);
+  const ink = (p) => { const [k, a, b, n, H] = p.tag, [X, Y] = px(a, b), w = n * s, h = H * s, x = k === 'left' ? X - w : k === 'mid' ? X - w / 2 : X; return [x, Y - h / 2, x + w, Y + h / 2]; };
+  const lit = spots.filter(on), mark = (p) => { const [X, Y] = px(p.x, p.y), [a, b] = p.area ? round(p).map((v) => v / 2) : [R, R], c = Math.abs(Math.cos(p.turn * Math.PI / 180)), d = Math.abs(Math.sin(p.turn * Math.PI / 180)), w = Math.hypot(a * c, b * d), h = Math.hypot(a * d, b * c); return [X - w, Y - h, X + w, Y + h]; };
+  const marks = lit.filter((p) => !p.river).map(mark), hard = lit.filter((p) => !p.river && !(small && p.area)).map(mark), soft = MAP.lettering.map((v) => [scaled(v), .7]);
   for (const el of [$('tabs'), $('style')]) { const m = el.getBoundingClientRect(); if (m.width && (view === 'home' || beside())) hard.push([m.left - 4, m.top - 4, m.right + 4, m.bottom + 4]); }
   for (const [, X, Y, el] of lit.filter((p) => !p.river).map((p) => [p, ...px(p.x, p.y), p.els[0]])) el.style.setProperty('--dim', (marks.reduce((n, [a, b, c, d]) => n + Math.max(0, 1 - Math.hypot((a + c) / 2 - X, (b + d) / 2 - Y) / 150), 0) ** -.7).toFixed(2));
-  for (const p of spots) if (p.tag) { soft.push([ink(p), on(p) ? 3 : 2, p]); if (!on(p)) { const [X, Y] = px(p.x, p.y); soft.push([[X - 5 * s, Y - 5 * s, X + 5 * s, Y + 5 * s], 1]); } }
+  for (const p of spots) if (p.tag) { soft.push([ink(p), on(p) ? 3 : 2, p]); if (!on(p) && !p.area) { const [X, Y] = px(p.x, p.y); soft.push([[X - 5 * s, Y - 5 * s, X + 5 * s, Y + 5 * s], 1]); } }
   const todo = []; let named = false;
   for (const p of spots) p.name.classList.remove('left', 'under', 'above');
   for (const p of [...lit].sort((a, b) => !!a.river - !!b.river)) {
@@ -423,6 +425,8 @@ function slips() {
     if (p.river) {
       const m = p.print && px(...p.print), seen = m && m[0] - 45 * s > f.x && m[0] + 45 * s < f.x + f.w && m[1] - 45 * s > f.y && m[1] + 45 * s < f.y + f.h; if (seen && !small) { c.add('shy'); named = true; continue; }
       if (seen) add(m[0] - w / 2, m[1] - h / 2, 0); p.ways.forEach(([a, b], i) => { const [x, y] = px(a, b); add(x + 4, y - h / 2, 30 + i); });
+    } else if (p.area) {   // a land's slip lies on its lettering, or beside it
+      const [a, b, c2, d] = ink(p); add(X - w / 2, Y - h / 2, 0); add(X - w / 2, d + 2, 12); add(X - w / 2, b - 2 - h, 13); add(c2 + 3, Y - h / 2, 14); add(a - 3 - w, Y - h / 2, 15);
     } else {
       if (p.tag) { const [a, b, c2, d] = ink(p), k = p.tag[0], y = (b + d) / 2 - h / 2, near = Math.abs((b + d) / 2 - Y) < R + h / 2 - 1; let x = k === 'mid' ? (a + c2) / 2 - w / 2 : k === 'left' ? c2 + 5 - w : a - 5; if (near && k === 'left') x = Math.min(x, X - R - 1 - w); if (near && k === 'right') x = Math.max(x, X + R + 1); add(x, near && k === 'mid' ? (y < Y - h / 2 ? Y - R - h - 1 : Y + R + 1) : y, 0); }
       const first = (p.tag ? p.tag[0] : p.left ? 'left' : 'right') === 'left' ? 0 : 4, l = X - R - 1 - w, r = X + R + 1; add(l, Y - h / 2, 14 - first * 1.5); add(r, Y - h / 2, 8 + first * 0); add(X - w / 2, Y + R + 1, 12); add(X - w / 2, Y - R - 1 - h, 13);
@@ -443,9 +447,9 @@ function slips() {
     let q = win[1][n]; if (!q && !named && !win[1].some(Boolean) && ways[0]) q = ways[0][0]; c.toggle('shy', !q); if (!q) return; named = true; st.setProperty('--x', (q[0] - X).toFixed(1) + 'px'); st.setProperty('--y', (q[1] - Y).toFixed(1) + 'px');
   });
 }
-const ringSize = () => mv.s < MAP.read ? Math.max(innerWidth < 640 ? 16 : 18, 8 * mv.s + 10) : 12 * mv.s + 5;
+const ringSize = () => mv.s < MAP.read ? Math.max(innerWidth < 640 ? 16 : 18, 8 * mv.s + 8) : 8 * mv.s + 8, round = (p) => [p.area[0] * mv.s * 1.1 + 22, p.area[1] * mv.s * 1.5 + 16];
 function tidy() {
-  document.body.classList.toggle('small', !!MAP.sheet && mv.s < MAP.read); if (MAP.sheet) { $('rings').style.setProperty('--ring', ringSize().toFixed(1) + 'px'); $('lights').style.setProperty('--glow', Math.min(1, Math.max(.45, mv.s * .62)).toFixed(3)); slips(); return; }
+  document.body.classList.toggle('small', !!MAP.sheet && mv.s < MAP.read); if (MAP.sheet) { $('rings').style.setProperty('--ring', ringSize().toFixed(1) + 'px'); $('lights').style.setProperty('--glow', Math.min(1, Math.max(.45, mv.s * .62)).toFixed(3)); for (const p of spots) if (p.area) { const [w, h] = round(p); p.els[1].style.setProperty('--aw', w.toFixed(1) + 'px'); p.els[1].style.setProperty('--ah', h.toFixed(1) + 'px'); } slips(); return; }
   const f = clear(), on = (p) => p.name.classList.contains('on'), rank = (p) => (on(p) ? (p.river ? .5 : 0) : p.city ? 1 : p.wide ? 2 : p.land ? 3 : 4), px = (x, y) => [mv.x + x * mv.s, mv.y + y * mv.s];
   const lit = spots.filter((p) => on(p) && !p.river).map((p) => [p, ...px(p.x, p.y)]), kept = lit.map(([, X, Y]) => [X - 15, Y - 15, X + 15, Y + 15]);   // no name is written over a light, or under the menu
   if (view === 'home' || beside()) { for (const el of [$('tabs'), $('styleb')]) { const m = el.getBoundingClientRect(); if (m.width) kept.push([m.left - 4, m.top - 4, m.right + 4, m.bottom + 4]); } }
@@ -484,7 +488,8 @@ function light() {
 // the open event also shows its route, where the text gives one; it joins named places and is not a road
 function drawRoute(glide) {
   const e = EVENTS[at], ways = view !== 'event' ? [] : MAP.routes[e.id] || (e.route ? [e.route] : []), svg = $('routes'); clearTimeout(routeT);   // each way is a line of names, or of points on the map
-  svg.innerHTML = ways.map((w) => w.map((p) => (typeof p === 'string' ? AT[p] : p))).filter((w) => w.length > 1 && w.every(Boolean)).map((w) => `<polyline points="${w.map((p) => `${(mv.x + p[0] * mv.s).toFixed(1)},${(mv.y + p[1] * mv.s).toFixed(1)}`).join(' ')}"/>`).join('');
+  const short = (w) => { for (const [i, j] of [[0, 1], [w.length - 1, w.length - 2]]) { const p = typeof w[i] === 'string' && MAP.places[w[i]], A = at2(w[i]), B = at2(w[j]); if (!p || !p.area || !A || !B) continue; const [a, b] = round(p).map((v) => v / 2 / mv.s + 2 / mv.s), t = 1 / Math.hypot((B[0] - A[0]) / a, (B[1] - A[1]) / b); if (t < 1) w = w.map((v, n) => (n === i ? [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t] : v)); } return w; }, at2 = (p) => (typeof p === 'string' ? AT[p] : p);   // a line stops at the ring round a land's name
+  svg.innerHTML = ways.map((w) => short(w).map(at2)).filter((w) => w.length > 1 && w.every(Boolean)).map((w) => `<polyline points="${w.map((p) => `${(mv.x + p[0] * mv.s).toFixed(1)},${(mv.y + p[1] * mv.s).toFixed(1)}`).join(' ')}"/>`).join('');
   if (glide) { svg.classList.remove('in'); routeT = setTimeout(() => svg.classList.add('in'), 560); } else if (!$('map').classList.contains('glide')) svg.classList.add('in'); else routeT = setTimeout(() => svg.classList.add('in'), 560);
 }
 // pinch, or double-tap, for a closer look; pinch out, or double-tap again, and the map goes back to rest
@@ -633,13 +638,14 @@ const SETS = {}, base0 = () => location.pathname + location.search + (TAB === 'w
 const spotsOf = (m) => ({ ...m.cities, ...Object.fromEntries(Object.entries(m.places).map(([n, p]) => [n, p.at])) });
 let warT = null;
 function war() {   // fetched when it is first wanted
-  return warT = warT || fetch('data/war.json?v=1').then((r) => { if (!r.ok) throw new Error('data'); return r.json(); }).then((d) => { SETS.war = { events: d.events, map: d.map }; }).catch((e) => { warT = null; throw e; });
+  return warT = warT || fetch('data/war.json?v=2').then((r) => { if (!r.ok) throw new Error('data'); return r.json(); }).then((d) => { SETS.war = { events: d.events, map: d.map }; }).catch((e) => { warT = null; throw e; });
 }
 function use(tab) {
   const S = SETS[tab], first = !LOOK; TAB = tab; EVENTS = S.events; MAP = S.map; AT = spotsOf(MAP); at = Math.max(0, EVENTS.findIndex((e) => e.id === keep.get(tab === 'war' ? 'warat' : 'at', ''))); seen = [0, -1];
   for (const b of $('tabs').children) { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }
   loadMap(); measure(); renderStrip(); if (tab === 'war' && document.fonts) document.fonts.load("700 16px 'Old Standard TT'").then(tidy, () => {});   // the slips are cut to their words
   if (first || still()) return;   // the map first: the room for the tiles depends on it
+  for (const id of ['names', 'rings', 'lights']) $(id).animate([{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1 }], { duration: 750 });   // the names wait until their own map is under them
   strip.animate([{ opacity: 0, transform: 'translateX(-18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.7,.2,1)' });
 }
 const tabOf = () => { const h = decodeURIComponent(location.hash.slice(1)); return h === 'war' || /^(map\/)?K\d\d$/.test(h) ? 'war' : 'story'; };
